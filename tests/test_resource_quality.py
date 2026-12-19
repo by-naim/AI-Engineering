@@ -64,3 +64,13 @@ class ResourceQualityTests(unittest.TestCase):
                 sections = [tuple(v.get('sections', [])) for _, v in refs]
                 self.assertTrue(all(sections), (vid, [p for p, _ in refs]))
                 self.assertEqual(len(set(sections)), len(sections), (vid, [p for p, _ in refs]))
+
+    def test_completed_resource_library_has_no_pending_lessons(self):
+        paths = sorted((ROOT / 'curriculum/lessons').glob('*.json'))
+        self.assertEqual(len(paths), 175)
+        for path in paths:
+            with self.subTest(lesson=path.stem):
+                d = json.loads(path.read_text(encoding='utf-8'))
+                self.assertEqual(d['status'], 'ready')
+                self.assertTrue(d['resources']['primary_video']['verification_date'])
+                self.assertTrue(d['practice']['acceptance_criteria'])

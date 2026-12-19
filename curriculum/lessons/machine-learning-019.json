@@ -1,26 +1,42 @@
 {
   "topic_id": "machine-learning-019",
   "title": "Random forests",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Random forests and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",
+      "duration_seconds": 594,
+      "language": "en",
+      "purpose": "Primary explanation for Random forests.",
+      "coverage_note": "Creator-index verification; playback not tested.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2018-02-05"
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://scikit-learn.org/stable/modules/ensemble.html",
-        "verified": false
+        "title": "Random forests",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html#random-forests",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
       }
     ]
   },
@@ -29,14 +45,20 @@
       "Train random forests with different feature sampling settings",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/machine-learning/machine-learning-019/"
+    "repository_path": "practice/machine-learning/machine-learning-019/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [
-      "Why does feature subsampling reduce correlation?"
+      "Why does feature subsampling reduce correlation?",
+      "How does feature subsampling affect correlation between trees and the variance of the ensemble?"
     ],
     "interview": [
-      "Explain your design choices and limitations for Random forests using the experiment as evidence."
+      "Explain your design choices and limitations for Random forests using the experiment as evidence.",
+      "A forest performs well on training but poorly on new sites. Which split and two diagnostics would you use before growing more trees?"
     ],
     "coding": [
       "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."

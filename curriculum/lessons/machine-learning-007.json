@@ -1,26 +1,49 @@
 {
   "topic_id": "machine-learning-007",
   "title": "Train validation test splits and leakage",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Train validation test splits and leakage and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Train/Dev/Test Sets (C2W1L01)",
+      "creator": "DeepLearningAI",
+      "url": "https://www.youtube.com/watch?v=1waHlpKiNyY",
+      "duration_seconds": 725,
+      "language": "en",
+      "purpose": "Primary explanation for Train validation test splits and leakage.",
+      "coverage_note": "Covers split purpose, not every leakage pattern.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=1waHlpKiNyY",
+      "publication_date": "2017-08-25"
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://scikit-learn.org/stable/common_pitfalls.html",
-        "verified": false
+        "title": "Cross-validation: evaluating estimator performance",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Data leakage",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
       }
     ]
   },
@@ -29,14 +52,20 @@
       "Compare preprocessing before and after splitting on synthetic data; demonstrate leakage",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/machine-learning/machine-learning-007/"
+    "repository_path": "practice/machine-learning/machine-learning-007/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [
-      "What is target leakage?"
+      "What is target leakage?",
+      "Why does fitting an imputer before the split leak information even if no target column is present?"
     ],
     "interview": [
-      "Explain your design choices and limitations for Train validation test splits and leakage using the experiment as evidence."
+      "Explain your design choices and limitations for Train validation test splits and leakage using the experiment as evidence.",
+      "For repeat customers measured weekly, choose whether to split by time, group, or both and explain which evaluation question your choice answers."
     ],
     "coding": [
       "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."

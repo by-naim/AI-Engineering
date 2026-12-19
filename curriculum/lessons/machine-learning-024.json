@@ -1,26 +1,45 @@
 {
   "topic_id": "machine-learning-024",
   "title": "Stacking",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Stacking and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Stacking and Blending Ensembles",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=O-aDHBGMqXA",
+      "duration_seconds": 2120,
+      "language": "hi",
+      "purpose": "Primary explanation for Stacking.",
+      "coverage_note": "YouTube creator metadata verified; playback and exact runtime not tested.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=O-aDHBGMqXA",
+      "publication_date": "2021-09-30",
+      "sections": [
+        "Stacking and blending comparison"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://scikit-learn.org/stable/modules/ensemble.html",
-        "verified": false
+        "title": "Stacked generalization",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Build a stacking classifier with out-of-fold predictions",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/machine-learning/machine-learning-024/"
+    "repository_path": "practice/machine-learning/machine-learning-024/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

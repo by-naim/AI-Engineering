@@ -7,7 +7,12 @@
     "Apply Python OOP and debugging to a small reproducible problem"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Corey Schafer — Classes and Instances",
+      "url": "https://www.youtube.com/watch?v=ZDa-Z5JzLYM",
+      "verified": true,
+      "verification_scope": "Search result title and description checked; playback not tested"
+    },
     "alternative_videos": [],
     "readings": [
       {

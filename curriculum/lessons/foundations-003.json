@@ -7,7 +7,12 @@
     "Apply NumPy arrays and broadcasting to a small reproducible problem"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Keith Galli — NumPy tutorial (selected sections)",
+      "url": "https://www.youtube.com/watch?v=GB9ByFAIAH4",
+      "verified": true,
+      "verification_scope": "Search result title and description checked; playback not tested"
+    },
     "alternative_videos": [],
     "readings": [
       {

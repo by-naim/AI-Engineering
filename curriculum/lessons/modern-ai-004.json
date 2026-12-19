@@ -1,0 +1,50 @@
+{
+  "topic_id": "modern-ai-004",
+  "title": "Vision-language models",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Vision-language models and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/docs/transformers/index",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Evaluate a small vision-language model on permitted images",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-004/"
+  },
+  "assessment": {
+    "concept": [
+      "How can visual hallucination be measured?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Vision-language models using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

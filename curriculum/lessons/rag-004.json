@@ -1,0 +1,50 @@
+{
+  "topic_id": "rag-004",
+  "title": "Vector indexes and databases",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Vector indexes and databases and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.llamaindex.ai/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Build a small vector index and compare exact and approximate search conceptually",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/rag/rag-004/"
+  },
+  "assessment": {
+    "concept": [
+      "What is the recall-latency tradeoff?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Vector indexes and databases using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

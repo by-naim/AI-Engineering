@@ -1,0 +1,50 @@
+{
+  "topic_id": "llm-005",
+  "title": "Fine-tuning and instruction tuning",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Fine-tuning and instruction tuning and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/docs/transformers/index",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Prepare a tiny instruction dataset and compare base versus tuned outputs if compute allows",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/llm/llm-005/"
+  },
+  "assessment": {
+    "concept": [
+      "How does instruction tuning differ from pretraining?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Fine-tuning and instruction tuning using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

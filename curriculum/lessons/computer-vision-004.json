@@ -1,0 +1,50 @@
+{
+  "topic_id": "computer-vision-004",
+  "title": "Transfer learning",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Transfer learning and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.opencv.org/4.x/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Fine-tune a pretrained image classifier with frozen and unfrozen layers",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-004/"
+  },
+  "assessment": {
+    "concept": [
+      "When is feature extraction preferable?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Transfer learning using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

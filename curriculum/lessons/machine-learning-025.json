@@ -1,0 +1,50 @@
+{
+  "topic_id": "machine-learning-025",
+  "title": "K-means",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain K-means and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Cluster synthetic blobs and compare inertia and silhouette",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-025/"
+  },
+  "assessment": {
+    "concept": [
+      "Why is initialization important?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for K-means using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

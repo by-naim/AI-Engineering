@@ -1,0 +1,50 @@
+{
+  "topic_id": "computer-vision-009",
+  "title": "Video analysis",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Video analysis and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.opencv.org/4.x/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Process a short synthetic video and benchmark frame throughput",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-009/"
+  },
+  "assessment": {
+    "concept": [
+      "How does temporal sampling affect motion analysis?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Video analysis using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

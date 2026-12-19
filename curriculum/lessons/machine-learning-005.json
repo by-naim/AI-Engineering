@@ -1,0 +1,50 @@
+{
+  "topic_id": "machine-learning-005",
+  "title": "Feature scaling",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Feature scaling and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare scaled and unscaled KNN on features with unequal units",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-005/"
+  },
+  "assessment": {
+    "concept": [
+      "Why do trees usually not need scaling?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Feature scaling using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

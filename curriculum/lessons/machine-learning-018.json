@@ -1,0 +1,50 @@
+{
+  "topic_id": "machine-learning-018",
+  "title": "Bagging and voting",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Bagging and voting and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare bagged trees and soft voting against individual models",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-018/"
+  },
+  "assessment": {
+    "concept": [
+      "When does voting improve performance?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Bagging and voting using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

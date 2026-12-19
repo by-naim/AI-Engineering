@@ -1,0 +1,50 @@
+{
+  "topic_id": "applied-ai-005",
+  "title": "Data drift and monitoring",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Data drift and monitoring and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://pytorch.org/docs/stable/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Simulate feature drift and compare distribution and performance metrics",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-005/"
+  },
+  "assessment": {
+    "concept": [
+      "Why does drift not always imply performance loss?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Data drift and monitoring using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "topic_id": "machine-learning-039",
+  "title": "Time-series validation fundamentals",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Time-series validation fundamentals and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create a chronological series and compare random splits with TimeSeriesSplit",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-039/"
+  },
+  "assessment": {
+    "concept": [
+      "Why is future information leakage harmful?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Time-series validation fundamentals using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

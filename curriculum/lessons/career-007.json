@@ -1,0 +1,50 @@
+{
+  "topic_id": "career-007",
+  "title": "Technical interview mock assessment",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Technical interview mock assessment and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Complete a timed coding and ML design mock interview and review errors",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/career/career-007/"
+  },
+  "assessment": {
+    "concept": [
+      "How would you communicate uncertainty in an experiment?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Technical interview mock assessment using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

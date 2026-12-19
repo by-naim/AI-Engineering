@@ -1,0 +1,50 @@
+{
+  "topic_id": "llm-003",
+  "title": "Hugging Face inference",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Hugging Face inference and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/docs/transformers/index",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Run a small Hugging Face model locally and benchmark generation",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/llm/llm-003/"
+  },
+  "assessment": {
+    "concept": [
+      "How do temperature and top-p differ?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Hugging Face inference using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

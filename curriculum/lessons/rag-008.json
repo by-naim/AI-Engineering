@@ -1,0 +1,50 @@
+{
+  "topic_id": "rag-008",
+  "title": "RAG evaluation and failure analysis",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain RAG evaluation and failure analysis and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.llamaindex.ai/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Measure retrieval recall and answer groundedness on a labeled set",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/rag/rag-008/"
+  },
+  "assessment": {
+    "concept": [
+      "How do you isolate retrieval from generation failures?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for RAG evaluation and failure analysis using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

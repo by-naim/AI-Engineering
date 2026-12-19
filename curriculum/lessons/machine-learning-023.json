@@ -1,0 +1,50 @@
+{
+  "topic_id": "machine-learning-023",
+  "title": "LightGBM and CatBoost",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain LightGBM and CatBoost and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://catboost.ai/en/docs/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Benchmark LightGBM and CatBoost on mixed categorical data",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-023/"
+  },
+  "assessment": {
+    "concept": [
+      "How do categorical handling strategies differ?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for LightGBM and CatBoost using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

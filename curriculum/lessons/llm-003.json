@@ -47,18 +47,18 @@
     ],
     "repository_path": "practice/llm/llm-003/",
     "acceptance_criteria": [
-      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
-      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+      "Record the model revision, device, dtype, prompt length, generated token count and generation settings.",
+      "Measure at least one warm run separately from model load; report wall time and generated tokens per second, plus one unsupported or truncated-input case."
     ]
   },
   "assessment": {
     "concept": [
       "How do temperature and top-p differ?",
-      "For B batches and H heads, give the QK transpose score shape and identify the dimension normalized by softmax."
+      "Why should you report prompt length and generated tokens alongside latency when comparing two inference runs?"
     ],
     "interview": [
       "Explain your design choices and limitations for Hugging Face inference using the experiment as evidence.",
-      "Why can a padding mask and a causal mask not always substitute for each other?"
+      "How would you separate model loading, prompt processing and token generation when timing a small local model?"
     ],
     "coding": [
       "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."

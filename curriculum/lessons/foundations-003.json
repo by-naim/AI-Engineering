@@ -1,31 +1,45 @@
 {
   "topic_id": "foundations-003",
   "title": "NumPy arrays and broadcasting",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain NumPy arrays and broadcasting without notes",
     "Apply NumPy arrays and broadcasting to a small reproducible problem"
   ],
   "resources": {
     "primary_video": {
-      "title": "Keith Galli — NumPy tutorial (selected sections)",
+      "title": "Complete Python NumPy Tutorial (Creating Arrays, Indexing, Math, Statistics, Reshaping)",
+      "creator": "Keith Galli",
       "url": "https://www.youtube.com/watch?v=GB9ByFAIAH4",
+      "duration_seconds": 3520,
+      "language": "en",
+      "purpose": "Primary explanation for NumPy arrays and broadcasting.",
+      "coverage_note": "The practical task tests broadcast-axis compatibility beyond the array demo.",
       "verified": true,
-      "verification_scope": "Search result title and description checked; playback not tested"
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://github.com/KeithGalli/NumPy",
+      "publication_date": "2019-07-10",
+      "sections": [
+        "11:08–16:08 arrays and shapes; 35:45–38:20 elementwise operations; 43:57–47:29 reshaping."
+      ]
     },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Official documentation",
+        "title": "NumPy broadcasting",
         "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
-        "verified": false
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Self-generated synthetic data",
         "type": "synthetic",
-        "instructions": "Generate locally with a fixed seed where randomness is used."
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
       }
     ]
   },
@@ -34,7 +48,11 @@
       "Normalize a synthetic feature matrix column-wise using broadcasting; handle zero variance.",
       "Compare vectorized output against a loop."
     ],
-    "repository_path": "01-foundations/practice/foundations-003/"
+    "repository_path": "01-foundations/practice/foundations-003/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

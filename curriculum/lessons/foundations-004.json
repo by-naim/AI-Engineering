@@ -1,37 +1,45 @@
 {
   "topic_id": "foundations-004",
   "title": "Pandas data manipulation",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Pandas data manipulation without notes",
     "Apply Pandas data manipulation to a small reproducible problem"
   ],
   "resources": {
     "primary_video": {
-      "title": "Keith Galli — Complete Python Pandas Data Science Tutorial",
+      "title": "Complete Python Pandas Data Science Tutorial! (2025 Updated Edition)",
+      "creator": "Keith Galli",
       "url": "https://www.youtube.com/watch?v=2uvysYbKdjM",
+      "duration_seconds": 5651,
+      "language": "en",
+      "purpose": "Primary explanation for Pandas data manipulation.",
+      "coverage_note": "Use pandas docs for current API details.",
       "verified": true,
-      "verification_scope": "Indexed video title and description checked; playback not tested",
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=2uvysYbKdjM",
+      "publication_date": "2024-06-29",
       "sections": [
-        "3:58–8:25 DataFrames",
-        "24:12–27:58 Filtering",
-        "50:42–1:04:05 Merging and missing values",
-        "1:05:47–1:08:24 GroupBy"
+        "3:58–8:25 DataFrames; 24:12–33:09 filtering; 50:42–1:04:05 merging and missing values; 1:05:47–1:08:24 GroupBy."
       ]
     },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Official documentation",
+        "title": "10 minutes to pandas",
         "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
-        "verified": false
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Self-generated synthetic data",
         "type": "synthetic",
-        "instructions": "Generate locally with a fixed seed where randomness is used."
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
       }
     ]
   },
@@ -40,7 +48,11 @@
       "Create a synthetic sales table, clean missing values, group by category and join a lookup table.",
       "Assert row counts and aggregation totals."
     ],
-    "repository_path": "01-foundations/practice/foundations-004/"
+    "repository_path": "01-foundations/practice/foundations-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

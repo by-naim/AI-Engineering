@@ -1,34 +1,49 @@
 {
   "topic_id": "foundations-005",
   "title": "Matplotlib and Seaborn",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Matplotlib and Seaborn without notes",
     "Apply Matplotlib and Seaborn to a small reproducible problem"
   ],
   "resources": {
     "primary_video": {
-      "title": "Corey Schafer — Matplotlib: Creating and Customizing Our First Plots",
+      "title": "Matplotlib Tutorial (Part 1): Creating and Customizing Our First Plots",
+      "creator": "Corey Schafer",
       "url": "https://www.youtube.com/watch?v=UO98lJQ3QGI",
+      "duration_seconds": 2101,
+      "language": "en",
+      "purpose": "Primary explanation for Matplotlib and Seaborn.",
+      "coverage_note": "Matplotlib first plots and customization; use the official Seaborn reading for distribution plots.",
       "verified": true,
-      "verification_scope": "Indexed video title and description checked; playback not tested",
-      "sections": [
-        "First plots and customization; use reading and practice for other chart types"
-      ]
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=UO98lJQ3QGI",
+      "publication_date": "2019-06-10"
     },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Official documentation",
+        "title": "Pyplot tutorial",
         "url": "https://matplotlib.org/stable/tutorials/pyplot.html",
-        "verified": false
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Seaborn distribution plots",
+        "url": "https://seaborn.pydata.org/tutorial/distributions.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Self-generated synthetic data",
         "type": "synthetic",
-        "instructions": "Generate locally with a fixed seed where randomness is used."
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
       }
     ]
   },
@@ -37,7 +52,11 @@
       "Plot distributions, category counts and a scatter plot from synthetic data; explain one misleading chart choice.",
       "Save labeled plots and explain observed patterns."
     ],
-    "repository_path": "01-foundations/practice/foundations-005/"
+    "repository_path": "01-foundations/practice/foundations-005/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

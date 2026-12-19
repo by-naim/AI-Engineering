@@ -1,31 +1,49 @@
 {
   "topic_id": "foundations-009",
   "title": "Python OOP and debugging",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Python OOP and debugging without notes",
     "Apply Python OOP and debugging to a small reproducible problem"
   ],
   "resources": {
     "primary_video": {
-      "title": "Corey Schafer — Classes and Instances",
+      "title": "Python OOP Tutorial 1: Classes and Instances",
+      "creator": "Corey Schafer",
       "url": "https://www.youtube.com/watch?v=ZDa-Z5JzLYM",
+      "duration_seconds": 924,
+      "language": "en",
+      "purpose": "Primary explanation for Python OOP and debugging.",
+      "coverage_note": "Classes and instances; use the pdb reading and debug the failing local test for debugging.",
       "verified": true,
-      "verification_scope": "Search result title and description checked; playback not tested"
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=ZDa-Z5JzLYM",
+      "publication_date": "2016-06-20"
     },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Official documentation",
+        "title": "Python classes",
         "url": "https://docs.python.org/3/tutorial/classes.html",
-        "verified": false
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Python debugger (pdb)",
+        "url": "https://docs.python.org/3/library/pdb.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Self-generated synthetic data",
         "type": "synthetic",
-        "instructions": "Generate locally with a fixed seed where randomness is used."
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
       }
     ]
   },
@@ -34,7 +52,11 @@
       "Build a DatasetSummary class with validation and a summary method; debug a deliberately failing test.",
       "Test invalid records and independent instances."
     ],
-    "repository_path": "01-foundations/practice/foundations-009/"
+    "repository_path": "01-foundations/practice/foundations-009/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

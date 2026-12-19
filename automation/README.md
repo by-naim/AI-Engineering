@@ -89,6 +89,30 @@ Send `/today` to the bot from your authorized DM and check that it shows the
 current lesson. This smoke test does not send reminders or mark work complete.
 If a different poller or webhook is already active, stop it before retrying.
 
+## বাংলা ও English interface
+
+The Telegram interface defaults to বাংলা. Use `/language bn` or
+`/language en`. The selection is saved privately in SQLite, separately from
+progress, quiz attempts and notification settings. All command names,
+lesson titles, video titles, links, exercises and interview questions stay
+in English. Assessment feedback uses authored Bengali text where available,
+otherwise existing English explanations or clearly labeled self-assessment.
+
+The Telegram command menu can be refreshed using
+`python3 -m automation.assistant register-commands` in the worker's
+existing authenticated environment. This updates Telegram's command menu
+(the same menu exposed via BotFather) with a Bengali fallback and explicit
+`bn` and `en` locales. It sends no chat messages and does not change the
+learner's in-bot language. Telegram clients choose their native command menu
+using their own interface locale.
+
+For a deployment that already has the optional 19:00 Asia/Dhaka follow-up
+hook, it can invoke
+`python3 -m automation.evening_followup --db /data/storage/progress.sqlite3`
+instead of the old English-only hook. This preserves its existing ledger
+key and respects the existing morning, pause, rest, snooze and revision
+preferences. Do not add a second host scheduled command to replace the old one.
+
 ## Study workflow
 
 1. Use /today, choose /mode quick, standard, or deep, and do the exercise.

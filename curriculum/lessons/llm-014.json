@@ -1,26 +1,52 @@
 {
   "topic_id": "llm-014",
   "title": "Long-context evaluation",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Long-context evaluation and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Deep Dive into Long Context",
+      "creator": "Google for Developers",
+      "url": "https://www.youtube.com/watch?v=NHMJ9mqKeMQ",
+      "duration_seconds": 3572,
+      "language": "en",
+      "purpose": "Primary explanation for Long-context evaluation.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=NHMJ9mqKeMQ",
+      "publication_date": "2025-05-02",
+      "sections": [
+        "23:26–33:41: difficulty of attending across the window and evaluations beyond needle-in-a-haystack. Reused for a distinct segment."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "url": "https://arxiv.org/abs/2307.03172",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "RULER: What’s the Real Context Size of Your Long-Context Language Models?",
+        "url": "https://arxiv.org/abs/2404.06654",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
       }
     ]
   },
@@ -29,7 +55,11 @@
       "Measure retrieval of facts at different context positions",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/llm/llm-014/"
+    "repository_path": "practice/llm/llm-014/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

@@ -1,26 +1,42 @@
 {
   "topic_id": "llm-003",
   "title": "Hugging Face inference",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Hugging Face inference and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "The pipeline function",
+      "creator": "Hugging Face",
+      "url": "https://www.youtube.com/watch?v=tiZFewofSLM",
+      "duration_seconds": 275,
+      "language": "en",
+      "purpose": "Primary explanation for Hugging Face inference.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://huggingface.co/learn/llm-course/en/chapter1/3",
+      "publication_date": "2021-06-11"
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "Hugging Face Transformers: Pipelines",
+        "url": "https://huggingface.co/docs/transformers/main_classes/pipelines",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
       }
     ]
   },
@@ -29,14 +45,20 @@
       "Run a small Hugging Face model locally and benchmark generation",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/llm/llm-003/"
+    "repository_path": "practice/llm/llm-003/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [
-      "How do temperature and top-p differ?"
+      "How do temperature and top-p differ?",
+      "For B batches and H heads, give the QK transpose score shape and identify the dimension normalized by softmax."
     ],
     "interview": [
-      "Explain your design choices and limitations for Hugging Face inference using the experiment as evidence."
+      "Explain your design choices and limitations for Hugging Face inference using the experiment as evidence.",
+      "Why can a padding mask and a causal mask not always substitute for each other?"
     ],
     "coding": [
       "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."

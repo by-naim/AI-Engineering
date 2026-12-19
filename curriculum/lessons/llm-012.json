@@ -1,26 +1,52 @@
 {
   "topic_id": "llm-012",
   "title": "Preference optimization fundamentals",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Preference optimization fundamentals and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Direct Preference Optimization (DPO) | Paper Explained",
+      "creator": "Outlier",
+      "url": "https://www.youtube.com/watch?v=TfybkCFQufc",
+      "duration_seconds": 1016,
+      "language": "en",
+      "purpose": "Primary explanation for Preference optimization fundamentals.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=TfybkCFQufc",
+      "publication_date": "2025-12-10",
+      "sections": [
+        "01:02: preference-learning setup; 03:08–16:21: DPO derivation."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+        "url": "https://arxiv.org/abs/2305.18290",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Hugging Face TRL: DPOTrainer",
+        "url": "https://huggingface.co/docs/trl/dpo_trainer",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
       }
     ]
   },
@@ -29,7 +55,11 @@
       "Compute a toy pairwise preference loss",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/llm/llm-012/"
+    "repository_path": "practice/llm/llm-012/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

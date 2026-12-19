@@ -1,26 +1,45 @@
 {
   "topic_id": "llm-010",
   "title": "KV caching and inference efficiency",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain KV caching and inference efficiency and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 10: Inference",
+      "creator": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=fcgPYo3OtV0",
+      "duration_seconds": 4972,
+      "language": "en",
+      "purpose": "Primary explanation for KV caching and inference efficiency.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://cs336.stanford.edu/spring2025/",
+      "publication_date": "2025-05-19",
+      "sections": [
+        "14:19: inference arithmetic intensity and prefill/decode comparison; 37:21: KV cache memory bottleneck and grouped-query attention."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "Hugging Face Transformers: KV cache",
+        "url": "https://huggingface.co/docs/transformers/kv_cache",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Compare cached and uncached attention computation",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/llm/llm-010/"
+    "repository_path": "practice/llm/llm-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

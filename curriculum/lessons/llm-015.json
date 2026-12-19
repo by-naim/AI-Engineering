@@ -1,26 +1,52 @@
 {
   "topic_id": "llm-015",
   "title": "LLM serving and latency measurement",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain LLM serving and latency measurement and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "vLLM: Easy, Fast, and Cheap LLM Serving for Everyone - Simon Mo, vLLM",
+      "creator": "PyTorch Foundation",
+      "url": "https://www.youtube.com/watch?v=Tv71-g75OgU",
+      "duration_seconds": 1487,
+      "language": "en",
+      "purpose": "Primary explanation for LLM serving and latency measurement.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=Tv71-g75OgU",
+      "publication_date": "2025-11-03",
+      "sections": [
+        "vLLM serving and throughput/latency trade-offs; use the official benchmark CLI documentation for TTFT and inter-token latency."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "vLLM: Online serving benchmark CLI",
+        "url": "https://docs.vllm.ai/en/latest/cli/bench/serve/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "vLLM: OpenAI-compatible server",
+        "url": "https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
       }
     ]
   },
@@ -29,7 +55,11 @@
       "Measure time to first token and generation throughput locally",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/llm/llm-015/"
+    "repository_path": "practice/llm/llm-015/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

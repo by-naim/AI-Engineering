@@ -2,11 +2,11 @@
 
 Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.
 
-- Primary direct videos recorded: **116/175**
-- Primary video metadata verified: **116/175**
+- Primary direct videos recorded: **131/175**
+- Primary video metadata verified: **131/175**
 - Primary video playback tested: **0/175**
-- Lessons with verified reading links: **116/175**
-- Resource-ready lessons: **116/175**
+- Lessons with verified reading links: **131/175**
+- Resource-ready lessons: **131/175**
 
 Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.
 
@@ -155,21 +155,21 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 
 | Lesson | Primary direct video | Alternatives | Readings | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| [`llm-001` Decoder-only transformers](curriculum/lessons/llm-001.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-002` Tokenizers and context windows](curriculum/lessons/llm-002.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-003` Hugging Face inference](curriculum/lessons/llm-003.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-004` Prompt engineering and structured output](curriculum/lessons/llm-004.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-005` Fine-tuning and instruction tuning](curriculum/lessons/llm-005.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-006` LoRA and QLoRA](curriculum/lessons/llm-006.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-007` Quantization](curriculum/lessons/llm-007.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-008` LLM evaluation and hallucinations](curriculum/lessons/llm-008.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-009` Autoregressive decoding and sampling](curriculum/lessons/llm-009.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-010` KV caching and inference efficiency](curriculum/lessons/llm-010.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-011` Positional encodings and RoPE](curriculum/lessons/llm-011.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-012` Preference optimization fundamentals](curriculum/lessons/llm-012.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-013` LLM dataset quality and contamination](curriculum/lessons/llm-013.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-014` Long-context evaluation](curriculum/lessons/llm-014.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`llm-015` LLM serving and latency measurement](curriculum/lessons/llm-015.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
+| [`llm-001` Decoder-only transformers](curriculum/lessons/llm-001.json) | [Transformer models: Decoders — Hugging Face](https://www.youtube.com/watch?v=d_ixlCubqQw) | — | [Hugging Face Transformers: GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2) | Local practice data | Ready |
+| [`llm-002` Tokenizers and context windows](curriculum/lessons/llm-002.json) | [Let's build the GPT Tokenizer — Andrej Karpathy](https://www.youtube.com/watch?v=zduSFxRajkE) | — | [Hugging Face Transformers: Tokenizer](https://huggingface.co/docs/transformers/main_classes/tokenizer); [Hugging Face Transformers: Padding and truncation](https://huggingface.co/docs/transformers/pad_truncation) | Local practice data | Ready |
+| [`llm-003` Hugging Face inference](curriculum/lessons/llm-003.json) | [The pipeline function — Hugging Face](https://www.youtube.com/watch?v=tiZFewofSLM) | — | [Hugging Face Transformers: Pipelines](https://huggingface.co/docs/transformers/main_classes/pipelines) | Local practice data | Ready |
+| [`llm-004` Prompt engineering and structured output](curriculum/lessons/llm-004.json) | [OpenAI DevDay 2024 \| Structured outputs for reliable applications — OpenAI](https://www.youtube.com/watch?v=kE4BkATIl9c) | — | [OpenAI API: Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs); [JSON Schema: Getting started](https://json-schema.org/learn/getting-started-step-by-step) | Local practice data | Ready |
+| [`llm-005` Fine-tuning and instruction tuning](curriculum/lessons/llm-005.json) | [Deep Dive into LLMs like ChatGPT — Andrej Karpathy](https://www.youtube.com/watch?v=7xTGNNLPyMI) | — | [Hugging Face TRL: SFTTrainer](https://huggingface.co/docs/trl/sft_trainer) | Local practice data | Ready |
+| [`llm-006` LoRA and QLoRA](curriculum/lessons/llm-006.json) | [LoRA & QLoRA Fine-tuning Explained In-Depth — Mark Hennings](https://www.youtube.com/watch?v=t1caDsMzWBk) | — | [Hugging Face PEFT: LoRA](https://huggingface.co/docs/peft/package_reference/lora); [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) | Local practice data | Ready |
+| [`llm-007` Quantization](curriculum/lessons/llm-007.json) | [What Is Quantization? How AI Models Get Smaller & Faster — IBM Technology](https://www.youtube.com/watch?v=mmns33BsBcY) | — | [Hugging Face Transformers: bitsandbytes quantization](https://huggingface.co/docs/transformers/quantization/bitsandbytes) | Local practice data | Ready |
+| [`llm-008` LLM evaluation and hallucinations](curriculum/lessons/llm-008.json) | [Stanford CS336 Language Modeling from Scratch \| Spring 2025 \| Lecture 12: Evaluation — Stanford Online](https://www.youtube.com/watch?v=x-R5l2HsXqM) | — | [OpenAI: Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices); [TruthfulQA: Measuring How Models Mimic Human Falsehoods](https://arxiv.org/abs/2109.07958) | Local practice data | Ready |
+| [`llm-009` Autoregressive decoding and sampling](curriculum/lessons/llm-009.json) | [AI Text Generation Clearly Explained! — Normalized Nerd](https://www.youtube.com/watch?v=1ido2ruZhzU) | — | [Hugging Face Transformers: Generation strategies](https://huggingface.co/docs/transformers/generation_strategies) | Local practice data | Ready |
+| [`llm-010` KV caching and inference efficiency](curriculum/lessons/llm-010.json) | [Stanford CS336 Language Modeling from Scratch \| Spring 2025 \| Lecture 10: Inference — Stanford Online](https://www.youtube.com/watch?v=fcgPYo3OtV0) | — | [Hugging Face Transformers: KV cache](https://huggingface.co/docs/transformers/kv_cache) | Local practice data | Ready |
+| [`llm-011` Positional encodings and RoPE](curriculum/lessons/llm-011.json) | [Stanford CS336 Lang. Modeling from Scratch \| Spring 2025 \| Lec. 3: Architectures, Hyperparameters — Stanford Online](https://www.youtube.com/watch?v=ptFiH_bHnJw) | — | [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864); [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | Local practice data | Ready |
+| [`llm-012` Preference optimization fundamentals](curriculum/lessons/llm-012.json) | [Direct Preference Optimization (DPO) \| Paper Explained — Outlier](https://www.youtube.com/watch?v=TfybkCFQufc) | — | [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290); [Hugging Face TRL: DPOTrainer](https://huggingface.co/docs/trl/dpo_trainer) | Local practice data | Ready |
+| [`llm-013` LLM dataset quality and contamination](curriculum/lessons/llm-013.json) | [Stanford CS336 Language Modeling from Scratch \| Spring 2025 \| Lecture 14: Data 2 — Stanford Online](https://www.youtube.com/watch?v=9Cd0THLS1t0) | — | [Deduplicating Training Data Makes Language Models Better](https://arxiv.org/abs/2107.06499); [DataComp-LM: In Search of the Next Generation of Training Sets for Language Models](https://arxiv.org/abs/2406.11794) | Local practice data | Ready |
+| [`llm-014` Long-context evaluation](curriculum/lessons/llm-014.json) | [Deep Dive into Long Context — Google for Developers](https://www.youtube.com/watch?v=NHMJ9mqKeMQ) | — | [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172); [RULER: What’s the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654) | Local practice data | Ready |
+| [`llm-015` LLM serving and latency measurement](curriculum/lessons/llm-015.json) | [vLLM: Easy, Fast, and Cheap LLM Serving for Everyone - Simon Mo, vLLM — PyTorch Foundation](https://www.youtube.com/watch?v=Tv71-g75OgU) | — | [vLLM: Online serving benchmark CLI](https://docs.vllm.ai/en/latest/cli/bench/serve/); [vLLM: OpenAI-compatible server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/) | Local practice data | Ready |
 
 ## rag
 

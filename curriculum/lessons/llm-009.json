@@ -1,26 +1,45 @@
 {
   "topic_id": "llm-009",
   "title": "Autoregressive decoding and sampling",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Autoregressive decoding and sampling and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "AI Text Generation Clearly Explained!",
+      "creator": "Normalized Nerd",
+      "url": "https://www.youtube.com/watch?v=1ido2ruZhzU",
+      "duration_seconds": 677,
+      "language": "en",
+      "purpose": "Primary explanation for Autoregressive decoding and sampling.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=1ido2ruZhzU",
+      "publication_date": "2024-08-01",
+      "sections": [
+        "01:49: greedy decoding; 04:03–08:50: sampling, top-k, top-p, and temperature; 10:28: implementation."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "Hugging Face Transformers: Generation strategies",
+        "url": "https://huggingface.co/docs/transformers/generation_strategies",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Implement greedy and top-k decoding",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/llm/llm-009/"
+    "repository_path": "practice/llm/llm-009/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

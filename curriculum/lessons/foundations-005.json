@@ -7,7 +7,15 @@
     "Apply Matplotlib and Seaborn to a small reproducible problem"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Corey Schafer — Matplotlib: Creating and Customizing Our First Plots",
+      "url": "https://www.youtube.com/watch?v=UO98lJQ3QGI",
+      "verified": true,
+      "verification_scope": "Indexed video title and description checked; playback not tested",
+      "sections": [
+        "First plots and customization; use reading and practice for other chart types"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {

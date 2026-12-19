@@ -7,7 +7,18 @@
     "Apply Pandas data manipulation to a small reproducible problem"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Keith Galli — Complete Python Pandas Data Science Tutorial",
+      "url": "https://www.youtube.com/watch?v=2uvysYbKdjM",
+      "verified": true,
+      "verification_scope": "Indexed video title and description checked; playback not tested",
+      "sections": [
+        "3:58–8:25 DataFrames",
+        "24:12–27:58 Filtering",
+        "50:42–1:04:05 Merging and missing values",
+        "1:05:47–1:08:24 GroupBy"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {

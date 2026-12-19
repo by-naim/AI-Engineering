@@ -1,0 +1,739 @@
+{
+  "version": 2,
+  "status": "draft expanded roadmap; individual lessons and links pending verification",
+  "modes": {
+    "quick": {
+      "minutes": [
+        30,
+        45
+      ]
+    },
+    "standard": {
+      "minutes": [
+        60,
+        90
+      ]
+    },
+    "deep": {
+      "minutes": [
+        120,
+        180
+      ]
+    }
+  },
+  "mastery": {
+    "quiz_percent": 80,
+    "practice_required": true,
+    "video_optional": true
+  },
+  "revision_days": [
+    1,
+    3,
+    7,
+    14
+  ],
+  "advance_on_completion_only": true,
+  "modules": [
+    {
+      "id": "foundations",
+      "topics": [
+        {
+          "id": "foundations-001",
+          "title": "Python fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-002",
+          "title": "Python functions and collections",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-009",
+          "title": "Python OOP and debugging",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-003",
+          "title": "NumPy arrays and broadcasting",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-004",
+          "title": "Pandas data manipulation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-005",
+          "title": "Matplotlib and Seaborn",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-010",
+          "title": "SQL for data analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-006",
+          "title": "Linear algebra",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-007",
+          "title": "Probability and statistics",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-008",
+          "title": "Calculus and optimization",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "topics": [
+        {
+          "id": "machine-learning-001",
+          "title": "Introduction to machine learning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-002",
+          "title": "Exploratory data analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-007",
+          "title": "Train validation test splits and leakage",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-003",
+          "title": "Missing values and outliers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-004",
+          "title": "Categorical encoding",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-005",
+          "title": "Feature scaling",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-006",
+          "title": "Feature engineering and selection",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-008",
+          "title": "Linear regression",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-009",
+          "title": "Gradient descent",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-010",
+          "title": "Polynomial regression",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-011",
+          "title": "Regularization",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-012",
+          "title": "Logistic regression",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-013",
+          "title": "Classification metrics",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-014",
+          "title": "K-nearest neighbors",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-015",
+          "title": "Naive Bayes",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-016",
+          "title": "Support vector machines",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-017",
+          "title": "Decision trees",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-018",
+          "title": "Bagging and voting",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-019",
+          "title": "Random forests",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-020",
+          "title": "AdaBoost",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-021",
+          "title": "Gradient boosting",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-022",
+          "title": "XGBoost",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-023",
+          "title": "LightGBM and CatBoost",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-024",
+          "title": "Stacking",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-025",
+          "title": "K-means",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-026",
+          "title": "Hierarchical clustering",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-027",
+          "title": "DBSCAN",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-028",
+          "title": "PCA",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-029",
+          "title": "Anomaly detection",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-030",
+          "title": "Cross-validation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-039",
+          "title": "Time-series validation fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-031",
+          "title": "Hyperparameter tuning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-032",
+          "title": "Class imbalance",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-033",
+          "title": "Pipelines",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-040",
+          "title": "Calibration and threshold selection",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-034",
+          "title": "Generalization and error analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-041",
+          "title": "Dataset shift and robustness",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-035",
+          "title": "SHAP and LIME",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-036",
+          "title": "Regression project",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-037",
+          "title": "Classification project",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-038",
+          "title": "ML interview review",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "topics": [
+        {
+          "id": "deep-learning-001",
+          "title": "Neural network fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-002",
+          "title": "PyTorch tensors and autograd",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-004",
+          "title": "Loss functions",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-005",
+          "title": "Backpropagation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-006",
+          "title": "Optimizers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-003",
+          "title": "Training loops",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-011",
+          "title": "Weight initialization and gradient stability",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-007",
+          "title": "Regularization and normalization",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-008",
+          "title": "CNN fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-009",
+          "title": "Sequence models",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-010",
+          "title": "Attention and transformers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-012",
+          "title": "TensorFlow and Keras basics",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-013",
+          "title": "GPU memory and mixed precision",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-014",
+          "title": "Experiment reproducibility",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "computer-vision",
+      "topics": [
+        {
+          "id": "computer-vision-001",
+          "title": "Image representation and OpenCV",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-002",
+          "title": "Image transformations",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-011",
+          "title": "Image filtering and morphology",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-012",
+          "title": "Annotation and dataset quality",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-003",
+          "title": "CNN architectures",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-004",
+          "title": "Transfer learning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-005",
+          "title": "Object detection",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-013",
+          "title": "Detection metrics and IoU",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-014",
+          "title": "Detection with YOLO",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-006",
+          "title": "Semantic segmentation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-007",
+          "title": "Instance segmentation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-015",
+          "title": "Segmentation metrics",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-008",
+          "title": "Object tracking",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-009",
+          "title": "Video analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-016",
+          "title": "Vision transformers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-017",
+          "title": "Medical imaging fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-010",
+          "title": "Computer vision project",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "nlp",
+      "topics": [
+        {
+          "id": "nlp-001",
+          "title": "Text preprocessing and tokenization",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-002",
+          "title": "Bag of words and TF-IDF",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-003",
+          "title": "Word embeddings",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-004",
+          "title": "Sequence modeling for text: applied review",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-005",
+          "title": "Attention for NLP: applied review",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-006",
+          "title": "BERT and encoder models",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-007",
+          "title": "NLP evaluation",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "topics": [
+        {
+          "id": "llm-001",
+          "title": "Decoder-only transformers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-002",
+          "title": "Tokenizers and context windows",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-003",
+          "title": "Hugging Face inference",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-004",
+          "title": "Prompt engineering and structured output",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-005",
+          "title": "Fine-tuning and instruction tuning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-006",
+          "title": "LoRA and QLoRA",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-007",
+          "title": "Quantization",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-008",
+          "title": "LLM evaluation and hallucinations",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "topics": [
+        {
+          "id": "rag-001",
+          "title": "Document ingestion and parsing",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-002",
+          "title": "Chunking strategies",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-003",
+          "title": "Embeddings and similarity",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-004",
+          "title": "Vector indexes and databases",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-005",
+          "title": "Semantic and hybrid retrieval",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-006",
+          "title": "Reranking",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-007",
+          "title": "Grounded generation and citations",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-008",
+          "title": "RAG evaluation and failure analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-009",
+          "title": "RAG project",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "modern-ai",
+      "topics": [
+        {
+          "id": "modern-ai-001",
+          "title": "Transformer architecture comparison and review",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-002",
+          "title": "Vision transformer applications and comparison",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-003",
+          "title": "Foundation models",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-006",
+          "title": "CLIP and contrastive learning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-004",
+          "title": "Vision-language models",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-005",
+          "title": "Multimodal evaluation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-007",
+          "title": "Diffusion model fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-008",
+          "title": "Tool calling and agent evaluation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-009",
+          "title": "AI safety and responsible use",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "applied-ai",
+      "topics": [
+        {
+          "id": "applied-ai-001",
+          "title": "Experiment tracking",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-002",
+          "title": "Reproducible experiment packaging and audit",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-003",
+          "title": "Model profiling and optimization",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-004",
+          "title": "Inference interfaces and batching",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-005",
+          "title": "Data drift and monitoring",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-006",
+          "title": "Privacy and responsible AI in practice",
+          "lesson_status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "topics": [
+        {
+          "id": "career-001",
+          "title": "ML system design fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-002",
+          "title": "End-to-end ML project",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-003",
+          "title": "Computer vision portfolio project",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-004",
+          "title": "LLM and RAG portfolio project",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-005",
+          "title": "Debugging and error analysis interviews",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-006",
+          "title": "Model selection interviews",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-007",
+          "title": "Technical interview mock assessment",
+          "lesson_status": "pending"
+        }
+      ]
+    }
+  ],
+  "resource_policy": {
+    "primary_video_max": 1,
+    "alternative_video_max": 2,
+    "reading_target": [
+      1,
+      2
+    ],
+    "video_optional": true,
+    "practice_required": true,
+    "ready_lesson_buffer": 7
+  }
+}

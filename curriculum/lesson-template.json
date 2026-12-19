@@ -1,0 +1,30 @@
+{
+  "topic_id": "stable curriculum topic ID",
+  "objectives": [
+    "learning objective"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "",
+      "url": "",
+      "verified": false
+    },
+    "alternative_videos": [],
+    "readings": [],
+    "datasets": []
+  },
+  "practice": {
+    "tasks": [],
+    "repository_path": ""
+  },
+  "assessment": {
+    "concept_questions": [],
+    "interview_questions": [],
+    "coding_challenges": []
+  },
+  "estimated_minutes": {
+    "quick": 30,
+    "standard": 60,
+    "deep": 120
+  }
+}

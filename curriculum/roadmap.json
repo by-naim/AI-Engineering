@@ -48,6 +48,11 @@
           "lesson_status": "pending"
         },
         {
+          "id": "foundations-009",
+          "title": "Python OOP and debugging",
+          "lesson_status": "pending"
+        },
+        {
           "id": "foundations-003",
           "title": "NumPy arrays and broadcasting",
           "lesson_status": "pending"
@@ -60,6 +65,11 @@
         {
           "id": "foundations-005",
           "title": "Matplotlib and Seaborn",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-010",
+          "title": "SQL for data analysis",
           "lesson_status": "pending"
         },
         {
@@ -76,16 +86,6 @@
           "id": "foundations-008",
           "title": "Calculus and optimization",
           "lesson_status": "pending"
-        },
-        {
-          "id": "foundations-009",
-          "title": "Python OOP and debugging",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "foundations-010",
-          "title": "SQL for data analysis",
-          "lesson_status": "pending"
         }
       ]
     },
@@ -100,6 +100,11 @@
         {
           "id": "machine-learning-002",
           "title": "Exploratory data analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-007",
+          "title": "Train validation test splits and leakage",
           "lesson_status": "pending"
         },
         {
@@ -120,11 +125,6 @@
         {
           "id": "machine-learning-006",
           "title": "Feature engineering and selection",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "machine-learning-007",
-          "title": "Train validation test splits and leakage",
           "lesson_status": "pending"
         },
         {
@@ -243,6 +243,11 @@
           "lesson_status": "pending"
         },
         {
+          "id": "machine-learning-039",
+          "title": "Time-series validation fundamentals",
+          "lesson_status": "pending"
+        },
+        {
           "id": "machine-learning-031",
           "title": "Hyperparameter tuning",
           "lesson_status": "pending"
@@ -258,8 +263,18 @@
           "lesson_status": "pending"
         },
         {
+          "id": "machine-learning-040",
+          "title": "Calibration and threshold selection",
+          "lesson_status": "pending"
+        },
+        {
           "id": "machine-learning-034",
           "title": "Generalization and error analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "machine-learning-041",
+          "title": "Dataset shift and robustness",
           "lesson_status": "pending"
         },
         {
@@ -281,21 +296,6 @@
           "id": "machine-learning-038",
           "title": "ML interview review",
           "lesson_status": "pending"
-        },
-        {
-          "id": "machine-learning-039",
-          "title": "Time-series validation fundamentals",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "machine-learning-040",
-          "title": "Calibration and threshold selection",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "machine-learning-041",
-          "title": "Dataset shift and robustness",
-          "lesson_status": "pending"
         }
       ]
     },
@@ -313,11 +313,6 @@
           "lesson_status": "pending"
         },
         {
-          "id": "deep-learning-003",
-          "title": "Training loops",
-          "lesson_status": "pending"
-        },
-        {
           "id": "deep-learning-004",
           "title": "Loss functions",
           "lesson_status": "pending"
@@ -330,6 +325,16 @@
         {
           "id": "deep-learning-006",
           "title": "Optimizers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-003",
+          "title": "Training loops",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-011",
+          "title": "Weight initialization and gradient stability",
           "lesson_status": "pending"
         },
         {
@@ -350,11 +355,6 @@
         {
           "id": "deep-learning-010",
           "title": "Attention and transformers",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "deep-learning-011",
-          "title": "Weight initialization and gradient stability",
           "lesson_status": "pending"
         },
         {
@@ -388,6 +388,16 @@
           "lesson_status": "pending"
         },
         {
+          "id": "computer-vision-011",
+          "title": "Image filtering and morphology",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-012",
+          "title": "Annotation and dataset quality",
+          "lesson_status": "pending"
+        },
+        {
           "id": "computer-vision-003",
           "title": "CNN architectures",
           "lesson_status": "pending"
@@ -403,6 +413,16 @@
           "lesson_status": "pending"
         },
         {
+          "id": "computer-vision-013",
+          "title": "Detection metrics and IoU",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-014",
+          "title": "Detection with YOLO",
+          "lesson_status": "pending"
+        },
+        {
           "id": "computer-vision-006",
           "title": "Semantic segmentation",
           "lesson_status": "pending"
@@ -410,6 +430,11 @@
         {
           "id": "computer-vision-007",
           "title": "Instance segmentation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-015",
+          "title": "Segmentation metrics",
           "lesson_status": "pending"
         },
         {
@@ -423,36 +448,6 @@
           "lesson_status": "pending"
         },
         {
-          "id": "computer-vision-010",
-          "title": "Computer vision project",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "computer-vision-011",
-          "title": "Image filtering and morphology",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "computer-vision-012",
-          "title": "Annotation and dataset quality",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "computer-vision-013",
-          "title": "Detection metrics and IoU",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "computer-vision-014",
-          "title": "Detection with YOLO",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "computer-vision-015",
-          "title": "Segmentation metrics",
-          "lesson_status": "pending"
-        },
-        {
           "id": "computer-vision-016",
           "title": "Vision transformers",
           "lesson_status": "pending"
@@ -460,6 +455,11 @@
         {
           "id": "computer-vision-017",
           "title": "Medical imaging fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-010",
+          "title": "Computer vision project",
           "lesson_status": "pending"
         }
       ]
@@ -484,12 +484,12 @@
         },
         {
           "id": "nlp-004",
-          "title": "Sequence modeling",
+          "title": "Sequence modeling for text: applied review",
           "lesson_status": "pending"
         },
         {
           "id": "nlp-005",
-          "title": "Attention",
+          "title": "Attention for NLP: applied review",
           "lesson_status": "pending"
         },
         {
@@ -604,17 +604,22 @@
       "topics": [
         {
           "id": "modern-ai-001",
-          "title": "Transformer architectures",
+          "title": "Transformer architecture comparison and review",
           "lesson_status": "pending"
         },
         {
           "id": "modern-ai-002",
-          "title": "Vision transformers",
+          "title": "Vision transformer applications and comparison",
           "lesson_status": "pending"
         },
         {
           "id": "modern-ai-003",
           "title": "Foundation models",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-006",
+          "title": "CLIP and contrastive learning",
           "lesson_status": "pending"
         },
         {
@@ -625,11 +630,6 @@
         {
           "id": "modern-ai-005",
           "title": "Multimodal evaluation",
-          "lesson_status": "pending"
-        },
-        {
-          "id": "modern-ai-006",
-          "title": "CLIP and contrastive learning",
           "lesson_status": "pending"
         },
         {
@@ -659,7 +659,7 @@
         },
         {
           "id": "applied-ai-002",
-          "title": "Reproducible training",
+          "title": "Reproducible experiment packaging and audit",
           "lesson_status": "pending"
         },
         {
@@ -679,7 +679,7 @@
         },
         {
           "id": "applied-ai-006",
-          "title": "Privacy and responsible AI",
+          "title": "Privacy and responsible AI in practice",
           "lesson_status": "pending"
         }
       ]

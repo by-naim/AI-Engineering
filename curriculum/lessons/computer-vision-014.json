@@ -1,26 +1,45 @@
 {
   "topic_id": "computer-vision-014",
   "title": "Detection with YOLO",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Detection with YOLO and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "YOLOv8: How to Train for Object Detection on a Custom Dataset",
+      "creator": "Roboflow",
+      "url": "https://www.youtube.com/watch?v=wuZtUMEiKWY",
+      "duration_seconds": 1231,
+      "language": "en",
+      "purpose": "Primary explanation for Detection with YOLO.",
+      "coverage_note": "Uses an older YOLO version.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=wuZtUMEiKWY",
+      "publication_date": "2023-01-10",
+      "sections": [
+        "Focus on annotation format and custom-detector training."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://docs.opencv.org/4.x/",
-        "verified": false
+        "title": "Ultralytics: Object Detection",
+        "url": "https://docs.ultralytics.com/tasks/detect/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Run a pretrained YOLO model on locally generated or permitted images; inspect errors",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/computer-vision/computer-vision-014/"
+    "repository_path": "practice/computer-vision/computer-vision-014/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

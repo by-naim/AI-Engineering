@@ -1,26 +1,52 @@
 {
   "topic_id": "computer-vision-020",
   "title": "Feature pyramids and multiscale features",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Feature pyramids and multiscale features and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Feature Pyramid Networks | Lecture 37 (Part 1) | Applied Deep Learning",
+      "creator": "Maziar Raissi",
+      "url": "https://www.youtube.com/watch?v=6fXBXNjd1JQ",
+      "duration_seconds": 954,
+      "language": "en",
+      "purpose": "Primary explanation for Feature pyramids and multiscale features.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=6fXBXNjd1JQ",
+      "publication_date": "2021-05-06",
+      "sections": [
+        "Focus on how the pyramid combines feature scales."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://docs.opencv.org/4.x/",
-        "verified": false
+        "title": "Feature Pyramid Networks for Object Detection",
+        "url": "https://arxiv.org/abs/1612.03144",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Torchvision: FeaturePyramidNetwork",
+        "url": "https://docs.pytorch.org/vision/stable/generated/torchvision.ops.FeaturePyramidNetwork.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
       }
     ]
   },
@@ -29,7 +55,11 @@
       "Implement a toy feature pyramid",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/computer-vision/computer-vision-020/"
+    "repository_path": "practice/computer-vision/computer-vision-020/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

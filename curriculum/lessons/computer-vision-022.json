@@ -1,26 +1,42 @@
 {
   "topic_id": "computer-vision-022",
   "title": "Optical flow and motion estimation",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Optical flow and motion estimation and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "OpenCV Python Optical Flow Object Tracking",
+      "creator": "Kevin Wood | Robotics & AI",
+      "url": "https://www.youtube.com/watch?v=HrliyOsZEQE",
+      "duration_seconds": 646,
+      "language": "en",
+      "purpose": "Primary explanation for Optical flow and motion estimation.",
+      "coverage_note": "Use the written lesson to contrast dense and sparse flow.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=HrliyOsZEQE",
+      "publication_date": "2023-09-14"
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://docs.opencv.org/4.x/",
-        "verified": false
+        "title": "OpenCV: Optical Flow",
+        "url": "https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
       }
     ]
   },
@@ -29,7 +45,11 @@
       "Estimate motion on a synthetic translated image pair",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/computer-vision/computer-vision-022/"
+    "repository_path": "practice/computer-vision/computer-vision-022/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

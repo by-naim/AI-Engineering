@@ -1,26 +1,45 @@
 {
   "topic_id": "computer-vision-006",
   "title": "Semantic segmentation",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Semantic segmentation and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "PyTorch Image Segmentation Tutorial with U-NET: everything from scratch baby",
+      "creator": "Aladdin Persson",
+      "url": "https://www.youtube.com/watch?v=IHq1t7NxS8k",
+      "duration_seconds": 3113,
+      "language": "en",
+      "purpose": "Primary explanation for Semantic segmentation.",
+      "coverage_note": "Demonstrates binary-mask segmentation.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=IHq1t7NxS8k",
+      "publication_date": "2021-02-02",
+      "sections": [
+        "22:20–29:50 Dataset from scratch; 50:10 onward Evaluation and Ending."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://docs.opencv.org/4.x/",
-        "verified": false
+        "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+        "url": "https://arxiv.org/abs/1505.04597",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Train a small U-Net on synthetic binary masks",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/computer-vision/computer-vision-006/"
+    "repository_path": "practice/computer-vision/computer-vision-006/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

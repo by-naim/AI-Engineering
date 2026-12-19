@@ -1,26 +1,45 @@
 {
   "topic_id": "computer-vision-008",
   "title": "Object tracking",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Object tracking and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Multi-Object Tracking Made Easy | Trackers CLI + RF-DETR | Live Demo + Q&A (Feb 19th)",
+      "creator": "Roboflow",
+      "url": "https://www.youtube.com/watch?v=u0k2dTZ0vfs",
+      "duration_seconds": 4315,
+      "language": "en",
+      "purpose": "Primary explanation for Object tracking.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://github.com/roboflow/trackers",
+      "publication_date": "2026-02-19",
+      "sections": [
+        "Focus on the tracking demo and detection-to-track association; skip Q&A."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://docs.opencv.org/4.x/",
-        "verified": false
+        "title": "Ultralytics: Multi-Object Tracking",
+        "url": "https://docs.ultralytics.com/modes/track/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Track moving synthetic objects using centroid association",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/computer-vision/computer-vision-008/"
+    "repository_path": "practice/computer-vision/computer-vision-008/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

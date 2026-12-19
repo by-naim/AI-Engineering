@@ -4,20 +4,15 @@ from datetime import datetime
 from automation.assessment import format_question, grade, hint, questions
 from automation.lessons import MODE_LABELS, lesson_url
 from automation.telegram_delivery import format_lesson
+from automation.bot_i18n import PAIRS_BN, MODE_BN, LABELS_BN, error_bn, priority_bn
+from automation.telegram_commands import help_text
 from automation.notifications import DHAKA, LABELS, Preferences
 
-HELP = """Learning assistant
-/start · /today · /roadmap · /resources · /dataset · /practice
-/quiz · /hint · /answer A · /interview · /revision · /revise TOPIC pass|retry
-/postpone TOPIC [DAYS] · /defer · /return [TOPIC]
-/mode quick|standard|deep · /practiced [commit URL] · /assessed yes · /next
-/progress · /report · /github · /calendar · /revisit TOPIC
-/settings · /rest · /snooze 2h · /pause · /resume · /help
-Practice and qualitative assessments are self-confirmed. /next checks mastery; it never bypasses it."""
+HELP = help_text("en")
 
 
-def bullets(values):
-    return "\n".join(f"• {v}" for v in values) or "None listed."
+def bullets(values, empty="None listed."):
+    return "\n".join(f"• {v}" for v in values) or empty
 
 
 def plain_pairs(data):
@@ -53,30 +48,79 @@ class Bot:
         try:
             return self.command(command.lower(), args.strip())
         except ValueError as error:
-            return str(error)
+            return error_bn(str(error)) if self.lang == "bn" else str(error)
+
+    @property
+    def lang(self):
+        return self.preferences.language()
+
+    def _ui(self, en, bn):
+        return bn if self.lang == "bn" else en
+
+    def _bullets(self, values):
+        return bullets(values, self._ui("None listed.", "কিছু তালিকাভুক্ত নেই।"))
+
+    def _mode(self, value):
+        return (MODE_BN if self.lang == "bn" else MODE_LABELS)[value]
+
+    def _notification(self, value):
+        return (LABELS_BN if self.lang == "bn" else LABELS)[value]
 
     def _configure(self, arg):
         prefs = self.preferences
         words = arg.split()
         if not words:
             state = prefs.get()
-            lines = [f"Notifications: {LABELS[state['mode']]}",
+            lines = [self._ui(f"Notifications: {self._notification(state['mode'])}", f"নোটিফিকেশন: {self._notification(state['mode'])}"),
                      "/settings demand · /settings gentle HH:MM · /settings scheduled HH:MM",
                      "/settings revisions on|off · /settings intention NUMBER|off"]
             if state["local_time"]:
-                lines.insert(1, f"Time: {state['local_time']} Asia/Dhaka")
-            lines.append("Weekly intention: " + str(self.engine.weekly_intention() or "off") + " (optional)")
+                lines.insert(1, self._ui(f"Time: {state['local_time']} Asia/Dhaka", f"সময়: {state['local_time']} Asia/Dhaka"))
+            intention = self.engine.weekly_intention()
+            if self.lang == "bn":
+                lines[1 if not state["local_time"] else 2:] = [
+                    "রিমাইন্ডার: /settings demand · /settings gentle HH:MM · /settings scheduled HH:MM",
+                    "রিভিশনের ইঙ্গিত: /settings revisions on|off",
+                    "সাপ্তাহিক লক্ষ্য: /settings intention NUMBER|off",
+                    f"বর্তমান সাপ্তাহিক লক্ষ্য (ঐচ্ছিক): {intention or 'বন্ধ'}",
+                ]
+            else:
+                lines.append("Weekly intention: " + str(intention or "off") + " (optional)")
             return "\n".join(lines)
         if words[0] in LABELS and len(words) <= 2:
             prefs.set_mode(words[0], words[1] if len(words) == 2 else None)
-            return f"Notifications set to {LABELS[words[0]]}. This doesn't change your topic."
+            return self._ui(f"Notifications set to {self._notification(words[0])}. This doesn't change your topic.", f"নোটিফিকেশন মোড: {self._notification(words[0])}। তোমার বর্তমান টপিক বদলায়নি।")
         if len(words) == 2 and words[0] == "revisions" and words[1] in ("on", "off"):
             prefs.revision_hints(words[1] == "on")
-            return f"Optional revision hints {words[1]}. No separate reminders are sent."
+            return self._ui(f"Optional revision hints {words[1]}. No separate reminders are sent.", f"ঐচ্ছিক রিভিশনের ইঙ্গিত: {self._ui(words[1], 'চালু' if words[1] == 'on' else 'বন্ধ')}। আলাদা রিমাইন্ডার পাঠানো হবে না।")
         if len(words) == 2 and words[0] == "intention" and (words[1] == "off" or words[1].isdecimal()):
             self.engine.set_weekly_intention(None if words[1] == "off" else int(words[1]))
-            return "Weekly intention saved. It never changes the curriculum or acts as a deadline."
-        return "Use /settings to see notification and weekly intention options."
+            return self._ui("Weekly intention saved. It never changes the curriculum or acts as a deadline.", "সাপ্তাহিক লক্ষ্য সেভ হয়েছে। এটি ডেডলাইন নয় এবং কারিকুলাম বদলাবে না।")
+        return self._ui("Use /settings to see notification and weekly intention options.", "নোটিফিকেশন ও সাপ্তাহিক লক্ষ্যের অপশন দেখতে /settings লিখো।")
+
+    def _report_bn(self, r, current):
+        inactive = "টপিক পরে রাখা আছে" if self.engine.deferred() else "কারিকুলাম শেষ"
+        lines = [f"সাপ্তাহিক পড়াশোনা · {r['start']} থেকে {r['end']}",
+                 f"শেষ: {len(r['completed'])} · অনুশীলন: {len(r['practices'])} · রিভিশন: {len(r['revision_results'])}",
+                 f"বর্তমান টপিক: {r['current_topic'] or inactive}"]
+        for module, result in r["modules"].items():
+            if result["completed"] or (current and current["topic_id"].startswith(module + "-")):
+                lines.append(f"{module}: {result['completed']}/{result['total']} ({result['percent']:g}%)")
+        for row in r["completed"][-10:]:
+            score = row["assessment_score"]
+            desc = "নিজে যাচাই" if score is None else f"কুইজ স্কোর {score:.0%}"
+            lines.append(f"শেষ: {row['topic_id']} · {desc}")
+        for row in r["practices"][-10:]:
+            if row["practice_url"]:
+                lines.append(f"{row['topic_id']} অনুশীলন: {row['practice_url']}")
+        for row in r["weak_concepts"][:5]:
+            lines.append(f"মনে করে দেখো: {row['topic_id']} · {row['prompt']}")
+        if r["revision_results"]:
+            passed = sum(item["success"] for item in r["revision_results"])
+            lines.append(f"রিভিশন সফল: {passed}; আবার চেষ্টা: {len(r['revision_results']) - passed}।")
+        if r.get("weekly_intention") is not None:
+            lines.append(f"ঐচ্ছিক লক্ষ্য: এই সপ্তাহে {r['weekly_intention']}টি পড়ার সেশন।")
+        return "\n".join([*lines, priority_bn(r["priority"])])
 
     def _load_quiz(self, current, *, start=False, reset=False):
         saved = self.preferences.load_quiz(current)
@@ -93,56 +137,76 @@ class Bot:
 
     def _show_quiz_item(self):
         if self.quiz_index >= len(self.quiz):
-            return ("Assessment review complete. Check your own answers and implementation against the "
-                    "lesson. If satisfied, use /assessed yes. Objective answers are checked separately.")
-        return f"Question {self.quiz_index + 1}/{len(self.quiz)}\n{format_question(self.quiz[self.quiz_index])}"
+            return self._ui(
+                "Assessment review complete. Check your own answers and implementation against the "
+                "lesson. If satisfied, use /assessed yes. Objective answers are checked separately.",
+                "কুইজ শেষ। লেসনের সঙ্গে নিজের উত্তর ও কোড মিলিয়ে নাও। ঠিক থাকলে /assessed yes লিখো। "
+                "বিকল্পভিত্তিক প্রশ্নের উত্তর আলাদাভাবে যাচাই হয়।")
+        header = self._ui("Question", "প্রশ্ন")
+        return f"{header} {self.quiz_index + 1}/{len(self.quiz)}\n{format_question(self.quiz[self.quiz_index])}"
 
     def command(self, cmd, arg=""):
         e = self.engine
         current = e.current()
+        if cmd == "/language":
+            if not arg:
+                return self._ui("Language: English. Use /language bn or /language en.",
+                                "ভাষা: বাংলা। বদলাতে /language bn বা /language en লিখো।")
+            if arg not in {"bn", "en"}:
+                return self._ui("Use /language bn or /language en.", "/language bn বা /language en লিখো।")
+            self.preferences.set_language(arg)
+            return self._ui("Interface language set to English.", "ইন্টারফেসের ভাষা বাংলা করা হয়েছে।")
         if cmd == "/start":
-            return "Ready. Your existing progress was not reset.\n\n" + HELP
+            return self._ui("Ready. Your existing progress was not reset.", "প্রস্তুত। তোমার আগের অগ্রগতি ঠিক আছে।") + "\n\n" + (help_text(self.lang) if self.lang == "bn" else HELP)
         if cmd == "/help":
-            return HELP
+            return help_text(self.lang) if self.lang == "bn" else HELP
         if cmd == "/mode":
             if not arg:
-                return f"Current mode: {MODE_LABELS[e.mode()]}.\nUse /mode quick, /mode standard or /mode deep."
+                return self._ui(f"Current mode: {self._mode(e.mode())}.\nUse /mode quick, /mode standard or /mode deep.", f"বর্তমান মোড: {self._mode(e.mode())}।\n/mode quick, /mode standard বা /mode deep লিখো।")
             if arg not in MODE_LABELS:
-                return "Use /mode quick, /mode standard or /mode deep."
+                return self._ui("Use /mode quick, /mode standard or /mode deep.", "/mode quick, /mode standard বা /mode deep লিখো।")
             e.set_mode(arg)
-            return f"Mode: {MODE_LABELS[arg]}. It does not change your current topic."
+            return self._ui(f"Mode: {self._mode(arg)}. It does not change your current topic.", f"মোড: {self._mode(arg)}। বর্তমান টপিক বদলায়নি।")
         if cmd == "/settings":
             return self._configure(arg)
         if cmd == "/pause":
             e.set_paused(True)
-            return "Reminders paused. You can still study on demand."
+            return self._ui("Reminders paused. You can still study on demand.", "রিমাইন্ডার থামানো হয়েছে। চাইলে এখনো নিজের মতো পড়তে পারো।")
         if cmd == "/resume":
             self.preferences.resume()
-            return "Rest, snooze and pause cleared. Your topic and notification preference are unchanged."
+            return self._ui("Rest, snooze and pause cleared. Your topic and notification preference are unchanged.", "বিশ্রাম, সাময়িক বিরতি ও রিমাইন্ডার বন্ধ রাখার সেটিং সরানো হয়েছে। টপিক ও নোটিফিকেশন পছন্দ বদলায়নি।")
         if cmd == "/rest":
             self.preferences.rest(self.now())
-            return "Rest day set. No reminders today; nothing to catch up on."
+            return self._ui("Rest day set. No reminders today; nothing to catch up on.", "আজ বিশ্রাম। রিমাইন্ডার আসবে না, আর আজকের পড়া পুষিয়ে নেওয়ার চাপও নেই।")
         if cmd == "/snooze":
             until = self.preferences.snooze(self.now(), arg or "2h")
-            return f"Reminders snoozed until {until:%d %b %H:%M} Asia/Dhaka. Your topic stays the same."
+            return self._ui(f"Reminders snoozed until {until:%d %b %H:%M} Asia/Dhaka. Your topic stays the same.", f"রিমাইন্ডার {until:%d %b %H:%M} (ঢাকা সময়) পর্যন্ত বন্ধ থাকবে। টপিক বদলায়নি।")
         if cmd == "/defer":
             lesson = e.defer_current()
-            return f"Set aside {lesson['title']}. Use /return when you'd like to pick it back up."
+            return self._ui(f"Set aside {lesson['title']}. Use /return when you'd like to pick it back up.", f"পরে পড়ার জন্য রাখা হলো: {lesson['title']}। আবার শুরু করতে /return লিখো।")
         if cmd == "/return":
             if arg == "list":
-                return "Set-aside topics (no deadlines)\n" + bullets(
+                return self._ui("Set-aside topics (no deadlines)", "পরে পড়ার টপিক (ডেডলাইন নেই)") + "\n" + self._bullets(
                     f"{lesson['topic_id']} · {lesson['title']}" for lesson in e.deferred())
             lesson = e.resume_topic(arg or None)
-            return f"Active topic: {lesson['title']}." if lesson else "No topic is active. Use /today to check."
+            return self._ui(f"Active topic: {lesson['title']}.", f"বর্তমান টপিক: {lesson['title']}।") if lesson else self._ui("No topic is active. Use /today to check.", "বর্তমানে কোনো টপিক চালু নেই। দেখতে /today লিখো।")
         if cmd == "/roadmap":
-            return "Curriculum\n" + "\n".join(f"• {m.replace('-', ' ').title()}: {len(rows)}" for m, rows in self.modules)
+            return self._ui("Curriculum", "কারিকুলাম") + "\n" + "\n".join(f"• {m.replace('-', ' ').title()}: {len(rows)}" for m, rows in self.modules)
         if cmd == "/progress":
             data = e.status()
+            if self.lang == "bn":
+                rows = [f"{PAIRS_BN[key]}: {self._mode(value) if key == 'mode' else ('হ্যাঁ' if value else 'না') if key == 'paused' else value}"
+                        for key, value in data.items() if key in PAIRS_BN]
+                rows.append(f"বর্তমান টপিক: {current['topic_id']} · {current['title']}" if current else
+                            "পরে রাখা টপিক ধরতে /return লিখো।" if e.deferred() else "কারিকুলামের সব টপিক শেষ।")
+                return "\n".join(rows)
             return plain_pairs({key: value for key, value in data.items() if key in {"mode", "paused", "total", "completed"}}) + (
                 f"\nCurrent: {current['topic_id']} · {current['title']}" if current else ("\nNo active topic. Use /return to pick up a topic you set aside."
                                  if e.deferred() else "\nAll curriculum topics completed."))
         if cmd == "/report":
             r = e.weekly()
+            if self.lang == "bn":
+                return self._report_bn(r, current)
             lines = [f"Weekly learning · {r['start']} to {r['end']}",
                      f"Completed: {len(r['completed'])} · Practice: {len(r['practices'])} "
                      f"· Revisions: {len(r['revision_results'])}",
@@ -167,77 +231,90 @@ class Bot:
             return "\n".join([*lines, r["priority"]])
         if cmd == "/revision":
             due = e.due()
+            if self.lang == "bn" and due:
+                return ("ঐচ্ছিক রিভিশন · সর্বোচ্চ তিনটি টপিক\n" +
+                        "\n".join(f"• {row['topic_id']} {row['title']}" for row in due) +
+                        "\n/revisit TOPIC দিয়ে লেসন খোলো। একটি ধারণা মনে করো, একটি কোডিং অনুশীলন আবার করো, "
+                        "আর সোর্সের সঙ্গে নিজের ব্যাখ্যা মেলাও। ফল সেভ করো: /revise TOPIC pass বা /revise TOPIC retry।")
             return ("Optional revision · up to three topics\n" + "\n".join(
                 f"• {row['topic_id']} {row['title']}" for row in due) +
                 "\nOpen a due lesson with /revisit TOPIC. Recall one concept, redo a coding challenge, "
-                "and compare your explanation with the source. Save with /revise TOPIC pass or retry.") if due else "No revision is due."
+                "and compare your explanation with the source. Save with /revise TOPIC pass or retry.") if due else self._ui("No revision is due.", "এখন কোনো রিভিশন বাকি নেই।")
         if cmd == "/postpone":
             parts = arg.split()
             if len(parts) not in (1, 2) or (len(parts) == 2 and not parts[1].isdecimal()):
-                return "Use /postpone TOPIC [DAYS]."
+                return self._ui("Use /postpone TOPIC [DAYS].", "/postpone TOPIC [DAYS] লিখো।")
             date = e.postpone_revision(parts[0], int(parts[1]) if len(parts) == 2 else 7)
-            return f"Revision set aside until {date}."
+            return self._ui(f"Revision set aside until {date}.", f"রিভিশন {date} পর্যন্ত পিছিয়ে দেওয়া হয়েছে।")
         if cmd == "/revise":
             parts = arg.split()
             if len(parts) != 2 or parts[1] not in {"pass", "retry"}:
-                return "Use /revise TOPIC pass or /revise TOPIC retry."
+                return self._ui("Use /revise TOPIC pass or /revise TOPIC retry.", "/revise TOPIC pass বা /revise TOPIC retry লিখো।")
             due = e.revision(parts[0], parts[1] == "pass")
-            return f"Revision saved. Next due: {due}." if due else "Revision saved. Planned review series complete."
+            return self._ui(f"Revision saved. Next due: {due}.", f"রিভিশন সেভ হয়েছে। পরের তারিখ: {due}।") if due else self._ui("Revision saved. Planned review series complete.", "রিভিশন সেভ হয়েছে। নির্ধারিত রিভিশনগুলো শেষ।")
         if cmd == "/calendar":
-            return ("Calendar study blocks are optional and silent by default. "
-                    "This command doesn't create or move events.")
+            return self._ui("Calendar study blocks are optional and silent by default. This command doesn't create or move events.",
+                            "ক্যালেন্ডারে পড়ার সময় রাখা ঐচ্ছিক। ডিফল্টভাবে কোনো নোটিফিকেশন নেই। এই কমান্ড ইভেন্ট তৈরি বা সরায় না।")
         if cmd == "/revisit":
             lesson = next((row for _, rows in self.modules for row in rows if row["topic_id"] == arg), None)
-            return format_lesson(lesson, e.mode(), lesson_url(arg, self.ref)) if lesson else "Use /revisit TOPIC with a valid topic ID."
+            return format_lesson(lesson, e.mode(), lesson_url(arg, self.ref), lang=self.lang) if lesson else self._ui("Use /revisit TOPIC with a valid topic ID.", "/revisit TOPIC লিখে সঠিক টপিক আইডি দাও।")
         if not current:
-            return ("No active topic. Use /return to pick up a topic you set aside."
-                    if e.deferred() else "All topics are complete. Use /revision or /revisit TOPIC to review.")
+            return (self._ui("No active topic. Use /return to pick up a topic you set aside.", "বর্তমানে কোনো টপিক চালু নেই। পরে রাখা টপিক ধরতে /return লিখো।")
+                    if e.deferred() else self._ui("All topics are complete. Use /revision or /revisit TOPIC to review.", "সব টপিক শেষ। ঝালিয়ে নিতে /revision বা /revisit TOPIC লিখো।"))
         tid = current["topic_id"]
         url = lesson_url(tid, self.ref)
         res = current["resources"]
         if cmd == "/today":
-            return format_lesson(current, e.mode(), url)
+            return format_lesson(current, e.mode(), url, lang=self.lang)
         if cmd == "/github":
             return url
         if cmd == "/resources":
             videos = [res["primary_video"], *res["alternative_videos"]]
-            return bullets(f"{r['title']}: {r['url']}" for r in videos + res["readings"])
+            return self._bullets(f"{r['title']}: {r['url']}" for r in videos + res["readings"])
         if cmd == "/dataset":
-            return bullets(f"{r['title']}: {r.get('url') or r.get('instructions')}" for r in res["datasets"])
+            return self._bullets(f"{r['title']}: {r.get('url') or r.get('instructions')}" for r in res["datasets"])
         if cmd == "/practice":
-            return "Implementation\n" + bullets(current["practice"]["tasks"]) + "\n\nAcceptance criteria\n" + bullets(current["practice"]["acceptance_criteria"])
+            return (self._ui("Implementation", "কোডিং অনুশীলন") + "\n" +
+                    self._bullets(current["practice"]["tasks"]) + "\n\n" +
+                    self._ui("Acceptance criteria", "কাজ যাচাইয়ের শর্ত") + "\n" +
+                    self._bullets(current["practice"]["acceptance_criteria"]))
         if cmd == "/interview":
-            return bullets(current["assessment"]["interview"])
+            return self._bullets(current["assessment"]["interview"])
         if cmd == "/quiz":
             self._load_quiz(current, start=True, reset=arg == "reset")
             return self._show_quiz_item()
         if cmd in {"/hint", "/answer"}:
             if not self._load_quiz(current) or not self.quiz or self.quiz_index >= len(self.quiz):
-                return "Start the current lesson assessment with /quiz."
+                return self._ui("Start the current lesson assessment with /quiz.", "বর্তমান লেসনের কুইজ শুরু করতে /quiz লিখো।")
             q = self.quiz[self.quiz_index]
             if cmd == "/hint":
-                return hint(q)
+                return hint(q, lang=self.lang)
             result = grade(q, arg)
             if not result.submitted:
-                return "No valid answer recorded. Enter an option or your own answer."
+                return self._ui("No valid answer recorded. Enter an option or your own answer.", "উত্তর সেভ হয়নি। অপশন বেছে নাও বা নিজের উত্তর লিখো।")
             # Raw free text is never stored; only objective selections are retained for scoring.
             if result.correct is not None:
                 self.responses[str(self.quiz_index + 1)] = result.selected
             self.quiz_index += 1
             self.preferences.save_quiz(current, self.quiz_index, self.responses)
-            verdict = "Correct. " if result.correct is True else "Incorrect. " if result.correct is False else "Self-assessed. "
-            return verdict + (result.explanation or "No automatic score.") + "\n\n" + self._show_quiz_item()
+            verdict = self._ui("Correct. ", "সঠিক। ") if result.correct is True else self._ui("Incorrect. ", "ভুল। ") if result.correct is False else self._ui("Self-assessed. ", "নিজে যাচাই করো। ")
+            explanation = result.explanation or self._ui("No automatic score.", "স্বয়ংক্রিয় স্কোর নেই।")
+            if self.lang == "bn":
+                explanation = result.explanation_bn or (
+                    "বাংলা ব্যাখ্যা নেই। ইংরেজি ব্যাখ্যা: " + result.explanation
+                    if result.explanation else explanation)
+            return verdict + explanation + "\n\n" + self._show_quiz_item()
         if cmd == "/practiced":
             e.confirm_practice(arg or None)
-            return "Practice confirmed by you. Use /next after assessment."
+            return self._ui("Practice confirmed by you. Use /next after assessment.", "অনুশীলন শেষ বলে নিশ্চিত করেছ। যাচাই শেষে /next লিখো।")
         if cmd == "/assessed":
             if arg.lower() != "yes" or not self._load_quiz(current) or self.quiz_index != len(self.quiz or ()):
-                return "Finish /quiz and review your work, then use /assessed yes."
+                return self._ui("Finish /quiz and review your work, then use /assessed yes.", "/quiz শেষ করে কাজ যাচাই করো, তারপর /assessed yes লিখো।")
             try:
                 e.confirm_assessment(self.responses)
             except ValueError as exc:
-                return f"{exc} Use /quiz reset for another attempt."
-            return "Assessment recorded. /next checks the completion requirements."
+                return self._ui(f"{exc} Use /quiz reset for another attempt.", f"{error_bn(str(exc))} আবার চেষ্টা করতে /quiz reset লিখো।")
+            return self._ui("Assessment recorded. /next checks the completion requirements.", "যাচাই সেভ হয়েছে। /next দিলে টপিক শেষ করার শর্তগুলো দেখা হবে।")
         if cmd in {"/done", "/next"}:
             finished = e.complete()
             self.preferences.clear_quiz(finished)
@@ -245,6 +322,6 @@ class Bot:
             self.quiz_topic = None
             self.responses = {}
             nxt = e.current()
-            return f"Completed {finished['title']}. " + (f"Next: {nxt['title']}." if nxt else ("No active topic. Use /return to pick up a topic you set aside."
-                                                                     if e.deferred() else "All topics complete."))
-        return "Unknown command. Use /help."
+            return self._ui(f"Completed {finished['title']}. ", f"শেষ করেছ: {finished['title']}। ") + (self._ui(f"Next: {nxt['title']}.", f"পরের টপিক: {nxt['title']}।") if nxt else (self._ui("No active topic. Use /return to pick up a topic you set aside.", "বর্তমানে কোনো টপিক চালু নেই। পরে রাখা টপিক ধরতে /return লিখো।")
+                                                                     if e.deferred() else self._ui("All topics complete.", "সব টপিক শেষ।")))
+        return self._ui("Unknown command. Use /help.", "কমান্ডটি চেনা যায়নি। /help লিখো।")

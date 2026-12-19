@@ -27,6 +27,7 @@ class LowPressureTests(TestCase):
         self.now = datetime(2027, 1, 2, 19, tzinfo=DHAKA)
         self.engine = Engine(self.db, self.modules, today=lambda: self.now.date())
         self.prefs = Preferences(self.engine)
+        self.prefs.set_language("en")
         self.client = Client()
         self.bot = self.new_bot()
 

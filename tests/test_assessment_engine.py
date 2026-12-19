@@ -81,3 +81,20 @@ class AssessmentEngineTests(unittest.TestCase):
         results = [grade(self.mcq, value) for value in ("A", "B", "", "unknown")]
         results.append(grade(self.items[0], "My reasoning."))
         self.assertEqual(score(results), Score(correct=1, total=2, ungraded=1, unsubmitted=2))
+
+    def test_bengali_feedback_is_opt_in_and_gated(self):
+        self.assertIsNone(grade(self.mcq, "B").explanation_bn)
+        entry = self.lesson["assessment"]["objective"][0]
+        entry["explanation_bn"] = "Pre-order প্রথমে root দেখে।"
+        mcq = questions(self.lesson)[-1]
+        for response in ("", "Z"):
+            self.assertIsNone(grade(mcq, response).explanation_bn)
+        accepted = grade(mcq, "B")
+        self.assertEqual(accepted.explanation_bn, entry["explanation_bn"])
+        self.assertEqual(accepted.explanation, entry["explanation"])
+        self.assertNotIn(entry["explanation_bn"], repr(mcq))
+        self.assertNotIn(entry["explanation_bn"], hint(mcq, "bn"))
+        self.assertNotEqual(hint(mcq, "bn"), hint(mcq, "en"))
+        entry["explanation_bn"] = " "
+        with self.assertRaises(ValueError):
+            questions(self.lesson)

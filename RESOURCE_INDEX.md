@@ -2,11 +2,11 @@
 
 Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.
 
-- Primary direct videos recorded: **106/175**
-- Primary video metadata verified: **106/175**
+- Primary direct videos recorded: **116/175**
+- Primary video metadata verified: **116/175**
 - Primary video playback tested: **0/175**
-- Lessons with verified reading links: **106/175**
-- Resource-ready lessons: **106/175**
+- Lessons with verified reading links: **116/175**
+- Resource-ready lessons: **116/175**
 
 Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.
 
@@ -140,16 +140,16 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 
 | Lesson | Primary direct video | Alternatives | Readings | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| [`nlp-001` Text preprocessing and tokenization](curriculum/lessons/nlp-001.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-002` Bag of words and TF-IDF](curriculum/lessons/nlp-002.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-003` Word embeddings](curriculum/lessons/nlp-003.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-004` Sequence modeling for text: applied review](curriculum/lessons/nlp-004.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-005` Attention for NLP: applied review](curriculum/lessons/nlp-005.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-006` BERT and encoder models](curriculum/lessons/nlp-006.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-007` NLP evaluation](curriculum/lessons/nlp-007.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-008` Subword tokenization algorithms](curriculum/lessons/nlp-008.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-009` Named entity recognition](curriculum/lessons/nlp-009.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
-| [`nlp-010` Text retrieval and ranking fundamentals](curriculum/lessons/nlp-010.json) | Pending | — | [Candidate documentation](https://huggingface.co/learn/nlp-course/) (pending) | Local practice data | Video pending |
+| [`nlp-001` Text preprocessing and tokenization](curriculum/lessons/nlp-001.json) | [Text Preprocessing \| NLP Course Lecture 3 — CampusX](https://www.youtube.com/watch?v=6C0sLtw5ctc) | — | [Hugging Face Tokenizers: Components](https://huggingface.co/docs/tokenizers/components) | Local practice data | Ready |
+| [`nlp-002` Bag of words and TF-IDF](curriculum/lessons/nlp-002.json) | [Text Representation \| NLP Lecture 4 \| Bag of Words \| Tf-Idf \| N-grams, Bi-grams and Uni-grams — CampusX](https://www.youtube.com/watch?v=vo6gQz5lYRI) | — | [scikit-learn: Text feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) | Local practice data | Ready |
+| [`nlp-003` Word embeddings](curriculum/lessons/nlp-003.json) | [Stanford CS224N: NLP with Deep Learning \| Spring 2024 \| Lecture 1 - Intro and Word Vectors — Stanford Online](https://www.youtube.com/watch?v=DzpHeXVSC5I) | — | [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781) | Local practice data | Ready |
+| [`nlp-004` Sequence modeling for text: applied review](curriculum/lessons/nlp-004.json) | [Stanford CS224N: NLP with Deep Learning \| Spring 2024 \| Lecture 5 - Recurrent Neural Networks — Stanford Online](https://www.youtube.com/watch?v=fyc0Jzr74y4) | — | [PyTorch: GRU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.GRU.html) | Local practice data | Ready |
+| [`nlp-005` Attention for NLP: applied review](curriculum/lessons/nlp-005.json) | [Attention in transformers, step-by-step \| Deep Learning Chapter 6 — 3Blue1Brown](https://www.youtube.com/watch?v=eMlx5fFNoYc) | — | [Attention Is All You Need](https://arxiv.org/abs/1706.03762); [PyTorch: scaled dot-product attention](https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html) | Local practice data | Ready |
+| [`nlp-006` BERT and encoder models](curriculum/lessons/nlp-006.json) | [Transformer models: Encoders — Hugging Face](https://www.youtube.com/watch?v=MUqNwgPjJvQ) | — | [Hugging Face Transformers: BERT](https://huggingface.co/docs/transformers/model_doc/bert); [Hugging Face Transformers: Text classification](https://huggingface.co/docs/transformers/tasks/sequence_classification) | Local practice data | Ready |
+| [`nlp-007` NLP evaluation](curriculum/lessons/nlp-007.json) | [Precision, Recall and F1 Score \| Classification Metrics Part 2 — CampusX](https://www.youtube.com/watch?v=iK-kdhJ-7yI) | — | [scikit-learn: F1 score and averaging](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html) | Local practice data | Ready |
+| [`nlp-008` Subword tokenization algorithms](curriculum/lessons/nlp-008.json) | [Byte Pair Encoding Tokenization — Hugging Face](https://www.youtube.com/watch?v=HEikzVL-lZU) | — | [Hugging Face LLM Course: Byte-Pair Encoding tokenization](https://huggingface.co/learn/llm-course/en/chapter6/5) | Local practice data | Ready |
+| [`nlp-009` Named entity recognition](curriculum/lessons/nlp-009.json) | [🤗 Tasks: Token Classification — Hugging Face](https://www.youtube.com/watch?v=wVHdVlPScxA) | — | [Hugging Face LLM Course: Token classification](https://huggingface.co/learn/llm-course/en/chapter7/2); [Hugging Face Evaluate: seqeval](https://huggingface.co/spaces/evaluate-metric/seqeval) | Local practice data | Ready |
+| [`nlp-010` Text retrieval and ranking fundamentals](curriculum/lessons/nlp-010.json) | [NLP Demystified 6: TF-IDF and Simple Document Search — Future Mojo](https://www.youtube.com/watch?v=fIYSi41f1yg) | — | [Introduction to Information Retrieval: Scoring, term weighting, and the vector space model](https://nlp.stanford.edu/IR-book/html/htmledition/scoring-term-weighting-and-the-vector-space-model-1.html) | Local practice data | Ready |
 
 ## llm
 

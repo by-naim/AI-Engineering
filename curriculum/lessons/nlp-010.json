@@ -1,26 +1,45 @@
 {
   "topic_id": "nlp-010",
   "title": "Text retrieval and ranking fundamentals",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Text retrieval and ranking fundamentals and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "NLP Demystified 6: TF-IDF and Simple Document Search",
+      "creator": "Future Mojo",
+      "url": "https://www.youtube.com/watch?v=fIYSi41f1yg",
+      "duration_seconds": 745,
+      "language": "en",
+      "purpose": "Primary explanation for Text retrieval and ranking fundamentals.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.nlpdemystified.org/course/tf-idf",
+      "publication_date": "2022-04-27",
+      "sections": [
+        "05:49: build TF-IDF vectors; 08:41–11:04: query a corpus and rank results."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/learn/nlp-course/",
-        "verified": false
+        "title": "Introduction to Information Retrieval: Scoring, term weighting, and the vector space model",
+        "url": "https://nlp.stanford.edu/IR-book/html/htmledition/scoring-term-weighting-and-the-vector-space-model-1.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Stanford official online textbook chapter verified in the public index; direct automated fetch was unavailable."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Rank a small corpus with lexical similarity",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/nlp/nlp-010/"
+    "repository_path": "practice/nlp/nlp-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

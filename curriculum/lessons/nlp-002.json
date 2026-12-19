@@ -1,26 +1,45 @@
 {
   "topic_id": "nlp-002",
   "title": "Bag of words and TF-IDF",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Bag of words and TF-IDF and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Text Representation | NLP Lecture 4 | Bag of Words | Tf-Idf | N-grams, Bi-grams and Uni-grams",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=vo6gQz5lYRI",
+      "duration_seconds": 6278,
+      "language": "hi",
+      "purpose": "Primary explanation for Bag of words and TF-IDF.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=vo6gQz5lYRI",
+      "publication_date": "2021-12-16",
+      "sections": [
+        "33:25–57:45: bag of words; 1:16:34–1:38:46: TF-IDF."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/learn/nlp-course/",
-        "verified": false
+        "title": "scikit-learn: Text feature extraction",
+        "url": "https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Compare count vectors and TF-IDF on a tiny corpus",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/nlp/nlp-002/"
+    "repository_path": "practice/nlp/nlp-002/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

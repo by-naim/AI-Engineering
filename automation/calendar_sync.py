@@ -64,7 +64,8 @@ def event_id(slot):
     return "aistudy" + hashlib.sha256(f"{NAMESPACE}:{slot}".encode()).hexdigest()[:32]
 
 
-def preview_event(lesson, *, mode, date, start_time, lesson_link, time_zone="Asia/Dhaka"):
+def preview_event(lesson, *, mode, date, start_time, lesson_link, time_zone="Asia/Dhaka",
+                  reminder_minutes=None):
     """Build the candidate event without accessing Calendar or releasing an invite."""
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or not re.fullmatch(r"\d{2}:\d{2}", start_time):
         raise ValueError("Use date YYYY-MM-DD and time HH:MM")
@@ -75,13 +76,20 @@ def preview_event(lesson, *, mode, date, start_time, lesson_link, time_zone="Asi
     duration = lesson["estimated_minutes"][mode]
     if type(duration) is not int or not 0 < duration <= 24 * 60:
         raise ValueError("Study duration must be 1 to 1440 minutes")
+    if reminder_minutes is not None and (type(reminder_minutes) is not int
+                                         or not 0 <= reminder_minutes <= 40320):
+        raise ValueError("Reminder offset must be 0 to 40320 minutes")
+    reminders = {"useDefault": False, "overrides": []}
+    if reminder_minutes is not None:
+        reminders["overrides"] = [{"method": "popup", "minutes": reminder_minutes}]
     wall = datetime.fromisoformat(f"{date}T{start_time}")
     zone = ZoneInfo(time_zone)
     start = wall.replace(tzinfo=zone)
     if start.utcoffset() != start.replace(fold=1).utcoffset():
         raise ValueError("Local study time is ambiguous or nonexistent in this time zone")
     end = (start.astimezone(timezone.utc) + timedelta(minutes=duration)).astimezone(zone)
-    notes = [f"{lesson['topic_id']} · {MODE_LABELS[mode]} · {duration} min", lesson_link]
+    notes = ["Move or skip this optional block whenever needed.",
+             f"{lesson['topic_id']} · {MODE_LABELS[mode]} · {duration} min", lesson_link]
     if lesson.get("objectives"):
         notes.extend(["", "Objectives:", *("- " + item for item in lesson["objectives"])])
     resources = lesson.get("resources", {})
@@ -92,12 +100,12 @@ def preview_event(lesson, *, mode, date, start_time, lesson_link, time_zone="Asi
         )])
     return {
         "id": event_id(date),
-        "summary": f"AI Engineering: {lesson['title']}",
+        "summary": f"Optional AI Engineering study: {lesson['title']}",
         "description": "\n".join(notes),
         "start": {"dateTime": start.isoformat(), "timeZone": time_zone},
         "end": {"dateTime": end.isoformat(), "timeZone": time_zone},
         "visibility": "private",
-        "reminders": {"useDefault": False, "overrides": [{"method": "popup", "minutes": 10}]},
+        "reminders": reminders,
         "extendedProperties": {"private": {MARKER: NAMESPACE, ORIGINAL_SLOT: date}},
     }
 
@@ -132,13 +140,16 @@ def _reconcile(transport, path, current, desired, now):
         raise CalendarSafetyError("Refusing to change a study session already started")
     fields = ("summary", "description", "visibility")
     time_fields = ("start", "end")
-    if (all(current.get(k) == desired[k] for k in fields)
+    current_reminders = current.get("reminders") or {}
+    reminders_match = (current_reminders.get("useDefault") is False
+                       and current_reminders.get("overrides", []) == desired["reminders"]["overrides"])
+    if (reminders_match and all(current.get(k) == desired[k] for k in fields)
             and all(_instant(current, k) == _instant(desired, k)
                     and current[k].get("timeZone") == desired[k]["timeZone"] for k in time_fields)):
         return {"action": "unchanged", "event": current}
     if not current.get("etag"):
         raise CalendarSafetyError("Refusing to update without an event ETag")
-    patch = {k: desired[k] for k in (*fields, *time_fields)}
+    patch = {k: desired[k] for k in (*fields, *time_fields, "reminders")}
     event = transport(
         "PATCH", f"{path}/{quote(current['id'], safe='')}", params={"sendUpdates": "none"},
         body=patch, headers={"If-Match": current["etag"]},
@@ -147,10 +158,15 @@ def _reconcile(transport, path, current, desired, now):
 
 
 def sync_event(lesson, *, mode, date, start_time, lesson_link, time_zone="Asia/Dhaka",
-               activate=False, calendar_id="primary", transport=None, now=None):
+               activate=False, calendar_id="primary", transport=None, now=None, blocked=False,
+               reminder_minutes=None):
     """Preview by default. If activated, create or move one owned upcoming session."""
+    if type(blocked) is not bool:
+        raise ValueError("Blocked must be a boolean")
+    if blocked:
+        return {"action": "blocked", "event": None}
     desired = preview_event(lesson, mode=mode, date=date, start_time=start_time,
-                            lesson_link=lesson_link, time_zone=time_zone)
+                            lesson_link=lesson_link, time_zone=time_zone, reminder_minutes=reminder_minutes)
     if activate is not True:
         return {"action": "preview", "event": desired}
     now = datetime.now(timezone.utc) if now is None else now
@@ -191,6 +207,8 @@ def main(argv=None):
     parser.add_argument("--start-time", required=True)
     parser.add_argument("--time-zone", default="Asia/Dhaka")
     parser.add_argument("--calendar-id", default="primary")
+    parser.add_argument("--blocked", action="store_true", help="Skip Calendar access for a rest day or pause")
+    parser.add_argument("--reminder-minutes", type=int, help="Opt into one popup this many minutes before the block")
     links = parser.add_mutually_exclusive_group(required=True)
     links.add_argument("--lesson-url")
     links.add_argument("--ref", help="Branch, tag, or commit for the generated GitHub lesson URL")
@@ -201,7 +219,8 @@ def main(argv=None):
     try:
         result = sync_event(lesson, mode=args.mode, date=args.date, start_time=args.start_time,
                             lesson_link=link, time_zone=args.time_zone, activate=args.activate,
-                            calendar_id=args.calendar_id)
+                            calendar_id=args.calendar_id, blocked=args.blocked,
+                            reminder_minutes=args.reminder_minutes)
     except (CalendarSafetyError, CalendarHTTPError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))

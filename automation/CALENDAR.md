@@ -17,6 +17,18 @@ The selected lesson's `estimated_minutes` sets the length in minutes for
 to use a specific accessible lesson link. The repository does not receive
 personal study event data.
 
+Study blocks are optional and flexible, with no deadline or recurring rule.
+Calendar default reminders are explicitly disabled for both new and updated
+managed events. If you want one popup for a particular block, supply
+`--reminder-minutes 10` (or set `reminder_minutes=10` in the adapter).
+Omitting the option on a later sync removes the reminder from the updated
+managed block. It does not change unrelated events or personal reminders.
+
+On a rest day or during a pause, pass `--blocked` (or `blocked=True`).
+It does not access Calendar at all. Any previously created event remains
+unchanged, including an earlier explicitly opted-in reminder. Skip past
+sessions rather than backfilling dates.
+
 ## Local OAuth setup for optional writes
 
 1. In your own Google Cloud project, enable the
@@ -47,8 +59,7 @@ unrelated, recurring, guest-bearing or running sessions, and refuses ambiguous
 multiple matches. Updates use the event ETag to avoid overwriting concurrent
 changes. No event is deleted. Keep scheduled invocations serialized: Google
 Calendar supplies no transaction for listing and inserting different-date
-events in one request. This adapter does not check free/busy or change existing
-event reminders. If an HTTP conflict persists, inspect the Calendar and choose
+events in one request. This adapter does not check free/busy or replay missed sessions. If an HTTP conflict persists, inspect the Calendar and choose
 a future date rather than deleting or modifying unrelated events.
 
 API references: [events listing](https://developers.google.com/workspace/calendar/api/v3/reference/events/list),
@@ -58,3 +69,18 @@ and [conditional modification](https://developers.google.com/workspace/calendar/
 
 Run the mocked tests with:
 `python -m unittest discover -s tests -p test_calendar_sync.py`.
+
+## Respect the assistant's learning preferences
+
+Use the state-aware command for actual writes so rest, pause and snooze are
+checked against the private progress database:
+
+```sh
+python -m automation.assistant calendar-preview --date YYYY-MM-DD --start-time HH:MM
+python -m automation.assistant calendar-sync --date YYYY-MM-DD --start-time HH:MM --activate
+```
+
+The default Calendar block is silent. `--reminder-minutes 10` explicitly adds
+a Calendar popup. An already enabled Calendar-native popup is not remotely
+removed by Telegram commands; edit that block in Calendar or leave Calendar
+silent and use Telegram's reminders instead.

@@ -12,6 +12,7 @@ from automation.assessment import grade, questions, score
 
 MODES = ("quick", "standard", "deep")
 REVISION_INTERVALS = (1, 3, 7, 14, 30)
+REVIEW_LIMIT = 3
 
 
 def _local_today():
@@ -44,6 +45,7 @@ class Engine:
         self._today = today if today is not None else _local_today
         self._lessons = {}
         self._modules = {}
+        self._topic_modules = {}
         for module, lessons in modules:
             self._modules[module] = [lesson["topic_id"] for lesson in lessons]
             for lesson in lessons:
@@ -51,6 +53,7 @@ class Engine:
                 if topic_id in self._lessons:
                     raise ValueError(f"Duplicate topic ID: {topic_id}")
                 self._lessons[topic_id] = lesson
+                self._topic_modules[topic_id] = module
         with self._db() as conn:
             conn.executescript("""
                 CREATE TABLE IF NOT EXISTS settings (
@@ -59,6 +62,13 @@ class Engine:
                     paused INTEGER NOT NULL DEFAULT 0
                 );
                 INSERT OR IGNORE INTO settings(id) VALUES (1);
+                CREATE TABLE IF NOT EXISTS learning_sequence (
+                    id INTEGER PRIMARY KEY CHECK(id = 1),
+                    selected_topic TEXT,
+                    weekly_intention INTEGER
+                );
+                INSERT OR IGNORE INTO learning_sequence(id) VALUES (1);
+                CREATE TABLE IF NOT EXISTS deferred_topics (topic_id TEXT PRIMARY KEY);
                 CREATE TABLE IF NOT EXISTS progress (
                     topic_id TEXT PRIMARY KEY,
                     practice_date TEXT,
@@ -124,20 +134,85 @@ class Engine:
         with self._db(write=True) as conn:
             conn.execute("UPDATE settings SET paused=? WHERE id=1", (paused,))
 
-    def _current(self, conn):
-        done = {row[0] for row in conn.execute(
+    def _selection(self, conn):
+        return conn.execute("SELECT selected_topic,weekly_intention FROM learning_sequence WHERE id=1").fetchone()
+
+    def weekly_intention(self):
+        """Return the optional number of sessions desired per week."""
+        with self._db() as conn:
+            return self._selection(conn)["weekly_intention"]
+
+    def set_weekly_intention(self, sessions):
+        """Set a flexible intention; None clears it, never a completion quota."""
+        if sessions is not None and (type(sessions) is not int or sessions < 1):
+            raise ValueError("Choose a positive number of sessions, or leave the intention unset.")
+        with self._db(write=True) as conn:
+            conn.execute("UPDATE learning_sequence SET weekly_intention=? WHERE id=1", (sessions,))
+
+    def _deferred_ids(self, conn):
+        return {row[0] for row in conn.execute("SELECT topic_id FROM deferred_topics")}
+
+    def _done_ids(self, conn):
+        return {row[0] for row in conn.execute(
             "SELECT topic_id FROM progress WHERE completed_date IS NOT NULL")}
-        return next((lesson for key, lesson in self._lessons.items() if key not in done), None)
+
+    def _current(self, conn):
+        unavailable = self._done_ids(conn) | self._deferred_ids(conn)
+        selected = self._selection(conn)["selected_topic"]
+        if selected in self._lessons and selected not in unavailable:
+            return self._lessons[selected]
+        return next((lesson for key, lesson in self._lessons.items() if key not in unavailable), None)
 
     def current(self):
         with self._db() as conn:
             return self._current(conn)
 
+    def deferred(self):
+        """Show intentionally deferred topics in curriculum order, without deadlines."""
+        with self._db() as conn:
+            parked = self._deferred_ids(conn)
+            return [lesson for key, lesson in self._lessons.items() if key in parked]
+
+    def defer_current(self):
+        """Set the current topic aside without clearing practice or assessment."""
+        with self._db(write=True) as conn:
+            lesson = self._current(conn)
+            if lesson is None:
+                raise ValueError("No current topic to set aside.")
+            conn.execute("INSERT OR IGNORE INTO deferred_topics VALUES (?)", (lesson["topic_id"],))
+            conn.execute("UPDATE learning_sequence SET selected_topic=NULL WHERE id=1")
+            return lesson
+
+    def _select(self, conn, topic_id):
+        if topic_id not in self._lessons or topic_id in self._done_ids(conn):
+            raise ValueError("Choose an incomplete topic from the curriculum.")
+        current = self._current(conn)
+        if current is not None and current["topic_id"] != topic_id:
+            conn.execute("INSERT OR IGNORE INTO deferred_topics VALUES (?)", (current["topic_id"],))
+        conn.execute("DELETE FROM deferred_topics WHERE topic_id=?", (topic_id,))
+        conn.execute("UPDATE learning_sequence SET selected_topic=? WHERE id=1", (topic_id,))
+        return self._lessons[topic_id]
+
+    def select_topic(self, topic_id):
+        """Make an incomplete topic active, intentionally setting the prior one aside."""
+        with self._db(write=True) as conn:
+            return self._select(conn, topic_id)
+
+    def resume_topic(self, topic_id=None):
+        """Recall a deferred topic; without an ID, resume the first parked one."""
+        with self._db(write=True) as conn:
+            parked = self._deferred_ids(conn)
+            if topic_id is None:
+                topic_id = next((key for key in self._lessons if key in parked), None)
+            if topic_id not in parked or topic_id not in self._lessons:
+                raise ValueError("Choose a topic you set aside.")
+            return self._select(conn, topic_id)
+
     def _active(self, conn):
-        if self._settings(conn)["paused"]:
-            raise ValueError("Study is paused. Resume before recording progress.")
         current = self._current(conn)
         if current is None:
+            if self._deferred_ids(conn):
+                raise ValueError("Resume a topic you set aside before recording progress.")
             raise ValueError("All lessons are complete.")
         topic_id = current["topic_id"]
         conn.execute("INSERT OR IGNORE INTO progress(topic_id) VALUES (?)", (topic_id,))
@@ -221,22 +296,43 @@ class Engine:
                 UPDATE progress SET completed_date=?, review_date=?, review_stage=0
                 WHERE topic_id=?
                 """, (day, due, topic_id))
+            conn.execute("UPDATE learning_sequence SET selected_topic=NULL WHERE id=1")
             self._log(conn, day)
             return lesson
 
     def _due(self, conn, day):
+        active = self._current(conn)
+        active_module = self._topic_modules[active["topic_id"]] if active else None
+        weak = {row[0] for row in conn.execute("SELECT DISTINCT topic_id FROM weak_concepts")}
+        eligible = [row for row in conn.execute("""
+            SELECT topic_id, review_date, review_stage FROM progress
+            WHERE review_date <= ? ORDER BY review_date, topic_id
+            """, (day,)) if row["topic_id"] in self._lessons]
+        eligible.sort(key=lambda row: (row["topic_id"] not in weak,
+                                       self._topic_modules[row["topic_id"]] != active_module))
         return [
             {"topic_id": row["topic_id"], "title": self._lessons[row["topic_id"]]["title"],
              "due_date": row["review_date"], "stage": row["review_stage"]}
-            for row in conn.execute("""
-                SELECT topic_id, review_date, review_stage FROM progress
-                WHERE review_date <= ? ORDER BY review_date, topic_id
-                """, (day,)) if row["topic_id"] in self._lessons
+            for row in eligible[:REVIEW_LIMIT]
         ]
 
     def due(self):
+        """Offer a small optional review set, prioritizing weak and related topics."""
         with self._db() as conn:
             return self._due(conn, self._date().isoformat())
+
+    def postpone_revision(self, topic_id, days=7):
+        """Move a planned review later without recording a failed revision."""
+        if type(days) is not int or not 1 <= days <= 365:
+            raise ValueError("Choose between 1 and 365 days.")
+        today = self._date()
+        with self._db(write=True) as conn:
+            row = conn.execute("SELECT review_date FROM progress WHERE topic_id=?", (topic_id,)).fetchone()
+            if topic_id not in self._lessons or row is None or row["review_date"] is None:
+                raise ValueError("This topic has no planned review.")
+            next_day = (max(today, date.fromisoformat(row["review_date"])) + timedelta(days=days)).isoformat()
+            conn.execute("UPDATE progress SET review_date=? WHERE topic_id=?", (next_day, topic_id))
+            return next_day
 
     def revision(self, topic_id, success):
         if type(success) is not bool:
@@ -244,13 +340,11 @@ class Engine:
         today = self._date()
         day = today.isoformat()
         with self._db(write=True) as conn:
-            if self._settings(conn)["paused"]:
-                raise ValueError("Study is paused. Resume before recording revision.")
             row = conn.execute(
                 "SELECT review_date, review_stage FROM progress WHERE topic_id=?", (topic_id,)).fetchone()
             if (topic_id not in self._lessons or row is None or row["review_date"] is None
                     or row["review_date"] > day):
-                raise ValueError("This topic has no revision due yet.")
+                raise ValueError("A review is not available for this topic yet.")
             stage = row["review_stage"] + 1 if success else 0
             next_day = ((today + timedelta(days=REVISION_INTERVALS[stage])).isoformat()
                         if stage < len(REVISION_INTERVALS) else None)
@@ -261,17 +355,6 @@ class Engine:
             self._log(conn, day)
             return next_day
 
-    @staticmethod
-    def _streak(days, today):
-        active = set(days)
-        if today.isoformat() not in active:
-            today -= timedelta(days=1)
-        streak = 0
-        while today.isoformat() in active:
-            streak += 1
-            today -= timedelta(days=1)
-        return streak
-
     def _status(self, conn, today):
         settings = self._settings(conn)
         current = self._current(conn)
@@ -279,14 +362,16 @@ class Engine:
                            (current["topic_id"],)).fetchone() if current else None
         completed = sum(r[0] in self._lessons for r in conn.execute(
             "SELECT topic_id FROM progress WHERE completed_date IS NOT NULL"))
-        days = [r[0] for r in conn.execute("SELECT day FROM study_dates ORDER BY day")]
+        parked = self._deferred_ids(conn)
         return {
             "mode": settings["mode"], "paused": bool(settings["paused"]), "current": current,
             "total": len(self._lessons), "completed": completed,
             "practice_confirmed": bool(row and row["practice_date"]),
             "assessment_confirmed": bool(row and row["assessment_date"]),
             "practice_url": row["practice_url"] if row else None,
-            "due_count": len(self._due(conn, today.isoformat())), "streak": self._streak(days, today),
+            "weekly_intention": self._selection(conn)["weekly_intention"],
+            "deferred_topics": [{"topic_id": key, "title": lesson["title"]}
+                                for key, lesson in self._lessons.items() if key in parked],
         }
 
     def status(self):
@@ -339,6 +424,9 @@ class Engine:
             "weak_concepts": weak,
             "revision_results": [item for item in report["revisions"] if start <= item["day"] <= today.isoformat()],
             "due": report["due"],
-            "priority": ("Review due topics, then work on the current topic." if report["due"] else
-                         "Continue the current topic at your chosen pace." if current else "Revisit a topic or try an independent exercise.")
+            "weekly_intention": report["weekly_intention"],
+            "deferred_topics": report["deferred_topics"],
+            "priority": ("Continue your current topic, or try an optional review." if current else
+                         "Resume a topic you set aside when you feel ready." if report["deferred_topics"] else
+                         "Revisit a topic or try an independent exercise.")
         }

@@ -5,19 +5,18 @@ import os
 import sqlite3
 import time
 from contextlib import closing
-from datetime import datetime, time as wall_time
+from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from automation.bot import Bot
-from automation.calendar_sync import preview_event
+from automation.calendar_sync import CalendarHTTPError, CalendarSafetyError, sync_event
 from automation.engine import Engine
 from automation.lessons import lesson_url, load_modules
+from automation.notifications import DHAKA, Preferences
 from automation.telegram_delivery import Telegram, TelegramError, deliver, format_lesson, split_text
 
 DEFAULT_DB = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "ai-engineering" / "progress.sqlite3"
 DEFAULT_REF = "feat/personal-learning-assistant"
-DHAKA = ZoneInfo("Asia/Dhaka")
 
 
 def telegram_from_env():
@@ -28,12 +27,17 @@ def telegram_from_env():
     return Telegram(os.environ.get("TELEGRAM_BOT_TOKEN")), int(chat)
 
 
-def one_delivery(client, chat, engine, db, ref, *, now):
+def one_delivery(client, chat, engine, db, ref, *, now, mode="scheduled", revision_hint=False):
     current = engine.current()
     if engine.paused() or current is None:
         return {"status": "paused" if engine.paused() else "complete"}
     tid = current["topic_id"]
-    text = format_lesson(current, engine.mode(), lesson_url(tid, ref))
+    if mode == "gentle":
+        text = f"If you have study time, your current topic is {current['title']}. Use /today whenever you're ready."
+    else:
+        text = format_lesson(current, engine.mode(), lesson_url(tid, ref))
+    if revision_hint and engine.due():
+        text += "\n\nOptional: use /revision for a short recall exercise."
     return deliver(client, chat, db, now.astimezone(DHAKA).date(), [tid], text)
 
 
@@ -50,16 +54,26 @@ def take_update(db, update_id):
         return row[0] if row else None
 
 
-def run_polling(client, chat, engine, modules, db, ref, study_time=None):
-    bot = Bot(engine, modules, chat, ref, study_time.isoformat(timespec="minutes") if study_time else None)
+def automatic_delivery(client, chat, engine, prefs, db, ref, *, now):
+    mode = prefs.automatic_mode(now)
+    if mode is None or engine.current() is None:
+        return {"status": "skipped"}
+    return one_delivery(client, chat, engine, db, ref, now=now, mode=mode,
+                        revision_hint=bool(prefs.get()["revision_hint"]))
+
+
+def run_polling(client, chat, engine, modules, db, ref):
+    prefs = Preferences(engine)
+    bot = Bot(engine, modules, chat, ref, preferences=prefs)
     attempted = None
     while True:
         try:
             now = datetime.now(DHAKA)
-            if study_time and now.time() >= study_time and attempted != now.date() and not engine.paused():
-                result = one_delivery(client, chat, engine, db, ref, now=now)
-                attempted = now.date()
-                print("Daily delivery:", result["status"], flush=True)
+            if attempted != now.date():
+                result = automatic_delivery(client, chat, engine, prefs, db, ref, now=now)
+                if result["status"] != "skipped":
+                    attempted = now.date()
+                    print("Study notification:", result["status"], flush=True)
             for update in client.updates(offset=take_update(db, None), timeout=20):
                 if isinstance(update, dict) and type(update.get("update_id")) is int:
                     # At-most-once command execution; a crash can leave a response unsent.
@@ -81,18 +95,17 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="action", required=True)
     for name in ("preview", "progress", "report", "deliver"):
         sub.add_parser(name)
-    cal = sub.add_parser("calendar-preview")
-    cal.add_argument("--date", required=True)
-    cal.add_argument("--start-time", required=True)
-    bot = sub.add_parser("poll")
-    bot.add_argument("--delivery-time", type=wall_time.fromisoformat,
-                     help="Explicitly enable scheduled delivery with an Asia/Dhaka HH:MM time")
+    for name in ("calendar-preview", "calendar-sync"):
+        cal = sub.add_parser(name)
+        cal.add_argument("--date", required=True)
+        cal.add_argument("--start-time", required=True)
+        cal.add_argument("--reminder-minutes", type=int)
+        if name == "calendar-sync":
+            cal.add_argument("--activate", action="store_true")
+            cal.add_argument("--calendar-id", default="primary")
+    sub.add_parser("poll")
     try:
         args = parser.parse_args(argv)
-        if args.action == "poll" and args.delivery_time and (
-            args.delivery_time.tzinfo or args.delivery_time.second or args.delivery_time.microsecond
-        ):
-            raise ValueError("Use local HH:MM for --delivery-time.")
         modules = load_modules()
         engine = Engine(args.db, modules)
         if args.action == "preview":
@@ -102,21 +115,29 @@ def main(argv=None):
         elif args.action in ("progress", "report"):
             print(json.dumps(engine.status() if args.action == "progress" else engine.weekly(),
                              ensure_ascii=False, indent=2))
-        elif args.action == "calendar-preview":
+        elif args.action in ("calendar-preview", "calendar-sync"):
             current = engine.current()
             if current is None:
-                raise ValueError("No current topic; all curriculum topics are complete.")
-            event = preview_event(current, mode=engine.mode(), date=args.date, start_time=args.start_time,
-                                  lesson_link=lesson_url(current["topic_id"], args.ref))
-            print(json.dumps(event, ensure_ascii=False, indent=2))
+                raise ValueError("No current topic. Use /return to pick up a topic you set aside.")
+            now = datetime.now(DHAKA)
+            when = datetime.fromisoformat(f"{args.date}T{args.start_time}").replace(tzinfo=DHAKA)
+            prefs = Preferences(engine)
+            result = sync_event(
+                current, mode=engine.mode(), date=args.date, start_time=args.start_time,
+                lesson_link=lesson_url(current["topic_id"], args.ref),
+                activate=getattr(args, "activate", False), calendar_id=getattr(args, "calendar_id", "primary"),
+                now=now, blocked=prefs.blocked(now) or prefs.blocked(when),
+                reminder_minutes=args.reminder_minutes,
+            )
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             client, chat = telegram_from_env()
             if args.action == "deliver":
                 result = one_delivery(client, chat, engine, args.db, args.ref, now=datetime.now(DHAKA))
                 print("Manual daily delivery:", result["status"])
                 return int(result["status"] not in {"delivered", "paused", "complete"})
-            run_polling(client, chat, engine, modules, args.db, args.ref, args.delivery_time)
-    except (TelegramError, ValueError) as error:
+            run_polling(client, chat, engine, modules, args.db, args.ref)
+    except (TelegramError, ValueError, CalendarHTTPError, CalendarSafetyError) as error:
         parser.exit(1, f"{error}\n")
     except KeyboardInterrupt:
         return 0

@@ -41,12 +41,22 @@ python -m automation.assistant deliver
 python -m automation.assistant poll
 ```
 
-To enable daily delivery **after choosing your preferred time**, run
-`python -m automation.assistant poll --delivery-time HH:MM` with that
-Asia/Dhaka time. Use one long-running process and persistent disk. If
-the device sleeps, messages won't go out until it resumes; a previous day
-is not replayed. Stop the process to disable delivery. /pause preserves the
-current topic and prevents scheduled sending; /resume continues from it.
+The default is **On Demand**. Even when polling is running, automatic
+delivery is off until you explicitly set a mode in your private Telegram chat:
+
+| Telegram command | Behavior |
+| --- | --- |
+| `/settings demand` | No automatic notifications. Use `/today` whenever you want. |
+| `/settings gentle HH:MM` | At most one short reminder about your current topic that local day. |
+| `/settings scheduled HH:MM` | At most one delivery of the current lesson that local day. |
+
+Times are in Asia/Dhaka. Only the current day's 30-minute delivery window is
+eligible; there is no catch-up after sleep or downtime. No response is required
+to stop follow-ups: there are none. One runtime and a persistent disk are
+required. `/rest` silences the current local day, `/snooze 2h` silences a
+bounded interval, `/pause` silences indefinitely, and `/resume` clears
+suppression without changing the active topic, quiz, or chosen mode.
+`/today` still works while reminders are suppressed.
 
 `deliver` shares the delivery ledger with the polling process; an identical
 same-date retry will not resend confirmed parts. If the server outcome is
@@ -66,12 +76,19 @@ or erases its disk is unsuitable for reliable delivery, and no hosting was purch
 3. After reviewing your answers and running your work, use /assessed yes and
    /practiced. Optionally add a real GitHub commit URL to /practiced; the
    assistant validates its format but doesn't claim to have verified its content.
-4. /done advances only with both confirmations and at least 80% on lessons
+4. /next (or /done) advances only with both confirmations and at least 80% on lessons
    with objective questions. Most existing lessons have qualitative questions,
    so they use self-assessment; the first lesson has a real scored example.
-5. /revision, /revisit TOPIC, /revise TOPIC pass|retry, and /report support
-   recall and review without watching the video again. Reviews are batched; no
-   automatic revision alerts or weekly reports are scheduled.
+5. /defer sets the current topic aside without a deadline. /return or
+   /return TOPIC picks it up where you left off; /return list shows the choices.
+   /settings intention 3 sets an optional weekly intention of three study
+   sessions, not a minimum or a schedule. /settings intention off clears it.
+6. /revision offers up to three related reviews and prioritizes weak concepts;
+   /postpone TOPIC [DAYS] sets one aside. Use /revisit TOPIC and
+   /revise TOPIC pass|retry to record recall practice. Optional hints enabled
+   by /settings revisions on fit inside the one daily message; there are no
+   separate revision alerts. /report summarizes progress without streaks,
+   overdue counts, or penalties.
 
 Progress is stored under `${XDG_STATE_HOME:-$HOME/.local/state}/ai-engineering/`
 in `progress.sqlite3` (or at an explicit `--db` path outside the repository).
@@ -81,13 +98,17 @@ file to private storage, or use Python's sqlite3 Connection.backup method
 for a consistent online copy. Restore while stopped, using the same
 `--db` path, keep permissions owner-only, then run `progress` to verify.
 The database stores progress, a private delivery ledger and the polling
-offset; unfinished chat quiz responses are discarded on restart.
+offset. The current quiz position and selected objective choices persist;
+free-text responses are never stored. /quiz reset starts a new attempt.
 
 ## Calendar
 
 Run `python -m automation.assistant calendar-preview --date YYYY-MM-DD --start-time HH:MM`
 to preview the current topic and learning mode without signing in or creating
 an event. To permit writes later, see [Google Calendar setup](CALENDAR.md).
-The opt-in adapter reconciles a single upcoming managed event. No job syncs it
-automatically; leaving it disabled is the default. It does not recreate the
-old fixed course schedule.
+The opt-in adapter reconciles at most one upcoming study block, silent by
+default. The state-aware CLI refuses writes during rest, pause or snooze.
+No recurring sync, automatic backfill, or automatic theme assignment runs.
+Explicitly enabled Google popups on an already-created block are owned by
+Google Calendar; mute them there if you later pause. Keep blocks silent to
+manage reminders entirely in Telegram.

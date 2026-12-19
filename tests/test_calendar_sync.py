@@ -35,6 +35,8 @@ class CalendarSyncTests(unittest.TestCase):
         self.assertEqual(event["visibility"], "private")
         self.assertIn(OPTIONS["lesson_link"], event["description"])
         self.assertNotIn("attendees", event)
+        self.assertEqual(event["reminders"], {"useDefault": False, "overrides": []})
+        self.assertIn("skip this optional block", event["description"])
         transport.assert_not_called()
 
     def test_cli_preview_does_not_need_credentials(self):
@@ -68,7 +70,7 @@ class CalendarSyncTests(unittest.TestCase):
         self.assertEqual(patch_call.args[0], "PATCH")
         self.assertTrue(patch_call.args[1].endswith(current["id"]))
         self.assertEqual(patch_call.kwargs["headers"], {"If-Match": '"etag-1"'})
-        self.assertEqual(set(patch_call.kwargs["body"]), {"summary", "description", "start", "end", "visibility"})
+        self.assertEqual(set(patch_call.kwargs["body"]), {"summary", "description", "start", "end", "visibility", "reminders"})
         self.assertEqual(patch_call.kwargs["body"]["start"]["dateTime"], "2030-01-03T19:00:00+06:00")
 
     def test_refuses_wrong_id_owner_guests_no_etag_and_pagination(self):
@@ -117,3 +119,57 @@ class CalendarSyncTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             preview_event(LESSON, **{**OPTIONS, "date": "2030-11-03", "start_time": "01:30"},
                           time_zone="America/New_York")
+
+    def test_activated_rest_or_pause_has_no_calendar_access_or_credential_lookup(self):
+        transport = Mock(side_effect=AssertionError("Calendar accessed when blocked"))
+        with patch("automation.calendar_sync.google_transport", side_effect=AssertionError("Authentication needed")):
+            result = sync_event(LESSON, activate=True, blocked=True, transport=transport,
+                                **{**OPTIONS, "date": "invalid"})
+        self.assertEqual(result, {"action": "blocked", "event": None})
+        transport.assert_not_called()
+
+    def test_updates_existing_managed_popup_to_silent_by_default(self):
+        current = owned(reminders={"useDefault": False, "overrides": [{"method": "popup", "minutes": 10}]})
+        transport = Mock(side_effect=[{"items": [current]}, owned()])
+        result = sync_event(LESSON, activate=True, transport=transport, now=NOW, **OPTIONS)
+        self.assertEqual(result["action"], "updated")
+        self.assertEqual(transport.call_args_list[1].kwargs["body"]["reminders"],
+                         {"useDefault": False, "overrides": []})
+
+    def test_opt_in_popup_requires_explicit_valid_minutes(self):
+        transport = Mock(side_effect=[{"items": []}, owned()])
+        sync_event(LESSON, activate=True, transport=transport, now=NOW, reminder_minutes=12, **OPTIONS)
+        self.assertEqual(transport.call_args_list[1].kwargs["body"]["reminders"],
+                         {"useDefault": False, "overrides": [{"method": "popup", "minutes": 12}]})
+        with self.assertRaises(ValueError):
+            preview_event(LESSON, reminder_minutes=-1, **OPTIONS)
+
+    def test_calendar_default_notifications_are_explicitly_disabled(self):
+        current = owned(reminders={"useDefault": True})
+        transport = Mock(side_effect=[{"items": [current]}, owned()])
+        sync_event(LESSON, activate=True, transport=transport, now=NOW, **OPTIONS)
+        self.assertFalse(transport.call_args_list[1].kwargs["body"]["reminders"]["useDefault"])
+
+    def test_repeated_future_moves_reuse_one_event_and_never_backfill(self):
+        events = {}
+        methods = []
+
+        def fake(method, path, *, params=None, body=None, headers=None):
+            methods.append(method)
+            if method == "GET":
+                self.assertIn("timeMin", params)
+                return {"items": list(events.values())}
+            if method == "POST":
+                new = owned(**body)
+                events[new["id"]] = new
+                return new
+            if method == "PATCH":
+                current = events[path.rsplit("/", 1)[-1]]
+                current.update(body)
+                return current
+            self.fail(f"Unexpected Calendar call {method}")
+
+        for date in ("2030-01-02", "2030-01-03", "2030-01-05", "2030-01-05"):
+            sync_event(LESSON, activate=True, transport=fake, now=NOW, **{**OPTIONS, "date": date})
+        self.assertEqual(len(events), 1)
+        self.assertEqual(methods, ["GET", "POST", "GET", "PATCH", "GET", "PATCH", "GET"])

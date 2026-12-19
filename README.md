@@ -9,7 +9,8 @@ A self-directed learning portfolio by Md Naim Babu, focused on machine learning,
 - [Datasets](datasets/): existing shared practice data.
 - [Learning resources](RESOURCE_INDEX.md): direct topic videos, official readings and practice for all 175 lessons.
 - [Curriculum](curriculum/): learning sequence.
-- [Automation](automation/): planned learning assistant.
+- [Lesson pages](docs/curriculum/index.md): generated Markdown for the full curriculum.
+- [Personal assistant setup](automation/README.md): local preview, Telegram commands, private progress, revisions, and optional Calendar adapter.
 
 The resource index covers all ten modules, including deep learning, computer vision and modern AI. Practice notebooks are separate from the lesson plans.
 
@@ -30,4 +31,4 @@ Save your own notebooks, Python implementations and task solutions in the corres
 
 ## Status
 
-Learning in progress. Bot, calendar and automatic publishing are not yet implemented. No repository-wide license has been selected; third-party datasets retain their original terms.
+The personal assistant is implemented for a local runtime and validated with mocked services. Telegram polling and daily delivery are not running, and Google Calendar writes require separate opt-in. The public site is deferred. No repository-wide license has been selected; third-party datasets retain their original terms.

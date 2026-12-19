@@ -25,7 +25,7 @@ No formal prerequisite listed.
 
 ## Mathematical concepts
 
-No separate math notes listed; follow the lesson resources where applicable.
+- Arithmetic mean: divide the sum of valid readings by the count of valid readings. Define what to return if the count is zero.
 
 ## Primary video
 
@@ -50,10 +50,15 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Save a runnable notebook or script with explicit inputs and reproducible steps.
 - Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable.
+- For inputs 7, x, and -3, reject x and report count 2; test empty and all-invalid input without dividing by zero.
 
 ## Conceptual questions
 
 - What is dynamic typing?
+
+## Multiple-choice practice
+
+- A parser receives ['7', 'x', '-3']. Invalid numeric strings are skipped. What mean and count should it return? A. Mean 2, count 3 · B. Mean 2, count 2 · C. Mean 5, count 2
 
 ## Interview questions
 

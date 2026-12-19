@@ -14,3 +14,11 @@ token.json
 *.pt
 *.pth
 *.ckpt
+
+# Personal assistant runtime data
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*

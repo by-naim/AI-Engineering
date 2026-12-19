@@ -1,0 +1,201 @@
+"""Telegram Bot API and resumable, conservative per-day lesson delivery."""
+import hashlib
+import json
+import sqlite3
+import time
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+
+class TelegramError(RuntimeError):
+    """A Telegram error safe to show in logs (never includes URLs or secrets)."""
+
+
+class Rejected(TelegramError):
+    """Telegram explicitly rejected this request without accepting it."""
+
+
+class AmbiguousDelivery(TelegramError):
+    """The server may have received the request; never automatically repeat it."""
+
+
+def _transport(url, payload, timeout):
+    request = Request(url, json.dumps(payload).encode(), {"Content-Type": "application/json"})
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            return response.status, json.load(response)
+    except HTTPError as response:
+        with response:
+            try:
+                return response.code, json.load(response)
+            except (ValueError, OSError):
+                return response.code, {}
+
+
+class Telegram:
+    def __init__(self, token, transport=None, sleep=time.sleep, max_retries=2, max_retry_after=30):
+        if not token or any(c not in "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:_-" for c in token):
+            raise ValueError("Missing or invalid Telegram bot token")
+        self._token = token
+        self._transport = transport or _transport
+        self._sleep = sleep
+        self._max_retries = max_retries
+        self._max_retry_after = max_retry_after
+
+    def _call(self, method, payload, timeout=15):
+        url = "https://api.telegram.org/bot" + self._token + "/" + method
+        for attempt in range(self._max_retries + 1):
+            try:
+                status, body = self._transport(url, payload, timeout)
+            except Exception:
+                raise AmbiguousDelivery("Telegram request failed; server outcome is unknown") from None
+            if not isinstance(body, dict):
+                raise AmbiguousDelivery("Telegram returned an invalid response")
+            if status == 429 or body.get("error_code") == 429:
+                parameters = body.get("parameters")
+                wait = parameters.get("retry_after", 1) if isinstance(parameters, dict) else 1
+                if attempt == self._max_retries or type(wait) is not int or not 0 <= wait <= self._max_retry_after:
+                    raise Rejected("Telegram rate limit; try again later")
+                self._sleep(wait)
+                continue
+            if status == 200 and body.get("ok") is True and "result" in body:
+                return body["result"]
+            if 400 <= status < 500 and body.get("ok") is False:
+                raise Rejected(f"Telegram rejected the request (HTTP {status})")
+            raise AmbiguousDelivery("Telegram did not confirm whether the request succeeded")
+
+    def send(self, chat_id, text):
+        result = self._call("sendMessage", {"chat_id": chat_id, "text": text, "link_preview_options": {"is_disabled": True}})
+        if not isinstance(result, dict) or type(result.get("message_id")) is not int:
+            raise AmbiguousDelivery("Telegram did not return a message ID")
+        return result["message_id"]
+
+    def updates(self, offset=None, timeout=0):
+        payload = {"timeout": timeout}
+        if offset is not None:
+            payload["offset"] = offset
+        result = self._call("getUpdates", payload, timeout=max(15, timeout + 5))
+        if not isinstance(result, list):
+            raise TelegramError("Telegram did not return an update list")
+        return result
+
+
+def split_text(text, limit=4096):
+    """Split plain text by UTF-16 code units, preserving full code points and order."""
+    if limit < 2:
+        raise ValueError("Message limit must be at least two UTF-16 code units")
+    parts = []
+    start = 0
+    while start < len(text):
+        end = start
+        size = 0
+        line_end = None
+        while end < len(text):
+            width = 2 if ord(text[end]) > 0xFFFF else 1
+            if size + width > limit:
+                break
+            size += width
+            end += 1
+            if text[end - 1] == "\n" and size > limit * 0.65:
+                line_end = end
+        if end < len(text) and line_end is not None:
+            end = line_end
+        parts.append(text[start:end])
+        start = end
+    return parts
+
+
+def format_lesson(lesson, mode, url):
+    """Create a readable plain-text lesson without Telegram markup escaping."""
+    if mode not in ("quick", "standard", "deep"):
+        raise ValueError("Unknown lesson mode")
+    module = lesson["topic_id"].rsplit("-", 1)[0].replace("-", " ").title()
+    blocks = [f"AI ENGINEERING — TODAY'S LEARNING\nModule: {module}\n{lesson['title']}\n"
+              f"{lesson['topic_id']} • {mode.title()} mode • {lesson['estimated_minutes'][mode]} min"]
+    if mode == "quick":
+        blocks.append("Video optional. Start with active recall and the coding challenge.")
+    elif mode == "deep":
+        blocks.append("Explain the reasoning, then compare an experiment and analyze a failure.")
+    resources = lesson["resources"]
+    def section(label, entries, empty="None listed."):
+        blocks.append(label + "\n" + ("\n".join(f"• {entry}" for entry in entries) if entries else empty))
+    def video(item):
+        details = list(item.get("sections", [])) + [str(item[k]) for k in ("segment", "chapter", "coverage_note") if item.get(k)]
+        seconds = item.get("duration_seconds")
+        runtime = "runtime unconfirmed" if seconds is None else f"{seconds // 60}:{seconds % 60:02d}"
+        result = f"{item['title']} ({item['creator']}; {runtime})\n{item['url']}"
+        return result + ("\n" + "\n".join(details) if details else "")
+    def linked(item):
+        return item["title"] + (f": {item['url']}" if item.get("url") else "")
+    section("Objectives", lesson["objectives"])
+    primary = resources.get("primary_video")
+    section("Primary video", [video(primary)] if primary else [], "No primary video assigned.")
+    if resources.get("alternative_videos"):
+        section("Optional videos", [video(item) for item in resources["alternative_videos"]])
+    section("Readings", [linked(item) for item in resources.get("readings", [])])
+    section("Practice data", [linked(item) + (f"\n{item['instructions']}" if item.get("instructions") else "")
+                              for item in resources.get("datasets", [])])
+    practice = lesson["practice"]
+    section("Practical tasks", practice["tasks"])
+    if practice.get("acceptance_criteria"):
+        section("Acceptance criteria", practice["acceptance_criteria"])
+    assessment = lesson["assessment"]
+    section("Concept questions", assessment["concept"])
+    section("Interview practice", assessment["interview"])
+    section("Coding challenge", assessment["coding"])
+    blocks.append("Lesson page\n" + url)
+    return "\n\n".join(blocks)
+
+
+def deliver(client, chat_id, db, local_date, topic_ids, text):
+    """Deliver once per chat/local day; SQLite reserves each part before any send."""
+    own = not isinstance(db, sqlite3.Connection)
+    conn = sqlite3.connect(db) if own else db
+    try:
+        return _deliver(client, str(chat_id), conn, str(local_date), tuple(topic_ids), text)
+    finally:
+        if own:
+            conn.close()
+
+
+def _deliver(client, chat_id, conn, day, topic_ids, text):
+    parts = split_text(text)
+    if not parts:
+        raise ValueError("Cannot deliver an empty lesson")
+    digest = hashlib.sha256(json.dumps([topic_ids, parts], ensure_ascii=False).encode()).hexdigest()
+    with conn:
+        conn.execute("""CREATE TABLE IF NOT EXISTS telegram_day (
+            chat_id TEXT NOT NULL, day TEXT NOT NULL, digest TEXT NOT NULL, PRIMARY KEY (chat_id, day))""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS telegram_part (
+            chat_id TEXT NOT NULL, day TEXT NOT NULL, part INTEGER NOT NULL,
+            state TEXT NOT NULL, message_id INTEGER,
+            PRIMARY KEY (chat_id, day, part))""")
+        conn.execute("INSERT OR IGNORE INTO telegram_day VALUES (?,?,?)", (chat_id, day, digest))
+        existing = conn.execute("SELECT digest FROM telegram_day WHERE chat_id=? AND day=?", (chat_id, day)).fetchone()[0]
+    if existing != digest:
+        return {"status": "conflict", "message_ids": [], "parts": len(parts)}
+    sent = []
+    for ordinal, part in enumerate(parts):
+        key = (chat_id, day, ordinal)
+        with conn:
+            reserved = conn.execute("INSERT OR IGNORE INTO telegram_part VALUES (?,?,?,'reserved',NULL)", key).rowcount
+            record = conn.execute("SELECT state,message_id FROM telegram_part WHERE chat_id=? AND day=? AND part=?", key).fetchone()
+        if not reserved:
+            if record[0] != "sent":
+                return {"status": "uncertain", "message_ids": sent, "parts": len(parts)}
+            sent.append(record[1])
+            continue
+        try:
+            message_id = client.send(chat_id, part)
+        except Rejected:
+            with conn:
+                conn.execute("DELETE FROM telegram_part WHERE chat_id=? AND day=? AND part=?", key)
+            return {"status": "rejected", "message_ids": sent, "parts": len(parts)}
+        except AmbiguousDelivery:
+            # A committed reservation survives process crashes and unknown network outcomes.
+            return {"status": "uncertain", "message_ids": sent, "parts": len(parts)}
+        with conn:
+            conn.execute("UPDATE telegram_part SET state='sent', message_id=? WHERE chat_id=? AND day=? AND part=?",
+                         (message_id, *key))
+        sent.append(message_id)
+    return {"status": "delivered", "message_ids": sent, "parts": len(parts)}

@@ -82,6 +82,10 @@ def render_lesson(module_id, lesson, previous=None, following=None):
     section("Practical implementation", practice["tasks"])
     section("Acceptance criteria", practice["acceptance_criteria"])
     section("Conceptual questions", quiz["concept"])
+    if quiz.get("objective"):
+        section("Multiple-choice practice", [f"{q['prompt']} " + " · ".join(
+            f"{chr(65 + i)}. {choice}" for i, choice in enumerate(q["choices"])
+        ) for q in quiz["objective"]])
     section("Interview questions", quiz["interview"])
     section("Independent coding challenges", quiz["coding"])
     if following:

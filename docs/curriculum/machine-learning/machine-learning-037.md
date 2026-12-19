@@ -1,0 +1,68 @@
+<!-- Generated from curriculum JSON. Do not edit. -->
+
+# Classification project
+
+Module: Machine Learning · Topic ID: `machine-learning-037`
+
+[Module index](index.md) · [Curriculum index](../index.md)
+
+This page is a learning guide, not evidence of learner completion.
+
+## Estimated time
+
+- Quick Revision: 35 min
+- Standard Learning: 75 min
+- Deep Learning Session: 150 min
+
+## Learning objectives
+
+- Explain Classification project and its limitations
+- Complete and evaluate the practical task independently
+
+## Prerequisites
+
+No formal prerequisite listed. Suggested warm-up: [Regression project](<machine-learning-036.md>).
+
+## Mathematical concepts
+
+No separate math notes listed; follow the lesson resources where applicable.
+
+## Primary video
+
+- [Email Spam Classifier | SMS Spam Classifier | End to End Project | Heroku Deployment](<https://www.youtube.com/watch?v=YncZ0WwxyzU>) · CampusX · 99:39
+  - 07:30 cleaning; 29:17 preprocessing; 54:25 models; 01:09:17 improving performance
+  - Scope: Skip the historical Heroku deployment section if your goal is classification.
+
+## Official documentation
+
+- [Column Transformer with Mixed Types (Titanic classification)](<https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html>)
+
+## Practice data
+
+- Local synthetic or permitted public data: If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it.
+
+## Practical implementation
+
+- Build a breast cancer classification benchmark with leakage-safe validation
+- Record reproducible results, one failure case and a justified improvement.
+
+## Acceptance criteria
+
+- Save a runnable notebook or script with explicit inputs and reproducible steps.
+- Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable.
+
+## Conceptual questions
+
+- How would you choose a decision threshold?
+
+## Interview questions
+
+- Explain your design choices and limitations for Classification project using the experiment as evidence.
+
+## Independent coding challenges
+
+- Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+Next in this module: [ML interview review](<machine-learning-038.md>)
+
+[Source JSON](../../../curriculum/lessons/machine-learning-037.json)

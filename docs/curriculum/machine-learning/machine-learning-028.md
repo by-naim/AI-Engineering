@@ -1,0 +1,67 @@
+<!-- Generated from curriculum JSON. Do not edit. -->
+
+# PCA
+
+Module: Machine Learning · Topic ID: `machine-learning-028`
+
+[Module index](index.md) · [Curriculum index](../index.md)
+
+This page is a learning guide, not evidence of learner completion.
+
+## Estimated time
+
+- Quick Revision: 35 min
+- Standard Learning: 75 min
+- Deep Learning Session: 150 min
+
+## Learning objectives
+
+- Explain PCA and its limitations
+- Complete and evaluate the practical task independently
+
+## Prerequisites
+
+No formal prerequisite listed. Suggested warm-up: [DBSCAN](<machine-learning-027.md>).
+
+## Mathematical concepts
+
+No separate math notes listed; follow the lesson resources where applicable.
+
+## Primary video
+
+- [StatQuest: Principal Component Analysis (PCA), Step-by-Step](<https://www.youtube.com/watch?v=FgakZw6K1QQ>) · StatQuest with Josh Starmer · 21:57
+  - Scope: Creator-index verification; playback not tested.
+
+## Official documentation
+
+- [Principal component analysis (PCA)](<https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca>)
+
+## Practice data
+
+- Local synthetic or permitted public data: If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it.
+
+## Practical implementation
+
+- Apply PCA to digits data and plot explained variance
+- Record reproducible results, one failure case and a justified improvement.
+
+## Acceptance criteria
+
+- Save a runnable notebook or script with explicit inputs and reproducible steps.
+- Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable.
+
+## Conceptual questions
+
+- Why should feature scale be considered before PCA?
+
+## Interview questions
+
+- Explain your design choices and limitations for PCA using the experiment as evidence.
+
+## Independent coding challenges
+
+- Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+Next in this module: [Anomaly detection](<machine-learning-029.md>)
+
+[Source JSON](../../../curriculum/lessons/machine-learning-028.json)

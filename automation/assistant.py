@@ -16,7 +16,10 @@ from automation.notifications import DHAKA, Preferences
 from automation.telegram_delivery import Telegram, TelegramError, deliver, format_lesson, split_text
 
 DEFAULT_DB = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "ai-engineering" / "progress.sqlite3"
-DEFAULT_REF = "feat/personal-learning-assistant"
+DEFAULT_REF = "main"
+# Updates expire after 24 h. Expire our old watermark before Telegram may
+# restart its update ID sequence following a week without new updates.
+OFFSET_LIFETIME = 25 * 60 * 60
 
 
 def telegram_from_env():
@@ -41,14 +44,22 @@ def one_delivery(client, chat, engine, db, ref, *, now, mode="scheduled", revisi
     return deliver(client, chat, db, now.astimezone(DHAKA).date(), [tid], text)
 
 
-def take_update(db, update_id):
+def take_update(db, update_id, *, timestamp=None):
+    timestamp = int(time.time()) if timestamp is None else timestamp
     with closing(sqlite3.connect(db)) as conn, conn:
         conn.execute("""CREATE TABLE IF NOT EXISTS bot_state (
-            singleton INTEGER PRIMARY KEY CHECK(singleton=1), offset INTEGER NOT NULL)""")
+            singleton INTEGER PRIMARY KEY CHECK(singleton=1), offset INTEGER NOT NULL,
+            received_at INTEGER NOT NULL)""")
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(bot_state)")}
+        if "received_at" not in columns:
+            conn.execute("ALTER TABLE bot_state ADD COLUMN received_at INTEGER")
+        conn.execute("DELETE FROM bot_state WHERE received_at IS NULL OR received_at <= ?",
+                     (timestamp - OFFSET_LIFETIME,))
         if update_id is not None:
-            n = conn.execute("""INSERT INTO bot_state VALUES (1,?)
-                 ON CONFLICT(singleton) DO UPDATE SET offset=excluded.offset
-                 WHERE excluded.offset > bot_state.offset""", (update_id + 1,)).rowcount
+            n = conn.execute("""INSERT INTO bot_state VALUES (1,?,?)
+                 ON CONFLICT(singleton) DO UPDATE
+                 SET offset=excluded.offset, received_at=excluded.received_at
+                 WHERE excluded.offset > bot_state.offset""", (update_id + 1, timestamp)).rowcount
             return n == 1
         row = conn.execute("SELECT offset FROM bot_state WHERE singleton=1").fetchone()
         return row[0] if row else None
@@ -62,27 +73,43 @@ def automatic_delivery(client, chat, engine, prefs, db, ref, *, now):
                         revision_hint=bool(prefs.get()["revision_hint"]))
 
 
+def handle_updates(client, chat, bot, db, updates):
+    for update in updates:
+        if isinstance(update, dict) and type(update.get("update_id")) is int:
+            # Take each command at most once; a crash may leave its reply unsent.
+            if not take_update(db, update["update_id"]):
+                continue
+            response = bot.handle_update(update)
+            if response:
+                for part in split_text(response):
+                    client.send(chat, part)
+
+
+def poll_step(client, chat, bot, engine, prefs, db, ref, attempted, *, now):
+    # Read queued commands before evaluating delivery, particularly after downtime.
+    # A full response may have more updates behind it (Telegram's default limit: 100).
+    queued = client.updates(offset=take_update(db, None), timeout=0)
+    handle_updates(client, chat, bot, db, queued)
+    if len(queued) >= 100:
+        return attempted
+    current_time = now()
+    if attempted != current_time.date():
+        result = automatic_delivery(client, chat, engine, prefs, db, ref, now=current_time)
+        if result["status"] != "skipped":
+            attempted = current_time.date()
+            print("Study notification:", result["status"], flush=True)
+    handle_updates(client, chat, bot, db, client.updates(offset=take_update(db, None), timeout=20))
+    return attempted
+
+
 def run_polling(client, chat, engine, modules, db, ref):
     prefs = Preferences(engine)
     bot = Bot(engine, modules, chat, ref, preferences=prefs)
     attempted = None
     while True:
         try:
-            now = datetime.now(DHAKA)
-            if attempted != now.date():
-                result = automatic_delivery(client, chat, engine, prefs, db, ref, now=now)
-                if result["status"] != "skipped":
-                    attempted = now.date()
-                    print("Study notification:", result["status"], flush=True)
-            for update in client.updates(offset=take_update(db, None), timeout=20):
-                if isinstance(update, dict) and type(update.get("update_id")) is int:
-                    # At-most-once command execution; a crash can leave a response unsent.
-                    if not take_update(db, update["update_id"]):
-                        continue
-                    response = bot.handle_update(update)
-                    if response:
-                        for part in split_text(response):
-                            client.send(chat, part)
+            attempted = poll_step(client, chat, bot, engine, prefs, db, ref, attempted,
+                                  now=lambda: datetime.now(DHAKA))
         except TelegramError as error:
             print(str(error), flush=True)
             time.sleep(10)
@@ -108,10 +135,12 @@ def main(argv=None):
         args = parser.parse_args(argv)
         modules = load_modules()
         engine = Engine(args.db, modules)
+        args.db = engine.path
         if args.action == "preview":
             current = engine.current()
             print(format_lesson(current, engine.mode(), lesson_url(current["topic_id"], args.ref)) if current
-                  else "All curriculum topics are complete.")
+                  else ("No active topic. Use /return to resume one you set aside."
+                        if engine.deferred() else "All curriculum topics are complete."))
         elif args.action in ("progress", "report"):
             print(json.dumps(engine.status() if args.action == "progress" else engine.weekly(),
                              ensure_ascii=False, indent=2))

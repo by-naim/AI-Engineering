@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 import re
 import sqlite3
+import stat
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -30,18 +31,35 @@ def _check_practice_url(url):
     return url
 
 
+def private_database_path(path):
+    """Refuse repository paths and existing nonprivate files before SQLite opens them."""
+    requested = Path(path).expanduser().absolute()
+    resolved = requested.resolve()
+    checkout = Path(__file__).resolve().parents[1]
+    for candidate in (requested, resolved):
+        if candidate.is_relative_to(checkout) or any((p / ".git").is_file() or (p / ".git/HEAD").is_file() for p in candidate.parents):
+            raise ValueError("Keep the private progress database outside Git repositories.")
+    if requested.is_symlink():
+        raise ValueError("Use a regular private database file, not a symbolic link.")
+    resolved.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    try:
+        fd = os.open(resolved, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    except FileExistsError:
+        info = resolved.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError("Use a private regular database file with no hard links.")
+        if os.name == "posix" and (info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) & 0o077):
+            raise ValueError("The database must belong to this user with owner-only permissions (chmod 600).")
+    else:
+        os.close(fd)
+    return resolved
+
+
 class Engine:
     """Progress for ordered (module ID, lesson list) pairs from load_modules()."""
 
     def __init__(self, path, modules, *, today=None):
-        self.path = Path(path).expanduser()
-        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        try:
-            fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-        except FileExistsError:
-            pass
-        else:
-            os.close(fd)
+        self.path = private_database_path(path)
         self._today = today if today is not None else _local_today
         self._lessons = {}
         self._modules = {}

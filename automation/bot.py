@@ -139,13 +139,14 @@ class Bot:
         if cmd == "/progress":
             data = e.status()
             return plain_pairs({key: value for key, value in data.items() if key in {"mode", "paused", "total", "completed"}}) + (
-                f"\nCurrent: {current['topic_id']} · {current['title']}" if current else "\nAll curriculum topics completed.")
+                f"\nCurrent: {current['topic_id']} · {current['title']}" if current else ("\nNo active topic. Use /return to pick up a topic you set aside."
+                                 if e.deferred() else "\nAll curriculum topics completed."))
         if cmd == "/report":
             r = e.weekly()
             lines = [f"Weekly learning · {r['start']} to {r['end']}",
                      f"Completed: {len(r['completed'])} · Practice: {len(r['practices'])} "
                      f"· Revisions: {len(r['revision_results'])}",
-                     f"Current: {r['current_topic'] or 'curriculum complete'}"]
+                     f"Current: {r['current_topic'] or ('topics set aside' if e.deferred() else 'curriculum complete')}"]
             for module, result in r["modules"].items():
                 if result["completed"] or (current and current["topic_id"].startswith(module + "-")):
                     lines.append(f"{module}: {result['completed']}/{result['total']} ({result['percent']:g}%)")
@@ -244,5 +245,6 @@ class Bot:
             self.quiz_topic = None
             self.responses = {}
             nxt = e.current()
-            return f"Completed {finished['title']}. " + (f"Next: {nxt['title']}." if nxt else "All topics complete.")
+            return f"Completed {finished['title']}. " + (f"Next: {nxt['title']}." if nxt else ("No active topic. Use /return to pick up a topic you set aside."
+                                                                     if e.deferred() else "All topics complete."))
         return "Unknown command. Use /help."

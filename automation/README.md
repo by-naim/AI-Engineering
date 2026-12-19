@@ -56,7 +56,8 @@ to stop follow-ups: there are none. One runtime and a persistent disk are
 required. `/rest` silences the current local day, `/snooze 2h` silences a
 bounded interval, `/pause` silences indefinitely, and `/resume` clears
 suppression without changing the active topic, quiz, or chosen mode.
-`/today` still works while reminders are suppressed.
+`/today` still works while reminders are suppressed. A queued pause, rest,
+snooze or mode change is processed before a post-restart send.
 
 `deliver` shares the delivery ledger with the polling process; an identical
 same-date retry will not resend confirmed parts. If the server outcome is
@@ -67,6 +68,26 @@ progress store or polling host. First choice: local Linux polling. For a
 manager. A webhook would require a secured public HTTPS endpoint and a
 persistent store; webhook hosting is not implemented. A free host that sleeps
 or erases its disk is unsuitable for reliable delivery, and no hosting was purchased.
+
+## First live check (after merging to main)
+
+Use Python 3.12 or newer and a foreground terminal; no packages to install.
+Start from the cloned repository's `main` branch. Configure the token and
+your private numeric chat ID in the same local Bash shell, with echo disabled:
+
+```bash
+read -rsp 'Telegram bot token: ' TELEGRAM_BOT_TOKEN && printf '\n'
+read -rsp 'Your private Telegram chat ID: ' TELEGRAM_CHAT_ID && printf '\n'
+export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
+python3 -m automation.assistant poll
+```
+
+Never paste those values into any chat or GitHub. Keep this terminal running
+and your computer awake and online for bot responses. With the process
+stopped, it cannot answer; the database remains intact. Press Ctrl+C to stop.
+Send `/today` to the bot from your authorized DM and check that it shows the
+current lesson. This smoke test does not send reminders or mark work complete.
+If a different poller or webhook is already active, stop it before retrying.
 
 ## Study workflow
 
@@ -92,8 +113,8 @@ or erases its disk is unsuitable for reliable delivery, and no hosting was purch
 
 Progress is stored under `${XDG_STATE_HOME:-$HOME/.local/state}/ai-engineering/`
 in `progress.sqlite3` (or at an explicit `--db` path outside the repository).
-New database files are owner-only on Linux; keep backups and existing files
-private too. To back up, stop all assistant processes and copy the SQLite
+New database files are owner-only on Linux. Paths inside a checkout and
+existing files readable by another user are rejected. Keep backups private too. To back up, stop all assistant processes and copy the SQLite
 file to private storage, or use Python's sqlite3 Connection.backup method
 for a consistent online copy. Restore while stopped, using the same
 `--db` path, keep permissions owner-only, then run `progress` to verify.

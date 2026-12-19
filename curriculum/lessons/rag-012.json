@@ -1,0 +1,80 @@
+{
+  "topic_id": "rag-012",
+  "title": "RAG observability and regression tests",
+  "status": "ready",
+  "objectives": [
+    "Explain RAG observability and regression tests and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Datasets and Offline Evaluations | Introduction to LangSmith (4/12)",
+      "creator": "LangChain",
+      "url": "https://www.youtube.com/watch?v=TyxwaLr89V4",
+      "duration_seconds": 521,
+      "language": "en",
+      "purpose": "Primary explanation for RAG observability and regression tests.",
+      "coverage_note": "The demo uses a food-ordering agent, not RAG. Apply the trace-to-dataset workflow to retrieval, and keep a local fixed regression set that includes both failing and known-good cases.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel confirmed via oEmbed, duration via YouTube watch-page metadata and scope via the creator’s description. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=TyxwaLr89V4&format=json",
+      "publication_date": "2026-11-17",
+      "sections": [
+        "Building an offline dataset from LangSmith traces, then defining an evaluator for regression cases"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "LangSmith: Evaluation concepts",
+        "url": "https://docs.langchain.com/langsmith/evaluation-concepts",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "LangSmith: Observability concepts",
+        "url": "https://docs.langchain.com/langsmith/observability-concepts",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If no source is named, write eight short synthetic documents and six test queries with known supporting passages, including a query with no supporting passage. Keep those test queries separate from tuning."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Log retrieval traces and test known failure cases",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/rag/rag-012/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of RAG observability and regression tests."
+    ],
+    "interview": [
+      "Explain when to use RAG observability and regression tests and its limitations."
+    ],
+    "coding": [
+      "Log retrieval traces and test known failure cases without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

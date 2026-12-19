@@ -1,0 +1,73 @@
+{
+  "topic_id": "career-009",
+  "title": "Research paper implementation interview",
+  "status": "ready",
+  "objectives": [
+    "Explain Research paper implementation interview and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Let's reproduce GPT-2 (124M)",
+      "creator": "Andrej Karpathy",
+      "url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+      "duration_seconds": 14486,
+      "language": "en",
+      "purpose": "Primary explanation for Research paper implementation interview.",
+      "coverage_note": "Do not replicate the full training run on limited hardware; validate a small component instead.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+      "publication_date": "2024-06-09",
+      "sections": [
+        "13:47–31:00: implementing the model and loading reference weights; 31:00–41:47: forward pass and checking generation."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "OpenAI GPT-2 original code and model",
+        "url": "https://github.com/openai/gpt-2",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Reproduce one small published method and explain deviations",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/career/career-009/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Research paper implementation interview."
+    ],
+    "interview": [
+      "Explain when to use Research paper implementation interview and its limitations."
+    ],
+    "coding": [
+      "Reproduce one small published method and explain deviations without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

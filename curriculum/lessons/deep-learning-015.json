@@ -1,0 +1,70 @@
+{
+  "topic_id": "deep-learning-015",
+  "title": "Perceptron and multilayer perceptrons",
+  "status": "ready",
+  "objectives": [
+    "Explain Perceptron and multilayer perceptrons and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Neural Networks Pt. 4: Multiple Inputs and Outputs",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=83LYR-1IcjA",
+      "duration_seconds": 829,
+      "language": "en",
+      "purpose": "Primary explanation for Perceptron and multilayer perceptrons.",
+      "coverage_note": "Focuses on the transition to multi-input/output networks; implement a standalone perceptron in the lesson task.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2021-01-31"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Multilayer perceptrons",
+        "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement XOR with a small MLP",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/deep-learning/deep-learning-015/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Perceptron and multilayer perceptrons."
+    ],
+    "interview": [
+      "Explain when to use Perceptron and multilayer perceptrons and its limitations."
+    ],
+    "coding": [
+      "Implement XOR with a small MLP without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

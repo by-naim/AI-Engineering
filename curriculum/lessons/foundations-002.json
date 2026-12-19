@@ -1,0 +1,93 @@
+{
+  "topic_id": "foundations-002",
+  "title": "Python functions and collections",
+  "status": "ready",
+  "objectives": [
+    "Explain Python functions and collections without notes",
+    "Apply Python functions and collections to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Python Tutorial for Beginners 8: Functions",
+      "creator": "Corey Schafer",
+      "url": "https://www.youtube.com/watch?v=9Os0o3wzS_I",
+      "duration_seconds": 1307,
+      "language": "en",
+      "purpose": "Primary explanation for Python functions and collections.",
+      "coverage_note": "Covers defining and calling functions; the optional collections video and documentation cover containers.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=9Os0o3wzS_I",
+      "publication_date": "2017-05-17"
+    },
+    "alternative_videos": [
+      {
+        "title": "Python Tutorial for Beginners 4: Lists, Tuples, and Sets",
+        "creator": "Corey Schafer",
+        "url": "https://www.youtube.com/watch?v=W8KRzm-HUcc",
+        "duration_seconds": 1744,
+        "language": "en",
+        "purpose": "Optional supplement for Python functions and collections.",
+        "coverage_note": "Lists, tuples and sets; use the reading for dictionaries.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=W8KRzm-HUcc",
+        "publication_date": "2017-05-17"
+      }
+    ],
+    "readings": [
+      {
+        "title": "Defining functions",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement a word-frequency function and return the top five words with deterministic tie breaking.",
+      "Test repeated words, ties and empty input."
+    ],
+    "repository_path": "01-foundations/practice/foundations-002/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "When would you use a set instead of a list?"
+    ],
+    "interview": [
+      "Explain mutable default arguments."
+    ],
+    "coding": [
+      "Test repeated words, ties and empty input."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

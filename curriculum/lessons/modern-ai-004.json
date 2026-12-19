@@ -1,0 +1,73 @@
+{
+  "topic_id": "modern-ai-004",
+  "title": "Vision-language models",
+  "status": "ready",
+  "objectives": [
+    "Explain Vision-language models and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Stanford CS25: V4 I From Large Language Models to Large Multimodal Models",
+      "creator": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=cYfKQ6YG9Qo",
+      "duration_seconds": 4803,
+      "language": "en",
+      "purpose": "Primary explanation for Vision-language models.",
+      "coverage_note": "Research talk, not an end-to-end training tutorial.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=cYfKQ6YG9Qo&format=json",
+      "publication_date": "2024-05-30",
+      "sections": [
+        "Focus on the transition from language models to image-language instruction following"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Hugging Face: Image-text-to-text",
+        "url": "https://huggingface.co/docs/transformers/tasks/image_text_to_text",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, construct a fixed local fixture of 12 representative inputs, with held-out cases and one expected failure. Use simulated services or a small model; no paid call is required."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Evaluate a small vision-language model on permitted images",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How can visual hallucination be measured?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Vision-language models using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "topic_id": "machine-learning-002",
+  "title": "Exploratory data analysis",
+  "status": "ready",
+  "objectives": [
+    "Explain Exploratory data analysis and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Boxplots are Awesome!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=fHLhBnmwUM0",
+      "duration_seconds": 153,
+      "language": "en",
+      "purpose": "Primary explanation for Exploratory data analysis.",
+      "coverage_note": "Covers exploratory box plots, not the entire EDA workflow.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2017-07-10"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Descriptive statistics and data inspection",
+        "url": "https://pandas.pydata.org/docs/user_guide/basics.html#descriptive-statistics",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Plotting for exploratory analysis",
+        "url": "https://pandas.pydata.org/docs/user_guide/visualization.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Profile missingness, distributions and correlations in diabetes data; write three findings",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-002/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why can correlation mislead?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Exploratory data analysis using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

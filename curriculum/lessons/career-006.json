@@ -1,0 +1,74 @@
+{
+  "topic_id": "career-006",
+  "title": "Model selection interviews",
+  "status": "ready",
+  "objectives": [
+    "Explain Model selection interviews and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "ML System Design Interviews: Production ML, Features, A/B Testing & MLOps | Valerii Babushkin",
+      "creator": "DataTalksClub ⬛",
+      "url": "https://www.youtube.com/watch?v=0RsmRjar66E",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Primary explanation for Model selection interviews.",
+      "coverage_note": "Workshop conversation, not a benchmark; practice defending a baseline, split, metric and deployment trade-off under the same constraints.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=0RsmRjar66E",
+      "sections": [
+        "24:28–29:09: metrics, baselines and A/B testing; 44:11–46:02: model selection and validation."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "scikit-learn model evaluation and scoring",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare candidate models under a fixed compute budget",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/career/career-006/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "When is a simpler model preferable?",
+      "What evidence would make you replace a simple model with a more complex challenger?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Model selection interviews using the experiment as evidence.",
+      "Under a latency budget and a rare positive class, justify a baseline, leakage-safe split, primary metric and promotion threshold."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

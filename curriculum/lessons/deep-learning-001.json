@@ -1,0 +1,70 @@
+{
+  "topic_id": "deep-learning-001",
+  "title": "Neural network fundamentals",
+  "status": "ready",
+  "objectives": [
+    "Explain Neural network fundamentals and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "The Essential Main Ideas of Neural Networks",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=CqOfi41LfDw",
+      "duration_seconds": 1134,
+      "language": "en",
+      "purpose": "Primary explanation for Neural network fundamentals.",
+      "coverage_note": "Conceptual introduction; use the lesson exercise for implementation.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2020-08-30"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "What is torch.nn really?",
+        "url": "https://docs.pytorch.org/tutorials/beginner/nn_tutorial.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement a two-layer MLP forward pass using NumPy",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/deep-learning/deep-learning-001/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why are nonlinear activations needed?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Neural network fundamentals using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

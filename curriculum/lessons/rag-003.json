@@ -1,0 +1,73 @@
+{
+  "topic_id": "rag-003",
+  "title": "Embeddings and similarity",
+  "status": "ready",
+  "objectives": [
+    "Explain Embeddings and similarity and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "RAG From Scratch: Part 2 (Indexing)",
+      "creator": "LangChain",
+      "url": "https://www.youtube.com/watch?v=bjb_EMsTDKI",
+      "duration_seconds": 292,
+      "language": "en",
+      "purpose": "Primary explanation for Embeddings and similarity.",
+      "coverage_note": "The example uses provider embeddings; explicitly compare cosine and normalized dot product in the practical.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=bjb_EMsTDKI&format=json",
+      "publication_date": "2024-02-06",
+      "sections": [
+        "Embedding and indexing stage"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Sentence Transformers: Semantic Textual Similarity",
+        "url": "https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If no source is named, write eight short synthetic documents and six test queries with known supporting passages, including a query with no supporting passage. Keep those test queries separate from tuning."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Embed local documents and compute cosine similarities",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/rag/rag-003/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "When does lexical matching outperform embeddings?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Embeddings and similarity using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

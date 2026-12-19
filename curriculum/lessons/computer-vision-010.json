@@ -1,0 +1,73 @@
+{
+  "topic_id": "computer-vision-010",
+  "title": "Computer vision project",
+  "status": "ready",
+  "objectives": [
+    "Explain Computer vision project and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "YOLOv11: How to Train for Object Detection on a Custom Dataset | Step-by-step guide",
+      "creator": "Roboflow",
+      "url": "https://www.youtube.com/watch?v=etjkjZoG2F0",
+      "duration_seconds": 4308,
+      "language": "en",
+      "purpose": "Primary explanation for Computer vision project.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=etjkjZoG2F0",
+      "publication_date": "2024-10-17",
+      "sections": [
+        "27:22–34:03 Train locally; 38:04–48:19 Evaluate and run inference; optional 1:04:32–1:11:07 Deploy."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Ultralytics: Train Mode",
+        "url": "https://docs.ultralytics.com/modes/train/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Build a small detection or segmentation project with error analysis and reproducible evaluation",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How would you validate generalization across cameras?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Computer vision project using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

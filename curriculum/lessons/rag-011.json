@@ -1,0 +1,80 @@
+{
+  "topic_id": "rag-011",
+  "title": "Metadata filtering and access boundaries",
+  "status": "ready",
+  "objectives": [
+    "Explain Metadata filtering and access boundaries and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Meta Data Filters in Pinecone Vector Database",
+      "creator": "New Machina",
+      "url": "https://www.youtube.com/watch?v=ztXrf88sX-M",
+      "duration_seconds": 437,
+      "language": "en",
+      "purpose": "Primary explanation for Metadata filtering and access boundaries.",
+      "coverage_note": "Filtering is not authentication or authorization; enforce tenant boundaries in application logic.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ztXrf88sX-M&format=json",
+      "publication_date": "2024-09-25",
+      "sections": [
+        "Metadata filter construction"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Pinecone: Filter by metadata",
+        "url": "https://docs.pinecone.io/guides/search/filter-by-metadata",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Pinecone: Multitenancy",
+        "url": "https://docs.pinecone.io/guides/index-data/implement-multitenancy",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If no source is named, write eight short synthetic documents and six test queries with known supporting passages, including a query with no supporting passage. Keep those test queries separate from tuning."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Test retrieval filters against synthetic document permissions",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/rag/rag-011/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Metadata filtering and access boundaries."
+    ],
+    "interview": [
+      "Explain when to use Metadata filtering and access boundaries and its limitations."
+    ],
+    "coding": [
+      "Test retrieval filters against synthetic document permissions without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

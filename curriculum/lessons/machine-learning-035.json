@@ -1,0 +1,80 @@
+{
+  "topic_id": "machine-learning-035",
+  "title": "SHAP and LIME",
+  "status": "ready",
+  "objectives": [
+    "Explain SHAP and LIME and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Explainable AI explained! | #4 SHAP",
+      "creator": "DeepFindr",
+      "url": "https://www.youtube.com/watch?v=9haIOplEIGM",
+      "duration_seconds": 950,
+      "language": "en",
+      "purpose": "Primary explanation for SHAP and LIME.",
+      "coverage_note": "SHAP focus; use the lesson reading for LIME.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=9haIOplEIGM",
+      "publication_date": "2021-03-09",
+      "sections": [
+        "03:50 Shapley values; 09:34 code examples; 14:30 visualization"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "SHAP documentation",
+        "url": "https://shap.readthedocs.io/en/latest/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "LIME: official implementation and examples",
+        "url": "https://github.com/marcotcr/lime",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Explain tree predictions using SHAP and compare local explanations with LIME",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-035/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why are feature attributions not causal effects?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for SHAP and LIME using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

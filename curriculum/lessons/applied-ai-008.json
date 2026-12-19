@@ -1,0 +1,73 @@
+{
+  "topic_id": "applied-ai-008",
+  "title": "Model artifact testing",
+  "status": "ready",
+  "objectives": [
+    "Explain Model artifact testing and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Lecture 03: Troubleshooting & Testing (FSDL 2022)",
+      "creator": "The Full Stack",
+      "url": "https://www.youtube.com/watch?v=RLemHNAO5Lw",
+      "duration_seconds": 2561,
+      "language": "en",
+      "purpose": "Primary explanation for Model artifact testing.",
+      "coverage_note": "Use the lesson exercise to apply those checks to a reloaded artifact.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=RLemHNAO5Lw",
+      "publication_date": "2022-08-22",
+      "sections": [
+        "26:43–30:59: Testing models"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "MLflow model validation",
+        "url": "https://mlflow.org/docs/latest/ml/evaluation/model-eval/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Test serialization parity and prediction invariants",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-008/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Model artifact testing."
+    ],
+    "interview": [
+      "Explain when to use Model artifact testing and its limitations."
+    ],
+    "coding": [
+      "Test serialization parity and prediction invariants without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "topic_id": "computer-vision-001",
+  "title": "Image representation and OpenCV",
+  "status": "ready",
+  "objectives": [
+    "Explain Image representation and OpenCV and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "OpenCV Course - Full Tutorial with Python",
+      "creator": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=oXlwWbU8l2o",
+      "duration_seconds": 13302,
+      "language": "en",
+      "purpose": "Primary explanation for Image representation and OpenCV.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=oXlwWbU8l2o",
+      "publication_date": "2020-11-03",
+      "sections": [
+        "00:04:12–00:12:57 Reading Images & Video; 01:12:53–01:23:10 Color Spaces"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "OpenCV: Basic Operations on Images",
+        "url": "https://docs.opencv.org/4.x/d3/df2/tutorial_py_basic_ops.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Load and inspect image arrays, channels and pixel ranges",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-001/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do RGB and BGR differ?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Image representation and OpenCV using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

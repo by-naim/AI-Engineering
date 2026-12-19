@@ -1,0 +1,73 @@
+{
+  "topic_id": "nlp-004",
+  "title": "Sequence modeling for text: applied review",
+  "status": "ready",
+  "objectives": [
+    "Explain Sequence modeling for text: applied review and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Stanford CS224N: NLP with Deep Learning | Spring 2024 | Lecture 5 - Recurrent Neural Networks",
+      "creator": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=fyc0Jzr74y4",
+      "duration_seconds": 4732,
+      "language": "en",
+      "purpose": "Primary explanation for Sequence modeling for text: applied review.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=fyc0Jzr74y4",
+      "publication_date": "2025-03-04",
+      "sections": [
+        "Language Modeling and RNN Language Models: compare fixed windows with recurrent hidden states."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "PyTorch: GRU",
+        "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.GRU.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Train a tiny sequence classifier and compare pooled embeddings",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/nlp/nlp-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does padding affect recurrent models?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Sequence modeling for text: applied review using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

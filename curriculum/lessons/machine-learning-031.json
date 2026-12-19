@@ -1,0 +1,73 @@
+{
+  "topic_id": "machine-learning-031",
+  "title": "Hyperparameter tuning",
+  "status": "ready",
+  "objectives": [
+    "Explain Hyperparameter tuning and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Hyperparameter Tuning Random Forest using GridSearchCV and RandomizedSearchCV | Code Example",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=4Im0CT43QxY",
+      "duration_seconds": 703,
+      "language": "hi",
+      "purpose": "Primary explanation for Hyperparameter tuning.",
+      "coverage_note": "YouTube creator metadata verified; playback and exact runtime not tested.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=4Im0CT43QxY",
+      "publication_date": "2021-07-26",
+      "sections": [
+        "GridSearchCV and RandomizedSearchCV code example"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Tuning estimator hyperparameters",
+        "url": "https://scikit-learn.org/stable/modules/grid_search.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Run randomized search inside a held-out evaluation protocol",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-031/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why is tuning on the test set invalid?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Hyperparameter tuning using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

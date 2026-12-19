@@ -1,0 +1,80 @@
+{
+  "topic_id": "modern-ai-001",
+  "title": "Transformer architecture comparison and review",
+  "status": "ready",
+  "objectives": [
+    "Explain Transformer architecture comparison and review and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+      "creator": "3Blue1Brown",
+      "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+      "duration_seconds": 1569,
+      "language": "en",
+      "purpose": "Primary explanation for Transformer architecture comparison and review.",
+      "coverage_note": "Illustrates attention in a GPT-style model; use the Hugging Face architecture comparison and original Transformer paper before comparing masks in the practical.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=eMlx5fFNoYc&format=json",
+      "publication_date": "2024-04-07",
+      "sections": [
+        "Follow the initial attention-head and residual-update diagrams; connect the resulting token representations to another modality in the exercise."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Hugging Face LLM Course: Transformer architectures and applications",
+        "url": "https://huggingface.co/learn/llm-course/chapter1/10",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official course page opened; architecture table directly compares encoder-only, decoder-only and encoder-decoder models."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, construct a fixed local fixture of 12 representative inputs, with held-out cases and one expected failure. Use simulated services or a small model; no paid call is required."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare encoder-only, decoder-only and encoder-decoder masking on toy inputs",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-001/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Which architecture suits classification versus generation?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Transformer architecture comparison and review using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

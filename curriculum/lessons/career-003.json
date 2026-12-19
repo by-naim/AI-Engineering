@@ -1,0 +1,73 @@
+{
+  "topic_id": "career-003",
+  "title": "Computer vision portfolio project",
+  "status": "ready",
+  "objectives": [
+    "Explain Computer vision portfolio project and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "YOLOv11: How to Train for Object Detection on a Custom Dataset | Step-by-step guide",
+      "creator": "Roboflow",
+      "url": "https://www.youtube.com/watch?v=etjkjZoG2F0",
+      "duration_seconds": 4308,
+      "language": "en",
+      "purpose": "Primary explanation for Computer vision portfolio project.",
+      "coverage_note": "Use the project brief to add leakage-safe splits, failure examples, and a short portfolio write-up.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=etjkjZoG2F0",
+      "publication_date": "2024-10-17",
+      "sections": [
+        "02:14 (image labeling); 27:22 (training); 38:04 (evaluation); 1:04:32 (deployment)."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Ultralytics tracking mode",
+        "url": "https://docs.ultralytics.com/modes/track/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Package a CV project with annotation protocol and error analysis",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/career/career-003/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How would you handle rare classes?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Computer vision portfolio project using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

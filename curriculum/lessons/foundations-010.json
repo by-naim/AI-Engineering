@@ -1,0 +1,73 @@
+{
+  "topic_id": "foundations-010",
+  "title": "SQL for data analysis",
+  "status": "ready",
+  "objectives": [
+    "Explain SQL for data analysis without notes",
+    "Apply SQL for data analysis to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "SQL Tutorial - Full Database Course for Beginners",
+      "creator": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+      "duration_seconds": 15639,
+      "language": "en",
+      "purpose": "Primary explanation for SQL for data analysis.",
+      "coverage_note": "The video uses MySQL; follow SQLite documentation for dialect differences.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.freecodecamp.org/news/sql-and-databases-full-course/",
+      "publication_date": "2018-07-02",
+      "sections": [
+        "Watch Basic Queries (1:56:11), Functions (2:26:24), and Joins (3:01:36). Skip MySQL setup; run the exercise in local SQLite."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "SQLite SELECT: filtering, grouping and joins",
+        "url": "https://www.sqlite.org/lang_select.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create two SQLite tables and write JOIN, GROUP BY and HAVING queries using Python sqlite3.",
+      "Test unmatched rows and duplicate keys."
+    ],
+    "repository_path": "01-foundations/practice/foundations-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do WHERE and HAVING differ?"
+    ],
+    "interview": [
+      "Explain inner versus left joins."
+    ],
+    "coding": [
+      "Test unmatched rows and duplicate keys."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

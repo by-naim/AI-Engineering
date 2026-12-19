@@ -1,0 +1,73 @@
+{
+  "topic_id": "applied-ai-002",
+  "title": "Reproducible experiment packaging and audit",
+  "status": "ready",
+  "objectives": [
+    "Explain Reproducible experiment packaging and audit and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Reproducible Results with Weights&Biases",
+      "creator": "Arize AI",
+      "url": "https://www.youtube.com/watch?v=CoVjY-S9i5c",
+      "duration_seconds": 1807,
+      "language": "en",
+      "purpose": "Primary explanation for Reproducible experiment packaging and audit.",
+      "coverage_note": "Conference demo uses a specific tracker; also pin dependencies and data in your exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=CoVjY-S9i5c",
+      "publication_date": "2023-04-26",
+      "sections": [
+        "Packaging source code into reproducible runs and sharing artifacts"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "PyTorch reproducibility guidance",
+        "url": "https://docs.pytorch.org/docs/2.16/notes/randomness.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Package a seeded experiment with dependencies and a reproducibility checklist",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-002/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "What evidence supports reproducibility?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Reproducible experiment packaging and audit using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "topic_id": "modern-ai-009",
+  "title": "AI safety and responsible use",
+  "status": "ready",
+  "objectives": [
+    "Explain AI safety and responsible use and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Introduction to Responsible AI",
+      "creator": "Google Cloud",
+      "url": "https://www.youtube.com/watch?v=w_3L1Bf2P_g",
+      "duration_seconds": 476,
+      "language": "en",
+      "purpose": "Primary explanation for AI safety and responsible use.",
+      "coverage_note": "Conceptual orientation; supplement with concrete evaluation and mitigation tests.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=w_3L1Bf2P_g&format=json",
+      "publication_date": "2024-04-08",
+      "sections": [
+        "Responsible AI principles and identified risks"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, construct a fixed local fixture of 12 representative inputs, with held-out cases and one expected failure. Use simulated services or a small model; no paid call is required."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create a safety evaluation rubric and test a small model on benign boundary cases",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-009/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do you distinguish false refusals from unsafe compliance?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for AI safety and responsible use using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

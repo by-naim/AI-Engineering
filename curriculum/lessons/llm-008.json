@@ -1,0 +1,80 @@
+{
+  "topic_id": "llm-008",
+  "title": "LLM evaluation and hallucinations",
+  "status": "ready",
+  "objectives": [
+    "Explain LLM evaluation and hallucinations and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 12: Evaluation",
+      "creator": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=x-R5l2HsXqM",
+      "duration_seconds": 4848,
+      "language": "en",
+      "purpose": "Primary explanation for LLM evaluation and hallucinations.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://cs336.stanford.edu/spring2025/",
+      "publication_date": "2025-06-04",
+      "sections": [
+        "Language-model benchmark design and limitations; use the lesson exercise for targeted hallucination tests."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "OpenAI: Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+        "url": "https://arxiv.org/abs/2109.07958",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Build a small factuality and refusal evaluation set",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/llm/llm-008/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why is exact match insufficient for open-ended answers?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for LLM evaluation and hallucinations using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

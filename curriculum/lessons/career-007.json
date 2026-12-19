@@ -1,0 +1,75 @@
+{
+  "topic_id": "career-007",
+  "title": "Technical interview mock assessment",
+  "status": "ready",
+  "objectives": [
+    "Explain Technical interview mock assessment and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Full Data Science Mock Interview! (featuring Kylie Ying)",
+      "creator": "Keith Galli",
+      "url": "https://www.youtube.com/watch?v=Ft9kV5OzMa0",
+      "duration_seconds": 5254,
+      "language": "en",
+      "purpose": "Primary explanation for Technical interview mock assessment.",
+      "coverage_note": "Data-science rather than dedicated ML systems interview; keep the repository assessment rubric.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=Ft9kV5OzMa0",
+      "publication_date": "2023-01-09",
+      "sections": [
+        "09:11 (problem framing); 26:27 (model implementation); 43:03 (dataset design); 1:05:07 (feedback)."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Microsoft technical interview guidance",
+        "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Complete a timed coding and ML design mock interview and review errors",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/career/career-007/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How would you communicate uncertainty in an experiment?",
+      "What assumptions about users and data do you need before proposing a baseline?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Technical interview mock assessment using the experiment as evidence.",
+      "Walk through a vague product request: clarify the objective, define a metric and split, state a baseline, identify a deployment risk and name a fallback."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

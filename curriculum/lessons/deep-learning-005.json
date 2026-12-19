@@ -1,0 +1,70 @@
+{
+  "topic_id": "deep-learning-005",
+  "title": "Backpropagation",
+  "status": "ready",
+  "objectives": [
+    "Explain Backpropagation and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Neural Networks Pt. 2: Backpropagation Main Ideas",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=IN2XmBhILt4",
+      "duration_seconds": 1053,
+      "language": "en",
+      "purpose": "Primary explanation for Backpropagation.",
+      "coverage_note": "Introduces chain-rule intuition before tensor implementations.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2020-10-18"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Automatic differentiation with torch.autograd",
+        "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Derive and implement gradients for a tiny MLP",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/deep-learning/deep-learning-005/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does the chain rule enable backpropagation?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Backpropagation using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

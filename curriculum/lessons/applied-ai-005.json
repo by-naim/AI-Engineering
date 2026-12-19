@@ -1,0 +1,73 @@
+{
+  "topic_id": "applied-ai-005",
+  "title": "Data drift and monitoring",
+  "status": "ready",
+  "objectives": [
+    "Explain Data drift and monitoring and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "2.6. Data and prediction drift in ML.",
+      "creator": "Evidently AI",
+      "url": "https://www.youtube.com/watch?v=bMYcB_5gP4I",
+      "duration_seconds": 994,
+      "language": "en",
+      "purpose": "Primary explanation for Data drift and monitoring.",
+      "coverage_note": "Explains drift signals; add a monitoring response playbook in the exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=bMYcB_5gP4I",
+      "publication_date": "2023-10-14",
+      "sections": [
+        "00:15–04:10: prediction versus feature drift; 06:30–13:50: detection methods."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Evidently: data drift metrics",
+        "url": "https://docs.evidentlyai.com/metrics/explainer_drift",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Simulate feature drift and compare distribution and performance metrics",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-005/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why does drift not always imply performance loss?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Data drift and monitoring using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

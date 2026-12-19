@@ -1,0 +1,73 @@
+{
+  "topic_id": "modern-ai-010",
+  "title": "Multimodal embeddings and retrieval",
+  "status": "ready",
+  "objectives": [
+    "Explain Multimodal embeddings and retrieval and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Building Multi-Modal Search and RAG with Vector Databases 🚀 | LLMOps",
+      "creator": "LLMOps Space",
+      "url": "https://www.youtube.com/watch?v=b5DtAl8VulY",
+      "duration_seconds": 3098,
+      "language": "en",
+      "purpose": "Primary explanation for Multimodal embeddings and retrieval.",
+      "coverage_note": "Stack-specific example; compare text-to-image and image-to-text retrieval separately.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=b5DtAl8VulY&format=json",
+      "publication_date": "2024-03-14",
+      "sections": [
+        "Shared embedding and cross-modal retrieval demo"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Hugging Face CLIP: image and text embeddings",
+        "url": "https://huggingface.co/docs/transformers/model_doc/clip",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, construct a fixed local fixture of 12 representative inputs, with held-out cases and one expected failure. Use simulated services or a small model; no paid call is required."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Evaluate image-text retrieval on permitted examples",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Multimodal embeddings and retrieval."
+    ],
+    "interview": [
+      "Explain when to use Multimodal embeddings and retrieval and its limitations."
+    ],
+    "coding": [
+      "Evaluate image-text retrieval on permitted examples without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

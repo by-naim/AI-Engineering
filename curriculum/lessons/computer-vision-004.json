@@ -1,0 +1,70 @@
+{
+  "topic_id": "computer-vision-004",
+  "title": "Transfer learning",
+  "status": "ready",
+  "objectives": [
+    "Explain Transfer learning and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Pytorch Transfer Learning and Fine Tuning Tutorial",
+      "creator": "Aladdin Persson",
+      "url": "https://www.youtube.com/watch?v=qaDe0qQZ5AQ",
+      "duration_seconds": 541,
+      "language": "en",
+      "purpose": "Primary explanation for Transfer learning.",
+      "coverage_note": "Check current torchvision weights syntax.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=qaDe0qQZ5AQ",
+      "publication_date": "2020-04-08"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "PyTorch: Transfer Learning for Computer Vision Tutorial",
+        "url": "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Fine-tune a pretrained image classifier with frozen and unfrozen layers",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "When is feature extraction preferable?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Transfer learning using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

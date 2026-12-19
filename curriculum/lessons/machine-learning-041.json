@@ -1,0 +1,77 @@
+{
+  "topic_id": "machine-learning-041",
+  "title": "Dataset shift and robustness",
+  "status": "ready",
+  "objectives": [
+    "Explain Dataset shift and robustness and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Addressing Data Mismatch (C3W2L06)",
+      "creator": "DeepLearningAI",
+      "url": "https://www.youtube.com/watch?v=sn_QSB7T1xo",
+      "duration_seconds": 609,
+      "language": "en",
+      "purpose": "Primary explanation for Dataset shift and robustness.",
+      "coverage_note": "Covers train/deployment mismatch, not an exhaustive taxonomy of dataset shift.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=sn_QSB7T1xo",
+      "publication_date": "2017-08-25"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Training-serving skew",
+        "url": "https://developers.google.com/machine-learning/guides/rules-of-ml#training-serving_skew",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "WILDS: a benchmark of in-the-wild distribution shifts",
+        "url": "https://wilds.stanford.edu/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Shift a synthetic feature distribution and measure performance degradation",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-041/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Distinguish covariate and concept shift."
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Dataset shift and robustness using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

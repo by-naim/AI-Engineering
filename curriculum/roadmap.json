@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "draft expanded roadmap; individual lessons and links pending verification",
   "modes": {
     "quick": {
@@ -308,8 +308,23 @@
           "lesson_status": "pending"
         },
         {
+          "id": "deep-learning-015",
+          "title": "Perceptron and multilayer perceptrons",
+          "lesson_status": "pending"
+        },
+        {
           "id": "deep-learning-002",
           "title": "PyTorch tensors and autograd",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-016",
+          "title": "Activation functions",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-017",
+          "title": "Computational graphs",
           "lesson_status": "pending"
         },
         {
@@ -325,6 +340,16 @@
         {
           "id": "deep-learning-006",
           "title": "Optimizers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-018",
+          "title": "Custom datasets and data loaders",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-019",
+          "title": "Custom modules and layers",
           "lesson_status": "pending"
         },
         {
@@ -348,6 +373,21 @@
           "lesson_status": "pending"
         },
         {
+          "id": "deep-learning-020",
+          "title": "Learning rate schedules",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-021",
+          "title": "Checkpointing and resuming training",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-022",
+          "title": "Training diagnostics",
+          "lesson_status": "pending"
+        },
+        {
           "id": "deep-learning-009",
           "title": "Sequence models",
           "lesson_status": "pending"
@@ -355,6 +395,21 @@
         {
           "id": "deep-learning-010",
           "title": "Attention and transformers",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-023",
+          "title": "RNN LSTM and GRU comparison",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-024",
+          "title": "Autoencoders and variational autoencoders",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-025",
+          "title": "Gradient accumulation",
           "lesson_status": "pending"
         },
         {
@@ -370,6 +425,31 @@
         {
           "id": "deep-learning-014",
           "title": "Experiment reproducibility",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-026",
+          "title": "Ablation studies",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-027",
+          "title": "Model compression and distillation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-028",
+          "title": "Self-supervised representation learning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-029",
+          "title": "Distributed training fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "deep-learning-030",
+          "title": "Deep learning independent project",
           "lesson_status": "pending"
         }
       ]
@@ -461,6 +541,46 @@
           "id": "computer-vision-010",
           "title": "Computer vision project",
           "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-018",
+          "title": "Image augmentation and robustness",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-019",
+          "title": "Object detection architectures",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-020",
+          "title": "Feature pyramids and multiscale features",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-021",
+          "title": "Pose and keypoint estimation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-022",
+          "title": "Optical flow and motion estimation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-023",
+          "title": "OCR and document vision",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-024",
+          "title": "Domain adaptation for vision",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "computer-vision-025",
+          "title": "Vision inference optimization",
+          "lesson_status": "pending"
         }
       ]
     },
@@ -500,6 +620,21 @@
         {
           "id": "nlp-007",
           "title": "NLP evaluation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-008",
+          "title": "Subword tokenization algorithms",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-009",
+          "title": "Named entity recognition",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "nlp-010",
+          "title": "Text retrieval and ranking fundamentals",
           "lesson_status": "pending"
         }
       ]
@@ -545,6 +680,41 @@
         {
           "id": "llm-008",
           "title": "LLM evaluation and hallucinations",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-009",
+          "title": "Autoregressive decoding and sampling",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-010",
+          "title": "KV caching and inference efficiency",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-011",
+          "title": "Positional encodings and RoPE",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-012",
+          "title": "Preference optimization fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-013",
+          "title": "LLM dataset quality and contamination",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-014",
+          "title": "Long-context evaluation",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "llm-015",
+          "title": "LLM serving and latency measurement",
           "lesson_status": "pending"
         }
       ]
@@ -596,6 +766,21 @@
           "id": "rag-009",
           "title": "RAG project",
           "lesson_status": "pending"
+        },
+        {
+          "id": "rag-010",
+          "title": "Query rewriting and decomposition",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-011",
+          "title": "Metadata filtering and access boundaries",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "rag-012",
+          "title": "RAG observability and regression tests",
+          "lesson_status": "pending"
         }
       ]
     },
@@ -646,6 +831,21 @@
           "id": "modern-ai-009",
           "title": "AI safety and responsible use",
           "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-010",
+          "title": "Multimodal embeddings and retrieval",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-011",
+          "title": "Structured agent workflows and state",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-012",
+          "title": "Model adaptation and continual learning",
+          "lesson_status": "pending"
         }
       ]
     },
@@ -680,6 +880,26 @@
         {
           "id": "applied-ai-006",
           "title": "Privacy and responsible AI in practice",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-007",
+          "title": "Data validation and dataset versioning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-008",
+          "title": "Model artifact testing",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-009",
+          "title": "Compute budgeting and experiment planning",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-010",
+          "title": "Production failure analysis",
           "lesson_status": "pending"
         }
       ]
@@ -720,6 +940,21 @@
         {
           "id": "career-007",
           "title": "Technical interview mock assessment",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-008",
+          "title": "AI coding interview practice",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-009",
+          "title": "Research paper implementation interview",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "career-010",
+          "title": "Portfolio review and technical communication",
           "lesson_status": "pending"
         }
       ]

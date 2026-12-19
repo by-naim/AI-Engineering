@@ -1,0 +1,70 @@
+{
+  "topic_id": "machine-learning-014",
+  "title": "K-nearest neighbors",
+  "status": "ready",
+  "objectives": [
+    "Explain K-nearest neighbors and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "StatQuest: K-nearest neighbors, Clearly Explained",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=HVXime0nQeI",
+      "duration_seconds": 330,
+      "language": "en",
+      "purpose": "Primary explanation for K-nearest neighbors.",
+      "coverage_note": "Creator-index verification; playback not tested.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2017-06-26"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Nearest neighbors classification",
+        "url": "https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare KNN neighbors and distance weighting with a scaled pipeline",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-014/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does dimensionality affect KNN?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for K-nearest neighbors using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

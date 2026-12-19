@@ -1,0 +1,70 @@
+{
+  "topic_id": "foundations-008",
+  "title": "Calculus and optimization",
+  "status": "ready",
+  "objectives": [
+    "Explain Calculus and optimization without notes",
+    "Apply Calculus and optimization to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "The paradox of the derivative | Chapter 2, Essence of calculus",
+      "creator": "3Blue1Brown",
+      "url": "https://www.youtube.com/watch?v=9vKqVkMQHKk",
+      "duration_seconds": 1010,
+      "language": "en",
+      "purpose": "Primary explanation for Calculus and optimization.",
+      "coverage_note": "Derivative intuition; use the SciPy reading and finite-difference exercise for optimization.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.3blue1brown.com/lessons/derivatives/",
+      "publication_date": "2017-04-29"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "SciPy optimization tutorial",
+        "url": "https://docs.scipy.org/doc/scipy/tutorial/optimize.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Minimize a quadratic using manual gradient descent and compare with a numerical optimizer.",
+      "Plot loss and verify convergence for a suitable step size."
+    ],
+    "repository_path": "01-foundations/practice/foundations-008/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "What does a gradient represent?"
+    ],
+    "interview": [
+      "What happens when learning rate is too large?"
+    ],
+    "coding": [
+      "Plot loss and verify convergence for a suitable step size."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

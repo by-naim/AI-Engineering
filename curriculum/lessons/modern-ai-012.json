@@ -1,0 +1,80 @@
+{
+  "topic_id": "modern-ai-012",
+  "title": "Model adaptation and continual learning",
+  "status": "ready",
+  "objectives": [
+    "Explain Model adaptation and continual learning and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "[Open World Lifelong Learning Course] Lecture #2: knowledge transfer, adaptation, continual learning",
+      "creator": "ContinualAI",
+      "url": "https://www.youtube.com/watch?v=DEMtz-MuHIs",
+      "duration_seconds": 4382,
+      "language": "en",
+      "purpose": "Primary explanation for Model adaptation and continual learning.",
+      "coverage_note": "Conceptual lecture; implement forgetting and old-task retention metrics separately.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=DEMtz-MuHIs&format=json",
+      "publication_date": "2022-05-10",
+      "sections": [
+        "Focus on adaptation and continual-learning definitions after the transfer learning introduction"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Hugging Face: Parameter-efficient fine-tuning",
+        "url": "https://huggingface.co/docs/peft/index",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Overcoming catastrophic forgetting in neural networks",
+        "url": "https://arxiv.org/abs/1612.00796",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, construct a fixed local fixture of 12 representative inputs, with held-out cases and one expected failure. Use simulated services or a small model; no paid call is required."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Measure forgetting after sequential toy tasks",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-012/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Model adaptation and continual learning."
+    ],
+    "interview": [
+      "Explain when to use Model adaptation and continual learning and its limitations."
+    ],
+    "coding": [
+      "Measure forgetting after sequential toy tasks without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

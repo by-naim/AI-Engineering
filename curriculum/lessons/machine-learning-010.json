@@ -1,0 +1,73 @@
+{
+  "topic_id": "machine-learning-010",
+  "title": "Polynomial regression",
+  "status": "ready",
+  "objectives": [
+    "Explain Polynomial regression and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Polynomial Regression | Machine Learning",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=BNWLf3cKdbQ",
+      "duration_seconds": 1605,
+      "language": "hi",
+      "purpose": "Primary explanation for Polynomial regression.",
+      "coverage_note": "YouTube creator metadata verified; playback and exact runtime not tested.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=BNWLf3cKdbQ",
+      "publication_date": "2021-05-28",
+      "sections": [
+        "00:10 concept; 07:25 code demo"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Polynomial regression: extending linear models with basis functions",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Fit polynomial models of degrees 1, 3 and 10 on noisy synthetic data",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does degree affect bias and variance?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Polynomial regression using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

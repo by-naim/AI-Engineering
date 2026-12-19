@@ -1,0 +1,73 @@
+{
+  "topic_id": "applied-ai-001",
+  "title": "Experiment tracking",
+  "status": "ready",
+  "objectives": [
+    "Explain Experiment tracking and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Experiment Management (6) - Infrastructure and Tooling - Full Stack Deep Learning",
+      "creator": "The Full Stack",
+      "url": "https://www.youtube.com/watch?v=N83eejieeRg",
+      "duration_seconds": 205,
+      "language": "en",
+      "purpose": "Primary explanation for Experiment tracking.",
+      "coverage_note": "Tool examples are historical; focus on tracking principles.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=N83eejieeRg",
+      "publication_date": "2020-07-07",
+      "sections": [
+        "Experiment records, configurations and comparison of training runs"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "MLflow Tracking",
+        "url": "https://mlflow.org/docs/latest/ml/tracking/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Log parameters, metrics and artifacts for two experiments",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-001/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why track data and code versions?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Experiment tracking using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

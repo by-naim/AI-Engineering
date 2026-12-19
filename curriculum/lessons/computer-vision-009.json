@@ -1,0 +1,75 @@
+{
+  "topic_id": "computer-vision-009",
+  "title": "Video analysis",
+  "status": "ready",
+  "objectives": [
+    "Explain Video analysis and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Track & Count Objects using YOLOv8 ByteTrack & Supervision",
+      "creator": "Roboflow",
+      "url": "https://www.youtube.com/watch?v=OS5qI9YBkfk",
+      "duration_seconds": 1571,
+      "language": "en",
+      "purpose": "Primary explanation for Video analysis.",
+      "coverage_note": "Line crossing is not general action recognition.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://blog.roboflow.com/yolov8-tracking-and-counting/",
+      "publication_date": "2023-01-20",
+      "sections": [
+        "12:37–15:46 Inference on a whole video; 17:40–19:29 Counting line crossings."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "OpenCV: Getting Started with Videos",
+        "url": "https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Process a short synthetic video and benchmark frame throughput",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-009/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does temporal sampling affect motion analysis?",
+      "How do identity switches change an event count when detections remain accurate?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Video analysis using the experiment as evidence.",
+      "What would you log to separate detector misses from association errors during occlusions?"
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

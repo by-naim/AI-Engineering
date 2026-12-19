@@ -1,0 +1,79 @@
+{
+  "topic_id": "foundations-007",
+  "title": "Probability and statistics",
+  "status": "ready",
+  "objectives": [
+    "Explain Probability and statistics without notes",
+    "Apply Probability and statistics to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "The Normal Distribution, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=rzFX5NWojp0",
+      "duration_seconds": 312,
+      "language": "en",
+      "purpose": "Primary explanation for Probability and statistics.",
+      "coverage_note": "Normal distributions as an anchor; use the readings and practice for conditional probability and sampling.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2017-10-09"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Python descriptive statistics",
+        "url": "https://docs.python.org/3/library/statistics.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "MIT OpenCourseWare: Conditional Probability",
+        "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l02/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Use the small input in the exercise or create 12 deterministic examples. For numeric work use a fixed seed (42); include one empty or boundary input and save inputs with expected values."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Simulate samples with a fixed random seed; compare mean, median, variance and empirical conditional probability.",
+      "Compare estimates across sample sizes."
+    ],
+    "repository_path": "01-foundations/practice/foundations-007/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do variance and standard deviation differ?",
+      "What changes in a conditional probability when the base rate changes but sensitivity stays fixed?"
+    ],
+    "interview": [
+      "Explain sampling bias and independence.",
+      "How would you communicate that uncertainty to a teammate without substituting correlation for causation?"
+    ],
+    "coding": [
+      "Compare estimates across sample sizes."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

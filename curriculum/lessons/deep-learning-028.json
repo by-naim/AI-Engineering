@@ -1,0 +1,73 @@
+{
+  "topic_id": "deep-learning-028",
+  "title": "Self-supervised representation learning",
+  "status": "ready",
+  "objectives": [
+    "Explain Self-supervised representation learning and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Stanford CS231N | Spring 2025 | Lecture 12: Self-Supervised Learning",
+      "creator": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=4howBU7THbM",
+      "duration_seconds": 4481,
+      "language": "en",
+      "purpose": "Primary explanation for Self-supervised representation learning.",
+      "coverage_note": "Focuses on visual representation learning.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=4howBU7THbM",
+      "publication_date": "2025-09-02",
+      "sections": [
+        "Watch the Pretext tasks and Contrastive learning sections before Multisensory learning."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Self-supervised contrastive learning with SimSiam",
+        "url": "https://keras.io/examples/vision/simsiam/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Train a toy contrastive representation model",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/deep-learning/deep-learning-028/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Self-supervised representation learning."
+    ],
+    "interview": [
+      "Explain when to use Self-supervised representation learning and its limitations."
+    ],
+    "coding": [
+      "Train a toy contrastive representation model without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

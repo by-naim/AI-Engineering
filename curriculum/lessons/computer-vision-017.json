@@ -1,0 +1,80 @@
+{
+  "topic_id": "computer-vision-017",
+  "title": "Medical imaging fundamentals",
+  "status": "ready",
+  "objectives": [
+    "Explain Medical imaging fundamentals and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Welcome & MONAI Overview",
+      "creator": "Project MONAI",
+      "url": "https://www.youtube.com/watch?v=J-GQ1IG1FFY",
+      "duration_seconds": 832,
+      "language": "en",
+      "purpose": "Primary explanation for Medical imaging fundamentals.",
+      "coverage_note": "Use the MONAI reference for preprocessing and orientation, and the grouped cross-validation guide for patient-level separation.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=J-GQ1IG1FFY",
+      "publication_date": "2024-11-06",
+      "sections": [
+        "Focus on preprocessing and model training."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "MONAI transforms: official reference source",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/dev/docs/source/transforms.rst",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "scikit-learn: grouped cross-validation and patient-level separation",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Assign several synthetic grayscale images to each simulated patient. Split by patient ID, verify there is no ID overlap, and apply normalization using statistics fitted only on the training split.",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-017/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why is patient-level separation essential?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Medical imaging fundamentals using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

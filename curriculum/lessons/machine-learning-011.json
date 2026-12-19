@@ -1,0 +1,77 @@
+{
+  "topic_id": "machine-learning-011",
+  "title": "Regularization",
+  "status": "ready",
+  "objectives": [
+    "Explain Regularization and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Ridge vs Lasso Regression, Visualized!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=Xm2C_gTAl8c",
+      "duration_seconds": 545,
+      "language": "en",
+      "purpose": "Primary explanation for Regularization.",
+      "coverage_note": "Creator-index verification; playback not tested.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2020-05-18"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Ridge regression and classification",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Lasso",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html#lasso",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare Ridge and Lasso across alpha values",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-011/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why can Lasso produce sparse coefficients?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Regularization using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "topic_id": "deep-learning-002",
+  "title": "PyTorch tensors and autograd",
+  "status": "ready",
+  "objectives": [
+    "Explain PyTorch tensors and autograd and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "The Fundamentals of Autograd",
+      "creator": "PyTorch Foundation",
+      "url": "https://www.youtube.com/watch?v=M0fX15_-xrY",
+      "duration_seconds": 841,
+      "language": "en",
+      "purpose": "Primary explanation for PyTorch tensors and autograd.",
+      "coverage_note": "See the official linked notebook for implementation.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html",
+      "publication_date": "2021-04-16",
+      "sections": [
+        "Study the tensor operations, gradient tracking, and gradient computation sections."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Autograd mechanics",
+        "url": "https://docs.pytorch.org/docs/2.16/notes/autograd.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compute gradients with autograd and compare finite differences",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/deep-learning/deep-learning-002/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "What does detach do?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for PyTorch tensors and autograd using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

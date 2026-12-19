@@ -1,0 +1,72 @@
+{
+  "topic_id": "llm-003",
+  "title": "Hugging Face inference",
+  "status": "ready",
+  "objectives": [
+    "Explain Hugging Face inference and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "The pipeline function",
+      "creator": "Hugging Face",
+      "url": "https://www.youtube.com/watch?v=tiZFewofSLM",
+      "duration_seconds": 275,
+      "language": "en",
+      "purpose": "Primary explanation for Hugging Face inference.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://huggingface.co/learn/llm-course/en/chapter1/3",
+      "publication_date": "2021-06-11"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Hugging Face Transformers: Pipelines",
+        "url": "https://huggingface.co/docs/transformers/main_classes/pipelines",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Run a small Hugging Face model locally and benchmark generation",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/llm/llm-003/",
+    "acceptance_criteria": [
+      "Record the model revision, device, dtype, prompt length, generated token count and generation settings.",
+      "Measure at least one warm run separately from model load; report wall time and generated tokens per second, plus one unsupported or truncated-input case."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do temperature and top-p differ?",
+      "Why should you report prompt length and generated tokens alongside latency when comparing two inference runs?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Hugging Face inference using the experiment as evidence.",
+      "How would you separate model loading, prompt processing and token generation when timing a small local model?"
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

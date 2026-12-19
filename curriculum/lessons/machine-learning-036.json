@@ -1,0 +1,73 @@
+{
+  "topic_id": "machine-learning-036",
+  "title": "Regression project",
+  "status": "ready",
+  "objectives": [
+    "Explain Regression project and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Bangalore House Price Prediction | Regression Project | End to End Machine Learning Projects",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=DVxkI1VmpCk",
+      "duration_seconds": 3444,
+      "language": "hi",
+      "purpose": "Primary explanation for Regression project.",
+      "coverage_note": "Exact chapter timestamps not confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=DVxkI1VmpCk",
+      "publication_date": "2021-01-03",
+      "sections": [
+        "Regression workflow: clean data, engineer features, fit and evaluate the price model"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Gradient boosting regression example",
+        "url": "https://scikit-learn.org/stable/auto_examples/ensemble/plot_gradient_boosting_regression.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Build a reproducible diabetes regression benchmark with baseline and error analysis",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-036/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How would you justify your final model?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Regression project using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

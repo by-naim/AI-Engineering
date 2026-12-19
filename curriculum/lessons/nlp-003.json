@@ -1,0 +1,73 @@
+{
+  "topic_id": "nlp-003",
+  "title": "Word embeddings",
+  "status": "ready",
+  "objectives": [
+    "Explain Word embeddings and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Stanford CS224N: NLP with Deep Learning | Spring 2024 | Lecture 1 - Intro and Word Vectors",
+      "creator": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=DzpHeXVSC5I",
+      "duration_seconds": 4817,
+      "language": "en",
+      "purpose": "Primary explanation for Word embeddings.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=DzpHeXVSC5I",
+      "publication_date": "2025-03-04",
+      "sections": [
+        "Word vectors and word2vec (distributional semantics, center/context words, and learning word vectors)."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Efficient Estimation of Word Representations in Vector Space",
+        "url": "https://arxiv.org/abs/1301.3781",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compute cosine similarity between word vectors",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/nlp/nlp-003/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "What limitations do static embeddings have?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Word embeddings using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "topic_id": "rag-010",
+  "title": "Query rewriting and decomposition",
+  "status": "ready",
+  "objectives": [
+    "Explain Query rewriting and decomposition and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "RAG from scratch: Part 7 (Query Translation -- Decomposition)",
+      "creator": "LangChain",
+      "url": "https://www.youtube.com/watch?v=h0OPWlEOank",
+      "duration_seconds": 397,
+      "language": "en",
+      "purpose": "Primary explanation for Query rewriting and decomposition.",
+      "coverage_note": "Decomposition is one query transformation; compare a rewrite-only baseline separately.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=h0OPWlEOank&format=json",
+      "publication_date": "2024-02-18",
+      "sections": [
+        "Break a question into subqueries and combine the answers"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "LangChain RAG from Scratch: Query transformations",
+        "url": "https://github.com/langchain-ai/rag-from-scratch/blob/main/rag_from_scratch_5_to_9.ipynb",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If no source is named, write eight short synthetic documents and six test queries with known supporting passages, including a query with no supporting passage. Keep those test queries separate from tuning."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare retrieval before and after query rewriting",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/rag/rag-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Query rewriting and decomposition."
+    ],
+    "interview": [
+      "Explain when to use Query rewriting and decomposition and its limitations."
+    ],
+    "coding": [
+      "Compare retrieval before and after query rewriting without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

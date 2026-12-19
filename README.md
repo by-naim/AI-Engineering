@@ -7,11 +7,11 @@ A self-directed learning portfolio by Md Naim Babu, focused on machine learning,
 - [Foundations](01-foundations/): Python and visualization practice.
 - [Machine learning](02-machine-learning/): hands-on algorithm notebooks and experiments.
 - [Datasets](datasets/): existing shared practice data.
-- [Learning resources](docs/): curated lessons (planned automated publishing).
+- [Learning resources](RESOURCE_INDEX.md): direct topic videos, official readings and practice for all 175 lessons.
 - [Curriculum](curriculum/): learning sequence.
 - [Automation](automation/): planned learning assistant.
 
-Deep learning, computer vision and modern AI sections will be added as learning progresses.
+The resource index covers all ten modules, including deep learning, computer vision and modern AI. Practice notebooks are separate from the lesson plans.
 
 ## Getting started
 
@@ -26,7 +26,7 @@ Run notebooks from their own topic folders when using adjacent datasets. Existin
 
 ## Daily practice
 
-Save your own notebooks, Python implementations and task solutions in the corresponding topic directory. Generated lesson material belongs in `docs/`, not in personal practice files. Only mark topics completed after actual practice and assessment.
+Save your own notebooks, Python implementations and task solutions in the corresponding topic directory. Lesson packages live in `curriculum/lessons/`, not in personal practice files. Only mark topics completed after actual practice and assessment.
 
 ## Status
 

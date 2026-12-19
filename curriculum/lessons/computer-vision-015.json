@@ -1,0 +1,77 @@
+{
+  "topic_id": "computer-vision-015",
+  "title": "Segmentation metrics",
+  "status": "ready",
+  "objectives": [
+    "Explain Segmentation metrics and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "173 - Intersection over Union (IoU) for semantic segmentation",
+      "creator": "DigitalSreeni",
+      "url": "https://www.youtube.com/watch?v=0FmNxqLFeYo",
+      "duration_seconds": 893,
+      "language": "en",
+      "purpose": "Primary explanation for Segmentation metrics.",
+      "coverage_note": "Compute Dice and empty-mask cases separately.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=0FmNxqLFeYo",
+      "publication_date": "2020-11-10"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "TorchMetrics segmentation mean IoU",
+        "url": "https://github.com/Lightning-AI/torchmetrics/blob/master/src/torchmetrics/segmentation/mean_iou.py",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "TorchMetrics Dice score",
+        "url": "https://github.com/Lightning-AI/torchmetrics/blob/master/src/torchmetrics/segmentation/dice.py",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement Dice and IoU with empty-mask handling",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-015/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do macro and micro averaging differ?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Segmentation metrics using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

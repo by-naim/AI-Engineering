@@ -1,0 +1,72 @@
+{
+  "topic_id": "nlp-007",
+  "title": "NLP evaluation",
+  "status": "ready",
+  "objectives": [
+    "Explain NLP evaluation and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Precision, Recall and F1 Score | Classification Metrics Part 2",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=iK-kdhJ-7yI",
+      "duration_seconds": null,
+      "language": "hi",
+      "purpose": "Primary explanation for NLP evaluation.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=iK-kdhJ-7yI",
+      "sections": [
+        "13:47: F1; 19:40: scikit-learn scoring; 21:35: multiclass precision and recall. Apply these metrics to NLP and inspect subgroups in the lesson exercise."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "scikit-learn: F1 score and averaging",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare macro F1 and subgroup errors on text classification",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/nlp/nlp-007/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why can aggregate accuracy hide systematic failures?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for NLP evaluation using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

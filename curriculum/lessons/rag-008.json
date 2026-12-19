@@ -1,0 +1,73 @@
+{
+  "topic_id": "rag-008",
+  "title": "RAG evaluation and failure analysis",
+  "status": "ready",
+  "objectives": [
+    "Explain RAG evaluation and failure analysis and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "RAG Evaluation (Document Relevance) | LangSmith Evaluations - Part 14",
+      "creator": "LangChain",
+      "url": "https://www.youtube.com/watch?v=Fr_7HtHjcf0",
+      "duration_seconds": 406,
+      "language": "en",
+      "purpose": "Primary explanation for RAG evaluation and failure analysis.",
+      "coverage_note": "One evaluation dimension; add faithfulness and error categories using the lesson assessment.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Fr_7HtHjcf0&format=json",
+      "publication_date": "2024-04-30",
+      "sections": [
+        "Retrieved document relevance evaluator"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "LangSmith: Evaluate a RAG application",
+        "url": "https://docs.langchain.com/langsmith/evaluate-rag-tutorial",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If no source is named, write eight short synthetic documents and six test queries with known supporting passages, including a query with no supporting passage. Keep those test queries separate from tuning."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Measure retrieval recall and answer groundedness on a labeled set",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/rag/rag-008/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do you isolate retrieval from generation failures?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for RAG evaluation and failure analysis using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

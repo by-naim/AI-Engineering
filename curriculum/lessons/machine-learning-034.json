@@ -1,0 +1,77 @@
+{
+  "topic_id": "machine-learning-034",
+  "title": "Generalization and error analysis",
+  "status": "ready",
+  "objectives": [
+    "Explain Generalization and error analysis and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Machine Learning Fundamentals: Bias and Variance",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+      "duration_seconds": 396,
+      "language": "en",
+      "purpose": "Primary explanation for Generalization and error analysis.",
+      "coverage_note": "Explains bias and variance; use the exercise for hands-on error analysis.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2018-09-17"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Overfitting and generalization",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Learning curves",
+        "url": "https://scikit-learn.org/stable/modules/learning_curve.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Inspect false positives and false negatives by subgroup",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-034/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How can learning curves diagnose underfitting?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Generalization and error analysis using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

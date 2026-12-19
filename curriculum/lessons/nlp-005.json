@@ -1,0 +1,80 @@
+{
+  "topic_id": "nlp-005",
+  "title": "Attention for NLP: applied review",
+  "status": "ready",
+  "objectives": [
+    "Explain Attention for NLP: applied review and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+      "creator": "3Blue1Brown",
+      "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+      "duration_seconds": 1569,
+      "language": "en",
+      "purpose": "Primary explanation for Attention for NLP: applied review.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.3blue1brown.com/lessons/attention",
+      "publication_date": "2024-04-07",
+      "sections": [
+        "Watch the query, key, value projections and scaled dot-product attention walkthrough; stop before reviewing downstream use cases."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "PyTorch: scaled dot-product attention",
+        "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Visualize masked attention on toy text",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/nlp/nlp-005/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why mask padding tokens?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Attention for NLP: applied review using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

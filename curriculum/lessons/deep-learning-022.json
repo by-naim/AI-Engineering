@@ -1,0 +1,73 @@
+{
+  "topic_id": "deep-learning-022",
+  "title": "Training diagnostics",
+  "status": "ready",
+  "objectives": [
+    "Explain Training diagnostics and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "PyTorch TensorBoard Support",
+      "creator": "PyTorch Foundation",
+      "url": "https://www.youtube.com/watch?v=6CEld3hZgqc",
+      "duration_seconds": 432,
+      "language": "en",
+      "purpose": "Primary explanation for Training diagnostics.",
+      "coverage_note": "The lesson task adds controlled debugging and error analysis.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://docs.pytorch.org/tutorials/beginner/introyt/tensorboardyt_tutorial.html",
+      "publication_date": "2021-04-12",
+      "sections": [
+        "Focus on tracking model performance and inspecting the model graph."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Visualizing Models, Data, and Training with TensorBoard",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/tensorboard_tutorial.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Diagnose unstable loss and gradient norms",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/deep-learning/deep-learning-022/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Training diagnostics."
+    ],
+    "interview": [
+      "Explain when to use Training diagnostics and its limitations."
+    ],
+    "coding": [
+      "Diagnose unstable loss and gradient norms without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

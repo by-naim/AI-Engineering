@@ -1,0 +1,73 @@
+{
+  "topic_id": "applied-ai-003",
+  "title": "Model profiling and optimization",
+  "status": "ready",
+  "objectives": [
+    "Explain Model profiling and optimization and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "PROFILING AND OPTIMIZING PYTORCH APPLICATIONS WITH THE PYTORCH PROFILER | SABRINA SMAI",
+      "creator": "PyTorch Foundation",
+      "url": "https://www.youtube.com/watch?v=8Rr_8jy1_GY",
+      "duration_seconds": 728,
+      "language": "en",
+      "purpose": "Primary explanation for Model profiling and optimization.",
+      "coverage_note": "Older PyTorch profiler UI; use current API reference for code.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=8Rr_8jy1_GY",
+      "publication_date": "2021-12-15",
+      "sections": [
+        "Reading profiler traces and locating bottlenecks"
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "PyTorch Profiler API",
+        "url": "https://docs.pytorch.org/docs/2.16/profiler.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Profile CPU inference and compare batch sizes",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-003/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do latency and throughput trade off?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Model profiling and optimization using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "topic_id": "computer-vision-013",
+  "title": "Detection metrics and IoU",
+  "status": "ready",
+  "objectives": [
+    "Explain Detection metrics and IoU and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "What is Mean Average Precision (mAP)?",
+      "creator": "Roboflow",
+      "url": "https://www.youtube.com/watch?v=oqXDdxF_Wuw",
+      "duration_seconds": 781,
+      "language": "en",
+      "purpose": "Primary explanation for Detection metrics and IoU.",
+      "coverage_note": "This video is a starting point; validate coverage with the focused reading and independent exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=oqXDdxF_Wuw",
+      "publication_date": "2020-07-11",
+      "sections": [
+        "Focus on IoU, precision–recall and mAP."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Official COCO detection evaluator",
+        "url": "https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "TorchMetrics detection mAP implementation",
+        "url": "https://github.com/Lightning-AI/torchmetrics/blob/master/src/torchmetrics/detection/mean_ap.py",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify a dataset, generate 24 small images or short frame sequences with NumPy seed 42. Label the required boxes, masks, points or events; split by sequence or simulated subject, not adjacent frames."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement IoU and precision-recall matching for toy detections",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-013/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does mAP depend on IoU thresholds?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Detection metrics and IoU using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

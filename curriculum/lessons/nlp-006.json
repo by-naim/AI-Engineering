@@ -1,0 +1,77 @@
+{
+  "topic_id": "nlp-006",
+  "title": "BERT and encoder models",
+  "status": "ready",
+  "objectives": [
+    "Explain BERT and encoder models and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Transformer models: Encoders",
+      "creator": "Hugging Face",
+      "url": "https://www.youtube.com/watch?v=MUqNwgPjJvQ",
+      "duration_seconds": 286,
+      "language": "en",
+      "purpose": "Primary explanation for BERT and encoder models.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://huggingface.co/learn/llm-course/en/chapter1/6",
+      "publication_date": "2021-06-14"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Hugging Face Transformers: BERT",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Hugging Face Transformers: Text classification",
+        "url": "https://huggingface.co/docs/transformers/tasks/sequence_classification",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Fine-tune a small encoder on a permitted text dataset",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/nlp/nlp-006/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why is BERT bidirectional?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for BERT and encoder models using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

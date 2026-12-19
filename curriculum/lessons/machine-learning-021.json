@@ -1,0 +1,70 @@
+{
+  "topic_id": "machine-learning-021",
+  "title": "Gradient boosting",
+  "status": "ready",
+  "objectives": [
+    "Explain Gradient boosting and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Gradient Boost Part 1 (of 4): Regression Main Ideas",
+      "creator": "StatQuest with Josh Starmer",
+      "url": "https://www.youtube.com/watch?v=3CC4N4z3GJc",
+      "duration_seconds": 952,
+      "language": "en",
+      "purpose": "Primary explanation for Gradient boosting.",
+      "coverage_note": "Creator-index verification; playback not tested.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://statquest.org/video_index",
+      "publication_date": "2019-03-25"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Gradient-boosted trees",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosted-trees",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compare boosting depth and learning rate on tabular data",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/machine-learning/machine-learning-021/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does boosting fit residuals?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Gradient boosting using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

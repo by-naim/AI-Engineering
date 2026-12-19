@@ -1,0 +1,80 @@
+{
+  "topic_id": "llm-013",
+  "title": "LLM dataset quality and contamination",
+  "status": "ready",
+  "objectives": [
+    "Explain LLM dataset quality and contamination and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 14: Data 2",
+      "creator": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=9Cd0THLS1t0",
+      "duration_seconds": 4751,
+      "language": "en",
+      "purpose": "Primary explanation for LLM dataset quality and contamination.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://cs336.stanford.edu/spring2025/",
+      "publication_date": "2025-06-16",
+      "sections": [
+        "01:14: filtering algorithms; 41:28: deduplication design (unit, matching, removal). Pair with the lesson’s held-out contamination check."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Deduplicating Training Data Makes Language Models Better",
+        "url": "https://arxiv.org/abs/2107.06499",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "DataComp-LM: In Search of the Next Generation of Training Sets for Language Models",
+        "url": "https://arxiv.org/abs/2406.11794",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Detect duplicates and split overlap in synthetic instruction data",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/llm/llm-013/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of LLM dataset quality and contamination."
+    ],
+    "interview": [
+      "Explain when to use LLM dataset quality and contamination and its limitations."
+    ],
+    "coding": [
+      "Detect duplicates and split overlap in synthetic instruction data without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

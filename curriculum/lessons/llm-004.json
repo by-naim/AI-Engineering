@@ -1,0 +1,80 @@
+{
+  "topic_id": "llm-004",
+  "title": "Prompt engineering and structured output",
+  "status": "ready",
+  "objectives": [
+    "Explain Prompt engineering and structured output and its limitations",
+    "Complete and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "OpenAI DevDay 2024 | Structured outputs for reliable applications",
+      "creator": "OpenAI",
+      "url": "https://www.youtube.com/watch?v=kE4BkATIl9c",
+      "duration_seconds": 2439,
+      "language": "en",
+      "purpose": "Primary explanation for Prompt engineering and structured output.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=kE4BkATIl9c",
+      "publication_date": "2024-12-17",
+      "sections": [
+        "Schema-constrained output and reliable application examples; pair with the lesson prompt-design exercise."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "OpenAI API: Structured model outputs",
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "JSON Schema: Getting started",
+        "url": "https://json-schema.org/learn/getting-started-step-by-step",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If the task does not specify inputs, create a fixed set of 12 short prompts or token sequences. Keep sequences small for CPU; include an empty, padded, or over-budget case if applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Generate structured JSON and validate it against a schema",
+      "Record reproducible results, one failure case and a justified improvement."
+    ],
+    "repository_path": "practice/llm/llm-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why is prompt compliance not guaranteed?"
+    ],
+    "interview": [
+      "Explain your design choices and limitations for Prompt engineering and structured output using the experiment as evidence."
+    ],
+    "coding": [
+      "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

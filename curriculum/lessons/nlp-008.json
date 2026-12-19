@@ -1,0 +1,70 @@
+{
+  "topic_id": "nlp-008",
+  "title": "Subword tokenization algorithms",
+  "status": "ready",
+  "objectives": [
+    "Explain Subword tokenization algorithms and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": {
+      "title": "Byte Pair Encoding Tokenization",
+      "creator": "Hugging Face",
+      "url": "https://www.youtube.com/watch?v=HEikzVL-lZU",
+      "duration_seconds": 323,
+      "language": "en",
+      "purpose": "Primary explanation for Subword tokenization algorithms.",
+      "coverage_note": "Exact runtime was not independently confirmed.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://huggingface.co/learn/llm-course/en/chapter6/5",
+      "publication_date": "2021-11-15"
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Hugging Face LLM Course: Byte-Pair Encoding tokenization",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter6/5",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "If not otherwise specified, write 30 short text examples with a declared label or relevant answer. Hold out diverse examples and include empty text, unusual punctuation or Unicode where applicable."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement a toy byte-pair merge procedure",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/nlp/nlp-008/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Subword tokenization algorithms."
+    ],
+    "interview": [
+      "Explain when to use Subword tokenization algorithms and its limitations."
+    ],
+    "coding": [
+      "Implement a toy byte-pair merge procedure without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

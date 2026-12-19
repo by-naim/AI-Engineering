@@ -1,26 +1,45 @@
 {
   "topic_id": "deep-learning-030",
   "title": "Deep learning independent project",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Deep learning independent project and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "PyTorch for Deep Learning & Machine Learning – Full Course",
+      "creator": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=V_xro1bcAuA",
+      "duration_seconds": 92245,
+      "language": "en",
+      "purpose": "Primary explanation for Deep learning independent project.",
+      "coverage_note": "Treat FoodVision as a reference workflow; choose a different dataset for independent work.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.freecodecamp.org/news/learn-pytorch-for-deep-learning-in-day/",
+      "publication_date": "2022-10-06",
+      "sections": [
+        "19:59:54 (data download), 22:43:14 (baseline), 23:17:46 (train/test functions), 24:35:53 (loss curves), 24:46:50 (custom predictions)."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://pytorch.org/tutorials/",
-        "verified": false
+        "title": "FoodVision experiment tracking",
+        "url": "https://www.learnpytorch.io/07_pytorch_experiment_tracking/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Train and evaluate a small neural model without a tutorial",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/deep-learning/deep-learning-030/"
+    "repository_path": "practice/deep-learning/deep-learning-030/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

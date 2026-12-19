@@ -1,26 +1,45 @@
 {
   "topic_id": "deep-learning-027",
   "title": "Model compression and distillation",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Model compression and distillation and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Lecture 10 - Knowledge Distillation | MIT 6.S965",
+      "creator": "MIT HAN Lab",
+      "url": "https://www.youtube.com/watch?v=tT9Lnt6stwA",
+      "duration_seconds": 4041,
+      "language": "en",
+      "purpose": "Primary explanation for Model compression and distillation.",
+      "coverage_note": "Distillation is one compression strategy; see the lesson readings for pruning and quantization.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=tT9Lnt6stwA",
+      "publication_date": "2022-10-14",
+      "sections": [
+        "Focus on the teacher–student setup and distillation loss before the survey of advanced variants."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://pytorch.org/tutorials/",
-        "verified": false
+        "title": "Knowledge distillation tutorial",
+        "url": "https://docs.pytorch.org/tutorials/beginner/knowledge_distillation_tutorial.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Distill a small teacher into a student and compare size and accuracy",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/deep-learning/deep-learning-027/"
+    "repository_path": "practice/deep-learning/deep-learning-027/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

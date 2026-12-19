@@ -1,26 +1,45 @@
 {
   "topic_id": "deep-learning-013",
   "title": "GPU memory and mixed precision",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain GPU memory and mixed precision and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Walkthrough: Mixed Precision Training of GNMT with PyTorch",
+      "creator": "NVIDIA Developer",
+      "url": "https://www.youtube.com/watch?v=Dkzp05cpdpw",
+      "duration_seconds": 324,
+      "language": "en",
+      "purpose": "Primary explanation for GPU memory and mixed precision.",
+      "coverage_note": "Legacy implementation; use the current PyTorch AMP recipe for autocast and GradScaler.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=Dkzp05cpdpw",
+      "publication_date": "2019-02-22",
+      "sections": [
+        "Focus on the mixed-precision changes and resulting memory and training-time comparison."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://pytorch.org/tutorials/",
-        "verified": false
+        "title": "Automatic mixed precision recipe",
+        "url": "https://docs.pytorch.org/tutorials/recipes/recipes/amp_recipe.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Measure memory usage with different batch sizes and optional AMP on available GPU",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/deep-learning/deep-learning-013/"
+    "repository_path": "practice/deep-learning/deep-learning-013/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

@@ -1,26 +1,45 @@
 {
   "topic_id": "deep-learning-017",
   "title": "Computational graphs",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Computational graphs and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+      "creator": "Andrej Karpathy",
+      "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "duration_seconds": 8752,
+      "language": "en",
+      "purpose": "Primary explanation for Computational graphs.",
+      "coverage_note": "A scalar implementation makes the graph explicit; compare PyTorch tensors in the task.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://karpathy.ai/zero-to-hero.html",
+      "publication_date": "2022-08-16",
+      "sections": [
+        "Watch from 1:17:32 (implementing backward for a whole expression graph) until the neural-net library starts at 1:43:55."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://pytorch.org/tutorials/",
-        "verified": false
+        "title": "PyTorch autograd mechanics",
+        "url": "https://docs.pytorch.org/docs/2.16/notes/autograd.html#how-autograd-encodes-the-history",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If not otherwise specified, generate or sample 128 input/target pairs with seed 42. Use CPU and batches of 8–16 as the baseline; record input dimensions and hold out evaluation examples before training."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Implement scalar reverse-mode differentiation",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/deep-learning/deep-learning-017/"
+    "repository_path": "practice/deep-learning/deep-learning-017/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

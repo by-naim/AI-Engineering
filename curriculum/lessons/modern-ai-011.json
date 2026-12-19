@@ -1,26 +1,45 @@
 {
   "topic_id": "modern-ai-011",
   "title": "Structured agent workflows and state",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Structured agent workflows and state and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "LangGraph Explained for Beginners",
+      "creator": "KodeKloud",
+      "url": "https://www.youtube.com/watch?v=cUfLrn3TM3M",
+      "duration_seconds": 801,
+      "language": "en",
+      "purpose": "Primary explanation for Structured agent workflows and state.",
+      "coverage_note": "Introductory; add failure recovery and persisted-state tests as lesson work.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=cUfLrn3TM3M&format=json",
+      "publication_date": "2025-08-22",
+      "sections": [
+        "Focus on state, nodes and edges in the workflow walkthrough"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "LangGraph: Graph API overview",
+        "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If the task does not name data, construct a fixed local fixture of 12 representative inputs, with held-out cases and one expected failure. Use simulated services or a small model; no paid call is required."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Build a bounded state machine with failure handling",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/modern-ai/modern-ai-011/"
+    "repository_path": "practice/modern-ai/modern-ai-011/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

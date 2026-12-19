@@ -2,11 +2,11 @@
 
 Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.
 
-- Primary direct videos recorded: **143/175**
-- Primary video metadata verified: **143/175**
+- Primary direct videos recorded: **155/175**
+- Primary video metadata verified: **155/175**
 - Primary video playback tested: **0/175**
-- Lessons with verified reading links: **143/175**
-- Resource-ready lessons: **143/175**
+- Lessons with verified reading links: **155/175**
+- Resource-ready lessons: **155/175**
 
 Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.
 
@@ -192,18 +192,18 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 
 | Lesson | Primary direct video | Alternatives | Readings | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| [`modern-ai-001` Transformer architecture comparison and review](curriculum/lessons/modern-ai-001.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-002` Vision transformer applications and comparison](curriculum/lessons/modern-ai-002.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-003` Foundation models](curriculum/lessons/modern-ai-003.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-006` CLIP and contrastive learning](curriculum/lessons/modern-ai-006.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-004` Vision-language models](curriculum/lessons/modern-ai-004.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-005` Multimodal evaluation](curriculum/lessons/modern-ai-005.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-007` Diffusion model fundamentals](curriculum/lessons/modern-ai-007.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-008` Tool calling and agent evaluation](curriculum/lessons/modern-ai-008.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-009` AI safety and responsible use](curriculum/lessons/modern-ai-009.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-010` Multimodal embeddings and retrieval](curriculum/lessons/modern-ai-010.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-011` Structured agent workflows and state](curriculum/lessons/modern-ai-011.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
-| [`modern-ai-012` Model adaptation and continual learning](curriculum/lessons/modern-ai-012.json) | Pending | — | [Candidate documentation](https://huggingface.co/docs/transformers/index) (pending) | Local practice data | Video pending |
+| [`modern-ai-001` Transformer architecture comparison and review](curriculum/lessons/modern-ai-001.json) | [Attention in transformers, step-by-step \| Deep Learning Chapter 6 — 3Blue1Brown](https://www.youtube.com/watch?v=eMlx5fFNoYc) | — | [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | Local practice data | Ready |
+| [`modern-ai-002` Vision transformer applications and comparison](curriculum/lessons/modern-ai-002.json) | [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (Paper Explained) — Yannic Kilcher](https://www.youtube.com/watch?v=TrdevFK_am4) | — | [Vision Transformer paper](https://arxiv.org/abs/2010.11929) | Local practice data | Ready |
+| [`modern-ai-003` Foundation models](curriculum/lessons/modern-ai-003.json) | [What Are Foundation Models? — IBM Technology](https://www.youtube.com/watch?v=nCtHAlvkABo) | — | [Stanford CRFM: On the Opportunities and Risks of Foundation Models](https://arxiv.org/abs/2108.07258) | Local practice data | Ready |
+| [`modern-ai-006` CLIP and contrastive learning](curriculum/lessons/modern-ai-006.json) | [OpenAI CLIP: ConnectingText and Images (Paper Explained) — Yannic Kilcher](https://www.youtube.com/watch?v=T9XSU0pKX2E) | — | [OpenAI: Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) | Local practice data | Ready |
+| [`modern-ai-004` Vision-language models](curriculum/lessons/modern-ai-004.json) | [Stanford CS25: V4 I From Large Language Models to Large Multimodal Models — Stanford Online](https://www.youtube.com/watch?v=cYfKQ6YG9Qo) | — | [Hugging Face: Image-text-to-text](https://huggingface.co/docs/transformers/tasks/image_text_to_text) | Local practice data | Ready |
+| [`modern-ai-005` Multimodal evaluation](curriculum/lessons/modern-ai-005.json) | [Xiang Yue - Measuring Multimodal Reasoning with the MMMU Benchmarks — Cohere](https://www.youtube.com/watch?v=Z_-LkGjYEkU) | — | [MMMU benchmark](https://mmmu-benchmark.github.io/) | Local practice data | Ready |
+| [`modern-ai-007` Diffusion model fundamentals](curriculum/lessons/modern-ai-007.json) | [Lesson 9B - the math of diffusion — Jeremy Howard](https://www.youtube.com/watch?v=mYpjmM7O-30) | — | [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) | Local practice data | Ready |
+| [`modern-ai-008` Tool calling and agent evaluation](curriculum/lessons/modern-ai-008.json) | [Tool Calling with LangChain — LangChain](https://www.youtube.com/watch?v=zCwuAlpQKTM) | — | [LangChain: Tools](https://docs.langchain.com/oss/python/langchain/tools); [LangSmith: Evaluate an agent](https://docs.langchain.com/langsmith/evaluate-complex-agent) | Local practice data | Ready |
+| [`modern-ai-009` AI safety and responsible use](curriculum/lessons/modern-ai-009.json) | [Introduction to Responsible AI — Google Cloud](https://www.youtube.com/watch?v=w_3L1Bf2P_g) | — | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | Local practice data | Ready |
+| [`modern-ai-010` Multimodal embeddings and retrieval](curriculum/lessons/modern-ai-010.json) | [Building Multi-Modal Search and RAG with Vector Databases 🚀 \| LLMOps — LLMOps Space](https://www.youtube.com/watch?v=b5DtAl8VulY) | — | [Hugging Face CLIP: image and text embeddings](https://huggingface.co/docs/transformers/model_doc/clip) | Local practice data | Ready |
+| [`modern-ai-011` Structured agent workflows and state](curriculum/lessons/modern-ai-011.json) | [LangGraph Explained for Beginners — KodeKloud](https://www.youtube.com/watch?v=cUfLrn3TM3M) | — | [LangGraph: Graph API overview](https://docs.langchain.com/oss/python/langgraph/graph-api) | Local practice data | Ready |
+| [`modern-ai-012` Model adaptation and continual learning](curriculum/lessons/modern-ai-012.json) | [[Open World Lifelong Learning Course] Lecture #2: knowledge transfer, adaptation, continual learning — ContinualAI](https://www.youtube.com/watch?v=DEMtz-MuHIs) | — | [Hugging Face: Parameter-efficient fine-tuning](https://huggingface.co/docs/peft/index); [Overcoming catastrophic forgetting in neural networks](https://arxiv.org/abs/1612.00796) | Local practice data | Ready |
 
 ## applied-ai
 

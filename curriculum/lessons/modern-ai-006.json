@@ -1,26 +1,45 @@
 {
   "topic_id": "modern-ai-006",
   "title": "CLIP and contrastive learning",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain CLIP and contrastive learning and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "OpenAI CLIP: ConnectingText and Images (Paper Explained)",
+      "creator": "Yannic Kilcher",
+      "url": "https://www.youtube.com/watch?v=T9XSU0pKX2E",
+      "duration_seconds": 2886,
+      "language": "en",
+      "purpose": "Primary explanation for CLIP and contrastive learning.",
+      "coverage_note": "Paper review; implement a small similarity experiment separately.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=T9XSU0pKX2E&format=json",
+      "publication_date": "2021-01-12",
+      "sections": [
+        "Paired image-text training objective and zero-shot evaluation"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://huggingface.co/docs/transformers/index",
-        "verified": false
+        "title": "OpenAI: Learning Transferable Visual Models From Natural Language Supervision",
+        "url": "https://arxiv.org/abs/2103.00020",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If the task does not name data, construct a fixed local fixture of 12 representative inputs, with held-out cases and one expected failure. Use simulated services or a small model; no paid call is required."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Compute image-text contrastive similarity with a small pretrained CLIP model",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/modern-ai/modern-ai-006/"
+    "repository_path": "practice/modern-ai/modern-ai-006/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

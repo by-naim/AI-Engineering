@@ -2,11 +2,11 @@
 
 Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.
 
-- Primary direct videos recorded: **155/175**
-- Primary video metadata verified: **155/175**
+- Primary direct videos recorded: **165/175**
+- Primary video metadata verified: **165/175**
 - Primary video playback tested: **0/175**
-- Lessons with verified reading links: **155/175**
-- Resource-ready lessons: **155/175**
+- Lessons with verified reading links: **165/175**
+- Resource-ready lessons: **165/175**
 
 Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.
 
@@ -209,16 +209,16 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 
 | Lesson | Primary direct video | Alternatives | Readings | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| [`applied-ai-001` Experiment tracking](curriculum/lessons/applied-ai-001.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-002` Reproducible experiment packaging and audit](curriculum/lessons/applied-ai-002.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-003` Model profiling and optimization](curriculum/lessons/applied-ai-003.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-004` Inference interfaces and batching](curriculum/lessons/applied-ai-004.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-005` Data drift and monitoring](curriculum/lessons/applied-ai-005.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-006` Privacy and responsible AI in practice](curriculum/lessons/applied-ai-006.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-007` Data validation and dataset versioning](curriculum/lessons/applied-ai-007.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-008` Model artifact testing](curriculum/lessons/applied-ai-008.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-009` Compute budgeting and experiment planning](curriculum/lessons/applied-ai-009.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
-| [`applied-ai-010` Production failure analysis](curriculum/lessons/applied-ai-010.json) | Pending | — | [Candidate documentation](https://pytorch.org/docs/stable/) (pending) | Local practice data | Video pending |
+| [`applied-ai-001` Experiment tracking](curriculum/lessons/applied-ai-001.json) | [Experiment Management (6) - Infrastructure and Tooling - Full Stack Deep Learning — The Full Stack](https://www.youtube.com/watch?v=N83eejieeRg) | — | [MLflow Tracking](https://mlflow.org/docs/latest/ml/tracking/) | Local practice data | Ready |
+| [`applied-ai-002` Reproducible experiment packaging and audit](curriculum/lessons/applied-ai-002.json) | [Reproducible Results with Weights&Biases — Arize AI](https://www.youtube.com/watch?v=CoVjY-S9i5c) | — | [PyTorch reproducibility guidance](https://docs.pytorch.org/docs/2.16/notes/randomness.html) | Local practice data | Ready |
+| [`applied-ai-003` Model profiling and optimization](curriculum/lessons/applied-ai-003.json) | [PROFILING AND OPTIMIZING PYTORCH APPLICATIONS WITH THE PYTORCH PROFILER \| SABRINA SMAI — PyTorch Foundation](https://www.youtube.com/watch?v=8Rr_8jy1_GY) | — | [PyTorch Profiler API](https://docs.pytorch.org/docs/2.16/profiler.html) | Local practice data | Ready |
+| [`applied-ai-004` Inference interfaces and batching](curriculum/lessons/applied-ai-004.json) | [NVIDIA DeepStream Technical Deep Dive: DeepStream Inference Options with Triton & TensorRT — NVIDIA Developer](https://www.youtube.com/watch?v=eM4nKWy6anA) | — | [Triton Inference Server: model configuration and dynamic batching](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html) | Local practice data | Ready |
+| [`applied-ai-005` Data drift and monitoring](curriculum/lessons/applied-ai-005.json) | [2.6. Data and prediction drift in ML. — Evidently AI](https://www.youtube.com/watch?v=bMYcB_5gP4I) | — | [Evidently: data drift metrics](https://docs.evidentlyai.com/metrics/explainer_drift) | Local practice data | Ready |
+| [`applied-ai-006` Privacy and responsible AI in practice](curriculum/lessons/applied-ai-006.json) | [Introduction to Responsible AI — Google Cloud Tech](https://www.youtube.com/watch?v=3-xhMXeYIcg) | — | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework); [NIST Privacy Framework](https://www.nist.gov/privacy-framework) | Local practice data | Ready |
+| [`applied-ai-007` Data validation and dataset versioning](curriculum/lessons/applied-ai-007.json) | [Versioning Data with DVC (Hands-On Tutorial!) — DVCorg](https://www.youtube.com/watch?v=kLKBcPonMYw) | — | [DVC data versioning](https://dvc.org/doc/start/data-management/data-versioning); [TensorFlow Data Validation](https://www.tensorflow.org/tfx/data_validation/get_started) | Local practice data | Ready |
+| [`applied-ai-008` Model artifact testing](curriculum/lessons/applied-ai-008.json) | [Lecture 03: Troubleshooting & Testing (FSDL 2022) — The Full Stack](https://www.youtube.com/watch?v=RLemHNAO5Lw) | — | [MLflow model validation](https://mlflow.org/docs/latest/ml/evaluation/model-eval/) | Local practice data | Ready |
+| [`applied-ai-009` Compute budgeting and experiment planning](curriculum/lessons/applied-ai-009.json) | [Resource Management (4) - Infrastructure & Tooling - Full Stack Deep Learning — The Full Stack](https://www.youtube.com/watch?v=XmHRXktfwhM) | — | [AWS Well-Architected: establish budgets and forecasts](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01-bp01.html) | Local practice data | Ready |
+| [`applied-ai-010` Production failure analysis](curriculum/lessons/applied-ai-010.json) | [Lecture 8: Troubleshooting Deep Neural Networks - Full Stack Deep Learning - March 2019 — The Full Stack](https://www.youtube.com/watch?v=GwGTwPcG0YM) | — | [Google SRE: Postmortem culture](https://sre.google/sre-book/postmortem-culture/) | Local practice data | Ready |
 
 ## career
 

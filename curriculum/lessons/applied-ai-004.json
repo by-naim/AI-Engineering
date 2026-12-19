@@ -1,26 +1,45 @@
 {
   "topic_id": "applied-ai-004",
   "title": "Inference interfaces and batching",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Inference interfaces and batching and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "NVIDIA DeepStream Technical Deep Dive: DeepStream Inference Options with Triton & TensorRT",
+      "creator": "NVIDIA Developer",
+      "url": "https://www.youtube.com/watch?v=eM4nKWy6anA",
+      "duration_seconds": 2269,
+      "language": "en",
+      "purpose": "Primary explanation for Inference interfaces and batching.",
+      "coverage_note": "NVIDIA-specific example; use Triton documentation for dynamic-batching settings.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=eM4nKWy6anA",
+      "publication_date": "2023-01-30",
+      "sections": [
+        "DeepStream inference options and Triton integration"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://pytorch.org/docs/stable/",
-        "verified": false
+        "title": "Triton Inference Server: model configuration and dynamic batching",
+        "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Implement a local batched prediction function with input validation",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/applied-ai/applied-ai-004/"
+    "repository_path": "practice/applied-ai/applied-ai-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

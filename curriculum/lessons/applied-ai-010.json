@@ -1,26 +1,45 @@
 {
   "topic_id": "applied-ai-010",
   "title": "Production failure analysis",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Production failure analysis and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Lecture 8: Troubleshooting Deep Neural Networks - Full Stack Deep Learning - March 2019",
+      "creator": "The Full Stack",
+      "url": "https://www.youtube.com/watch?v=GwGTwPcG0YM",
+      "duration_seconds": 5931,
+      "language": "en",
+      "purpose": "Primary explanation for Production failure analysis.",
+      "coverage_note": "Model operations focus; complement with a production incident postmortem template.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=GwGTwPcG0YM",
+      "publication_date": "2019-05-07",
+      "sections": [
+        "Decision process for diagnosing underperforming neural networks"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://pytorch.org/docs/stable/",
-        "verified": false
+        "title": "Google SRE: Postmortem culture",
+        "url": "https://sre.google/sre-book/postmortem-culture/",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Write a reproducible incident analysis for a simulated model failure",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/applied-ai/applied-ai-010/"
+    "repository_path": "practice/applied-ai/applied-ai-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

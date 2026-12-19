@@ -1,26 +1,45 @@
 {
   "topic_id": "applied-ai-009",
   "title": "Compute budgeting and experiment planning",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Compute budgeting and experiment planning and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Resource Management (4) - Infrastructure & Tooling - Full Stack Deep Learning",
+      "creator": "The Full Stack",
+      "url": "https://www.youtube.com/watch?v=XmHRXktfwhM",
+      "duration_seconds": 467,
+      "language": "en",
+      "purpose": "Primary explanation for Compute budgeting and experiment planning.",
+      "coverage_note": "Examples are historical; estimate current prices independently.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=XmHRXktfwhM",
+      "publication_date": "2020-07-07",
+      "sections": [
+        "Compute resources, storage and scheduling trade-offs"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://pytorch.org/docs/stable/",
-        "verified": false
+        "title": "AWS Well-Architected: establish budgets and forecasts",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01-bp01.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "AWS publisher page and budgeting guidance verified through its public index and page content; direct automated requests returned 403."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "If not otherwise specified, create 12 synthetic requests or evaluation rows with expected outputs and one invalid input; use a local stub and fixed seed rather than a paid service."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Compare small experiments under a fixed resource budget",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/applied-ai/applied-ai-009/"
+    "repository_path": "practice/applied-ai/applied-ai-009/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

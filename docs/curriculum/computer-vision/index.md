@@ -1,0 +1,31 @@
+<!-- Generated from curriculum JSON. Do not edit. -->
+
+# Computer Vision
+
+[Curriculum index](../index.md)
+
+- [Image representation and OpenCV](computer-vision-001.md)
+- [Image transformations](computer-vision-002.md)
+- [Image filtering and morphology](computer-vision-011.md)
+- [Annotation and dataset quality](computer-vision-012.md)
+- [CNN architectures](computer-vision-003.md)
+- [Transfer learning](computer-vision-004.md)
+- [Object detection](computer-vision-005.md)
+- [Detection metrics and IoU](computer-vision-013.md)
+- [Detection with YOLO](computer-vision-014.md)
+- [Semantic segmentation](computer-vision-006.md)
+- [Instance segmentation](computer-vision-007.md)
+- [Segmentation metrics](computer-vision-015.md)
+- [Object tracking](computer-vision-008.md)
+- [Video analysis](computer-vision-009.md)
+- [Vision transformers](computer-vision-016.md)
+- [Medical imaging fundamentals](computer-vision-017.md)
+- [Computer vision project](computer-vision-010.md)
+- [Image augmentation and robustness](computer-vision-018.md)
+- [Object detection architectures](computer-vision-019.md)
+- [Feature pyramids and multiscale features](computer-vision-020.md)
+- [Pose and keypoint estimation](computer-vision-021.md)
+- [Optical flow and motion estimation](computer-vision-022.md)
+- [OCR and document vision](computer-vision-023.md)
+- [Domain adaptation for vision](computer-vision-024.md)
+- [Vision inference optimization](computer-vision-025.md)

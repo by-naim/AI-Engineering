@@ -14,7 +14,7 @@
       "duration_seconds": 46,
       "language": "en",
       "purpose": "Primary explanation for Foundation models.",
-      "coverage_note": "Conceptual overview; no implementation.",
+      "coverage_note": "46-second orientation, not a stand-alone lesson. Read the foundation models report introduction before the benchmark.",
       "verified": true,
       "verification_date": "2026-12-19",
       "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
@@ -46,12 +46,14 @@
   "practice": {
     "tasks": [
       "Compare zero-shot and supervised predictions on a small benchmark",
-      "Record reproducible results, one failure case and a justified improvement."
+      "Record reproducible results, one failure case and a justified improvement.",
+      "Use one fixed, labeled toy dataset and the same held-out split for both baselines. Report the model and metric, and state whether any outputs were simulated."
     ],
     "repository_path": "practice/modern-ai/modern-ai-003/",
     "acceptance_criteria": [
       "Save a runnable notebook or script with explicit inputs and reproducible steps.",
-      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable.",
+      "Compare the zero-shot and supervised baselines on identical held-out examples; disclose any simulation and do not treat simulated scores as model performance."
     ]
   },
   "assessment": {

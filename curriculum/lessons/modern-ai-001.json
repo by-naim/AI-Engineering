@@ -14,7 +14,7 @@
       "duration_seconds": 1569,
       "language": "en",
       "purpose": "Primary explanation for Transformer architecture comparison and review.",
-      "coverage_note": "Illustrates attention in a GPT-style model; use the reading for encoder-only and encoder-decoder comparisons.",
+      "coverage_note": "Illustrates attention in a GPT-style model; use the Hugging Face architecture comparison and original Transformer paper before comparing masks in the practical.",
       "verified": true,
       "verification_date": "2026-12-19",
       "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
@@ -33,6 +33,13 @@
         "verified": true,
         "verification_date": "2026-12-19",
         "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "Hugging Face LLM Course: Transformer architectures and applications",
+        "url": "https://huggingface.co/learn/llm-course/chapter1/10",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official course page opened; architecture table directly compares encoder-only, decoder-only and encoder-decoder models."
       }
     ],
     "datasets": [

@@ -14,7 +14,7 @@
       "duration_seconds": 571,
       "language": "en",
       "purpose": "Primary explanation for Loss functions.",
-      "coverage_note": "Focuses on classification loss; compare regression losses using lesson reading.",
+      "coverage_note": "The video explains categorical cross-entropy; the PyTorch readings document the different inputs and targets each loss expects.",
       "verified": true,
       "verification_date": "2026-12-19",
       "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
@@ -30,6 +30,13 @@
         "verified": true,
         "verification_date": "2026-12-19",
         "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "PyTorch: MSELoss",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.modules.loss.MSELoss.html",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
@@ -42,7 +49,7 @@
   },
   "practice": {
     "tasks": [
-      "Compare cross-entropy and MSE on classification logits",
+      "On the same classification examples, compute cross-entropy with raw logits and class indices, then compute MSE with the corresponding softmax probabilities and one-hot targets. Compare gradient norms with the same batch reduction and explain the difference in scale.",
       "Record reproducible results, one failure case and a justified improvement."
     ],
     "repository_path": "practice/deep-learning/deep-learning-004/",

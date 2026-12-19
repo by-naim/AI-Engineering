@@ -22,7 +22,10 @@
       "evidence_url": "https://www.youtube.com/watch?v=IHq1t7NxS8k",
       "publication_date": "2021-02-02",
       "sections": [
-        "22:20–29:50 Dataset from scratch; 50:10 onward Evaluation and Ending."
+        "01:03–22:20 Model from scratch (reference while implementing the U-Net).",
+        "22:20–29:50 Dataset from scratch.",
+        "29:50–39:48 Training from scratch.",
+        "50:10 onward Evaluation and Ending."
       ]
     },
     "alternative_videos": [],

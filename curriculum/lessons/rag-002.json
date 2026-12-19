@@ -8,21 +8,23 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "The Best Chunking Strategy for RAG?",
-      "creator": "Pinecone",
-      "url": "https://www.youtube.com/watch?v=qvbMMButyAg",
-      "duration_seconds": 36,
+      "title": "The 5 Levels Of Text Splitting For Retrieval",
+      "creator": "Greg Kamradt",
+      "url": "https://www.youtube.com/watch?v=8OJC21T2SL4",
+      "duration_seconds": null,
       "language": "en",
       "purpose": "Primary explanation for Chunking strategies.",
-      "coverage_note": "Compare on your own corpus; no one strategy wins universally.",
+      "coverage_note": "Compare fixed-size and structure-aware splitting on your own corpus; the first three implementations are sufficient for the practical. Later strategies are optional.",
       "verified": true,
       "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_scope": "Original YouTube title and channel confirmed via oEmbed; topic scope and any cited chapter starts checked against the creator’s description. Playback and full duration were not tested.",
       "playback_verified": false,
-      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=qvbMMButyAg&format=json",
-      "publication_date": "2026-02-28",
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=8OJC21T2SL4&format=json",
+      "publication_date": "2024-01-08",
       "sections": [
-        "Compare chunk sizes and overlap"
+        "06:57–16:04: Character Split",
+        "16:04–20:59: Recursive Character Split",
+        "20:59–32:10: Document Specific Splitting"
       ]
     },
     "alternative_videos": [],

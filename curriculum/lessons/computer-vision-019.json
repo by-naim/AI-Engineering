@@ -14,7 +14,7 @@
       "duration_seconds": 4423,
       "language": "en",
       "purpose": "Primary explanation for Object detection architectures.",
-      "coverage_note": "Different focus from the introductory lesson.",
+      "coverage_note": "The video compares the number of detection stages; use the SSD and FCOS papers to compare anchor design within one-stage detectors.",
       "verified": true,
       "verification_date": "2026-12-19",
       "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
@@ -40,6 +40,13 @@
         "verified": true,
         "verification_date": "2026-12-19",
         "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "FCOS: Fully Convolutional One-Stage Object Detection",
+        "url": "https://arxiv.org/abs/1904.01355",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
@@ -52,7 +59,7 @@
   },
   "practice": {
     "tasks": [
-      "Compare anchor-based and anchor-free detector outputs",
+      "Compare the outputs of anchor-based and anchor-free one-stage detectors such as SSD and FCOS on the same permitted images.",
       "Record results, limitations and one edge-case test."
     ],
     "repository_path": "practice/computer-vision/computer-vision-019/",
@@ -63,7 +70,7 @@
   },
   "assessment": {
     "concept": [
-      "Explain the core mechanism of Object detection architectures."
+      "How do the one-stage versus two-stage and anchor-based versus anchor-free distinctions differ? Use SSD, FCOS and Faster R-CNN as examples."
     ],
     "interview": [
       "Explain when to use Object detection architectures and its limitations."

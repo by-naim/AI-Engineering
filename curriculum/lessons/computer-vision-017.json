@@ -14,7 +14,7 @@
       "duration_seconds": 832,
       "language": "en",
       "purpose": "Primary explanation for Medical imaging fundamentals.",
-      "coverage_note": "Use the readings for DICOM/NIfTI, orientation and patient-level splits.",
+      "coverage_note": "Use the MONAI reference for preprocessing and orientation, and the grouped cross-validation guide for patient-level separation.",
       "verified": true,
       "verification_date": "2026-12-19",
       "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
@@ -33,6 +33,13 @@
         "verified": true,
         "verification_date": "2026-12-19",
         "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
+      },
+      {
+        "title": "scikit-learn: grouped cross-validation and patient-level separation",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
@@ -45,7 +52,7 @@
   },
   "practice": {
     "tasks": [
-      "Use synthetic grayscale images to simulate patient-group splits and normalization",
+      "Assign several synthetic grayscale images to each simulated patient. Split by patient ID, verify there is no ID overlap, and apply normalization using statistics fitted only on the training split.",
       "Record reproducible results, one failure case and a justified improvement."
     ],
     "repository_path": "practice/computer-vision/computer-vision-017/",

@@ -1,26 +1,45 @@
 {
   "topic_id": "career-004",
   "title": "LLM and RAG portfolio project",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain LLM and RAG portfolio project and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer",
+      "creator": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+      "duration_seconds": 9191,
+      "language": "en",
+      "purpose": "Primary explanation for LLM and RAG portfolio project.",
+      "coverage_note": "Use the lesson to add evidence-based evaluation and portfolio documentation.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+      "publication_date": "2024-04-17",
+      "sections": [
+        "05:53–22:14: indexing, retrieval and generation."
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://scikit-learn.org/stable/user_guide.html",
-        "verified": false
+        "title": "LangChain retrieval and RAG",
+        "url": "https://docs.langchain.com/oss/python/langchain/retrieval",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Package a RAG project with retrieval and groundedness evaluation",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/career/career-004/"
+    "repository_path": "practice/career/career-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

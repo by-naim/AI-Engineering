@@ -2,11 +2,11 @@
 
 Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.
 
-- Primary direct videos recorded: **165/175**
-- Primary video metadata verified: **165/175**
+- Primary direct videos recorded: **175/175**
+- Primary video metadata verified: **175/175**
 - Primary video playback tested: **0/175**
-- Lessons with verified reading links: **165/175**
-- Resource-ready lessons: **165/175**
+- Lessons with verified reading links: **175/175**
+- Resource-ready lessons: **175/175**
 
 Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.
 
@@ -224,13 +224,13 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 
 | Lesson | Primary direct video | Alternatives | Readings | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| [`career-001` ML system design fundamentals](curriculum/lessons/career-001.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-002` End-to-end ML project](curriculum/lessons/career-002.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-003` Computer vision portfolio project](curriculum/lessons/career-003.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-004` LLM and RAG portfolio project](curriculum/lessons/career-004.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-005` Debugging and error analysis interviews](curriculum/lessons/career-005.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-006` Model selection interviews](curriculum/lessons/career-006.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-007` Technical interview mock assessment](curriculum/lessons/career-007.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-008` AI coding interview practice](curriculum/lessons/career-008.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-009` Research paper implementation interview](curriculum/lessons/career-009.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
-| [`career-010` Portfolio review and technical communication](curriculum/lessons/career-010.json) | Pending | — | [Candidate documentation](https://scikit-learn.org/stable/user_guide.html) (pending) | Local practice data | Video pending |
+| [`career-001` ML system design fundamentals](curriculum/lessons/career-001.json) | [Stanford MLSys Seminar Episode 5: Chip Huyen — Stanford MLSys Seminars](https://www.youtube.com/watch?v=c_AUuTuPA5k) | — | [Google Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml) | Local practice data | Ready |
+| [`career-002` End-to-end ML project](curriculum/lessons/career-002.json) | [How to Deploy Machine Learning Models with FastAPI, Docker, and Fly.io \| End-to-End Tutorial — DataTalksClub ⬛](https://www.youtube.com/watch?v=jzGzw98Eikk) | — | [Machine Learning Zoomcamp home project specifications](https://github.com/DataTalksClub/machine-learning-zoomcamp/tree/master/projects) | Local practice data | Ready |
+| [`career-003` Computer vision portfolio project](curriculum/lessons/career-003.json) | [YOLOv11: How to Train for Object Detection on a Custom Dataset \| Step-by-step guide — Roboflow](https://www.youtube.com/watch?v=etjkjZoG2F0) | — | [Ultralytics tracking mode](https://docs.ultralytics.com/modes/track/) | Local practice data | Ready |
+| [`career-004` LLM and RAG portfolio project](curriculum/lessons/career-004.json) | [Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer — freeCodeCamp.org](https://www.youtube.com/watch?v=sVcwVQRHIc8) | — | [LangChain retrieval and RAG](https://docs.langchain.com/oss/python/langchain/retrieval) | Local practice data | Ready |
+| [`career-005` Debugging and error analysis interviews](curriculum/lessons/career-005.json) | [Lecture 12 - Debugging ML Models and Error Analysis \| Stanford CS229: Machine Learning (Autumn 2018) — Stanford Online](https://www.youtube.com/watch?v=ORrStCArmP4) | — | [Google Machine Learning Crash Course: Classification thresholds and confusion matrix](https://developers.google.com/machine-learning/crash-course/classification/thresholding) | Local practice data | Ready |
+| [`career-006` Model selection interviews](curriculum/lessons/career-006.json) | [ML System Design Interviews: Production ML, Features, A/B Testing & MLOps \| Valerii Babushkin — DataTalksClub ⬛](https://www.youtube.com/watch?v=0RsmRjar66E) | — | [scikit-learn model evaluation and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) | Local practice data | Ready |
+| [`career-007` Technical interview mock assessment](curriculum/lessons/career-007.json) | [Full Data Science Mock Interview! (featuring Kylie Ying) — Keith Galli](https://www.youtube.com/watch?v=Ft9kV5OzMa0) | — | [Microsoft technical interview guidance](https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing.html) | Local practice data | Ready |
+| [`career-008` AI coding interview practice](curriculum/lessons/career-008.json) | [Python for Coding Interviews - Everything you need to Know — NeetCode](https://www.youtube.com/watch?v=0K_eZGS5NsU) | — | [Python collections module](https://docs.python.org/3/library/collections.html) | Local practice data | Ready |
+| [`career-009` Research paper implementation interview](curriculum/lessons/career-009.json) | [Let's reproduce GPT-2 (124M) — Andrej Karpathy](https://www.youtube.com/watch?v=l8pRSuU81PU) | — | [OpenAI GPT-2 original code and model](https://github.com/openai/gpt-2) | Local practice data | Ready |
+| [`career-010` Portfolio review and technical communication](curriculum/lessons/career-010.json) | [Machine Learning Zoomcamp 2026 — DataTalksClub ⬛](https://www.youtube.com/watch?v=KunBSUeK1Lg) | — | [GitHub: About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | Local practice data | Ready |

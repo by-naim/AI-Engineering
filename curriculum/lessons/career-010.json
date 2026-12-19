@@ -1,26 +1,45 @@
 {
   "topic_id": "career-010",
   "title": "Portfolio review and technical communication",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Portfolio review and technical communication and its tradeoffs",
     "Implement and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Machine Learning Zoomcamp 2026",
+      "creator": "DataTalksClub ⬛",
+      "url": "https://www.youtube.com/watch?v=KunBSUeK1Lg",
+      "duration_seconds": 5494,
+      "language": "en",
+      "purpose": "Primary explanation for Portfolio review and technical communication.",
+      "coverage_note": "Not a presentation template; use the lesson's audience-specific technical communication exercise.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=KunBSUeK1Lg",
+      "publication_date": "2026-09-14",
+      "sections": [
+        "50:10–55:10: Project expectations; 1:01:09–1:07:01: Building portfolio projects"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://scikit-learn.org/stable/user_guide.html",
-        "verified": false
+        "title": "GitHub: About READMEs",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use small reproducible data and record provenance."
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Present a project with metrics limitations and reproducibility evidence",
       "Record results, limitations and one edge-case test."
     ],
-    "repository_path": "practice/career/career-010/"
+    "repository_path": "practice/career/career-010/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

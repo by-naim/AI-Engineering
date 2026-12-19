@@ -1,26 +1,45 @@
 {
   "topic_id": "career-002",
   "title": "End-to-end ML project",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain End-to-end ML project and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "How to Deploy Machine Learning Models with FastAPI, Docker, and Fly.io | End-to-End Tutorial",
+      "creator": "DataTalksClub ⬛",
+      "url": "https://www.youtube.com/watch?v=jzGzw98Eikk",
+      "duration_seconds": 6084,
+      "language": "en",
+      "purpose": "Primary explanation for End-to-end ML project.",
+      "coverage_note": "Cloud deployment is optional; choose local execution for the portfolio exercise if appropriate.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=jzGzw98Eikk",
+      "publication_date": "2025-08-11",
+      "sections": [
+        "14:17 (training); 26:23 (pipeline); 36:01 (API); 56:06 (validation); 1:12:45 (container)"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://scikit-learn.org/stable/user_guide.html",
-        "verified": false
+        "title": "Machine Learning Zoomcamp home project specifications",
+        "url": "https://github.com/DataTalksClub/machine-learning-zoomcamp/tree/master/projects",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Package an end-to-end tabular project with baseline and reproducible results",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/career/career-002/"
+    "repository_path": "practice/career/career-002/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

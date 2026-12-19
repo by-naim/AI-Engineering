@@ -1,26 +1,45 @@
 {
   "topic_id": "career-001",
   "title": "ML system design fundamentals",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain ML system design fundamentals and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Stanford MLSys Seminar Episode 5: Chip Huyen",
+      "creator": "Stanford MLSys Seminars",
+      "url": "https://www.youtube.com/watch?v=c_AUuTuPA5k",
+      "duration_seconds": 4004,
+      "language": "en",
+      "purpose": "Primary explanation for ML system design fundamentals.",
+      "coverage_note": "Use the interview exercise to practice requirements and system trade-offs aloud.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=c_AUuTuPA5k",
+      "publication_date": "2020-11-12",
+      "sections": [
+        "Designing ML systems for deployment and production constraints"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://scikit-learn.org/stable/user_guide.html",
-        "verified": false
+        "title": "Google Rules of Machine Learning",
+        "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "Use the stated project or exercise. If inputs are not specified, prepare a small local example with an expected result and one edge case so the explanation is reproducible."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Design an image classification system with constraints and evaluation plan",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/career/career-001/"
+    "repository_path": "practice/career/career-001/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

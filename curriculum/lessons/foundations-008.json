@@ -1,0 +1,50 @@
+{
+  "topic_id": "foundations-008",
+  "title": "Calculus and optimization",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Calculus and optimization without notes",
+    "Apply Calculus and optimization to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Official documentation",
+        "url": "https://docs.scipy.org/doc/scipy/tutorial/optimize.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Generate locally with a fixed seed where randomness is used."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Minimize a quadratic using manual gradient descent and compare with a numerical optimizer.",
+      "Plot loss and verify convergence for a suitable step size."
+    ],
+    "repository_path": "01-foundations/practice/foundations-008/"
+  },
+  "assessment": {
+    "concept": [
+      "What does a gradient represent?"
+    ],
+    "interview": [
+      "What happens when learning rate is too large?"
+    ],
+    "coding": [
+      "Plot loss and verify convergence for a suitable step size."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

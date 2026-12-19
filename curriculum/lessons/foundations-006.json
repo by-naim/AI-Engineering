@@ -1,0 +1,50 @@
+{
+  "topic_id": "foundations-006",
+  "title": "Linear algebra",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Linear algebra without notes",
+    "Apply Linear algebra to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Official documentation",
+        "url": "https://numpy.org/doc/stable/reference/routines.linalg.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Generate locally with a fixed seed where randomness is used."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement dot products and matrix multiplication; solve a small linear system and check residuals.",
+      "Verify shapes and numerical residuals."
+    ],
+    "repository_path": "01-foundations/practice/foundations-006/"
+  },
+  "assessment": {
+    "concept": [
+      "What does a matrix rank represent?"
+    ],
+    "interview": [
+      "Why avoid explicit matrix inversion when solving systems?"
+    ],
+    "coding": [
+      "Verify shapes and numerical residuals."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

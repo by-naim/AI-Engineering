@@ -1,0 +1,50 @@
+{
+  "topic_id": "foundations-009",
+  "title": "Python OOP and debugging",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Python OOP and debugging without notes",
+    "Apply Python OOP and debugging to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Official documentation",
+        "url": "https://docs.python.org/3/tutorial/classes.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Generate locally with a fixed seed where randomness is used."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Build a DatasetSummary class with validation and a summary method; debug a deliberately failing test.",
+      "Test invalid records and independent instances."
+    ],
+    "repository_path": "01-foundations/practice/foundations-009/"
+  },
+  "assessment": {
+    "concept": [
+      "What is the difference between instance and class attributes?"
+    ],
+    "interview": [
+      "When is composition preferable to inheritance?"
+    ],
+    "coding": [
+      "Test invalid records and independent instances."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

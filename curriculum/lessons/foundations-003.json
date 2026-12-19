@@ -1,0 +1,50 @@
+{
+  "topic_id": "foundations-003",
+  "title": "NumPy arrays and broadcasting",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain NumPy arrays and broadcasting without notes",
+    "Apply NumPy arrays and broadcasting to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Official documentation",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Generate locally with a fixed seed where randomness is used."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Normalize a synthetic feature matrix column-wise using broadcasting; handle zero variance.",
+      "Compare vectorized output against a loop."
+    ],
+    "repository_path": "01-foundations/practice/foundations-003/"
+  },
+  "assessment": {
+    "concept": [
+      "How does broadcasting work?"
+    ],
+    "interview": [
+      "Explain views versus copies."
+    ],
+    "coding": [
+      "Compare vectorized output against a loop."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

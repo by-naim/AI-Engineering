@@ -1,0 +1,50 @@
+{
+  "topic_id": "foundations-004",
+  "title": "Pandas data manipulation",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Pandas data manipulation without notes",
+    "Apply Pandas data manipulation to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Official documentation",
+        "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Generate locally with a fixed seed where randomness is used."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create a synthetic sales table, clean missing values, group by category and join a lookup table.",
+      "Assert row counts and aggregation totals."
+    ],
+    "repository_path": "01-foundations/practice/foundations-004/"
+  },
+  "assessment": {
+    "concept": [
+      "What is the difference between loc and iloc?"
+    ],
+    "interview": [
+      "How can a merge unexpectedly increase row count?"
+    ],
+    "coding": [
+      "Assert row counts and aggregation totals."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "topic_id": "foundations-010",
+  "title": "SQL for data analysis",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain SQL for data analysis without notes",
+    "Apply SQL for data analysis to a small reproducible problem"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Official documentation",
+        "url": "https://www.sqlite.org/lang_select.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Self-generated synthetic data",
+        "type": "synthetic",
+        "instructions": "Generate locally with a fixed seed where randomness is used."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create two SQLite tables and write JOIN, GROUP BY and HAVING queries using Python sqlite3.",
+      "Test unmatched rows and duplicate keys."
+    ],
+    "repository_path": "01-foundations/practice/foundations-010/"
+  },
+  "assessment": {
+    "concept": [
+      "How do WHERE and HAVING differ?"
+    ],
+    "interview": [
+      "Explain inner versus left joins."
+    ],
+    "coding": [
+      "Test unmatched rows and duplicate keys."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 120
+  }
+}

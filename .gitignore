@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+*.pem
+.cph/
+.pytest_cache/
+*.pt
+*.pth
+*.ckpt

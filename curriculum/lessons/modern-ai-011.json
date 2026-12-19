@@ -1,0 +1,50 @@
+{
+  "topic_id": "modern-ai-011",
+  "title": "Structured agent workflows and state",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Structured agent workflows and state and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/docs/transformers/index",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Build a bounded state machine with failure handling",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-011/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Structured agent workflows and state."
+    ],
+    "interview": [
+      "Explain when to use Structured agent workflows and state and its limitations."
+    ],
+    "coding": [
+      "Build a bounded state machine with failure handling without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

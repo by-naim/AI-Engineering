@@ -1,0 +1,50 @@
+{
+  "topic_id": "computer-vision-021",
+  "title": "Pose and keypoint estimation",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Pose and keypoint estimation and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.opencv.org/4.x/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Evaluate keypoint predictions on synthetic coordinates",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-021/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Pose and keypoint estimation."
+    ],
+    "interview": [
+      "Explain when to use Pose and keypoint estimation and its limitations."
+    ],
+    "coding": [
+      "Evaluate keypoint predictions on synthetic coordinates without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

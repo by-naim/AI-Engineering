@@ -1,0 +1,50 @@
+{
+  "topic_id": "modern-ai-010",
+  "title": "Multimodal embeddings and retrieval",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Multimodal embeddings and retrieval and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/docs/transformers/index",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Evaluate image-text retrieval on permitted examples",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-010/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Multimodal embeddings and retrieval."
+    ],
+    "interview": [
+      "Explain when to use Multimodal embeddings and retrieval and its limitations."
+    ],
+    "coding": [
+      "Evaluate image-text retrieval on permitted examples without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

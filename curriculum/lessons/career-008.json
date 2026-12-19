@@ -1,0 +1,50 @@
+{
+  "topic_id": "career-008",
+  "title": "AI coding interview practice",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain AI coding interview practice and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Solve timed tensor and array manipulation tasks",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/career/career-008/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of AI coding interview practice."
+    ],
+    "interview": [
+      "Explain when to use AI coding interview practice and its limitations."
+    ],
+    "coding": [
+      "Solve timed tensor and array manipulation tasks without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

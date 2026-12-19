@@ -1,0 +1,50 @@
+{
+  "topic_id": "nlp-009",
+  "title": "Named entity recognition",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Named entity recognition and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/learn/nlp-course/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Evaluate token labels with entity-level F1",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/nlp/nlp-009/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Named entity recognition."
+    ],
+    "interview": [
+      "Explain when to use Named entity recognition and its limitations."
+    ],
+    "coding": [
+      "Evaluate token labels with entity-level F1 without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

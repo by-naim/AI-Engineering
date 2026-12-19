@@ -1,0 +1,50 @@
+{
+  "topic_id": "applied-ai-010",
+  "title": "Production failure analysis",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Production failure analysis and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://pytorch.org/docs/stable/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Write a reproducible incident analysis for a simulated model failure",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-010/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Production failure analysis."
+    ],
+    "interview": [
+      "Explain when to use Production failure analysis and its limitations."
+    ],
+    "coding": [
+      "Write a reproducible incident analysis for a simulated model failure without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

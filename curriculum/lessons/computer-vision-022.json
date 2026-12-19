@@ -1,0 +1,50 @@
+{
+  "topic_id": "computer-vision-022",
+  "title": "Optical flow and motion estimation",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Optical flow and motion estimation and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.opencv.org/4.x/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Estimate motion on a synthetic translated image pair",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-022/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Optical flow and motion estimation."
+    ],
+    "interview": [
+      "Explain when to use Optical flow and motion estimation and its limitations."
+    ],
+    "coding": [
+      "Estimate motion on a synthetic translated image pair without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

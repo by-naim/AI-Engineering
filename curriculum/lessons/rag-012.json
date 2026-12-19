@@ -1,0 +1,50 @@
+{
+  "topic_id": "rag-012",
+  "title": "RAG observability and regression tests",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain RAG observability and regression tests and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.llamaindex.ai/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Log retrieval traces and test known failure cases",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/rag/rag-012/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of RAG observability and regression tests."
+    ],
+    "interview": [
+      "Explain when to use RAG observability and regression tests and its limitations."
+    ],
+    "coding": [
+      "Log retrieval traces and test known failure cases without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

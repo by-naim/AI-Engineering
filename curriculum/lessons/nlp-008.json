@@ -1,0 +1,50 @@
+{
+  "topic_id": "nlp-008",
+  "title": "Subword tokenization algorithms",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Subword tokenization algorithms and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/learn/nlp-course/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement a toy byte-pair merge procedure",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/nlp/nlp-008/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Subword tokenization algorithms."
+    ],
+    "interview": [
+      "Explain when to use Subword tokenization algorithms and its limitations."
+    ],
+    "coding": [
+      "Implement a toy byte-pair merge procedure without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

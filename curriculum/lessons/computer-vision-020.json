@@ -1,0 +1,50 @@
+{
+  "topic_id": "computer-vision-020",
+  "title": "Feature pyramids and multiscale features",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Feature pyramids and multiscale features and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://docs.opencv.org/4.x/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement a toy feature pyramid",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/computer-vision/computer-vision-020/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Feature pyramids and multiscale features."
+    ],
+    "interview": [
+      "Explain when to use Feature pyramids and multiscale features and its limitations."
+    ],
+    "coding": [
+      "Implement a toy feature pyramid without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

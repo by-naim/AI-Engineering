@@ -1,0 +1,50 @@
+{
+  "topic_id": "applied-ai-007",
+  "title": "Data validation and dataset versioning",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Data validation and dataset versioning and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://pytorch.org/docs/stable/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Validate schema and hash dataset snapshots",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-007/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Data validation and dataset versioning."
+    ],
+    "interview": [
+      "Explain when to use Data validation and dataset versioning and its limitations."
+    ],
+    "coding": [
+      "Validate schema and hash dataset snapshots without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

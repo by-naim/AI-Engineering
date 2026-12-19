@@ -1,0 +1,50 @@
+{
+  "topic_id": "deep-learning-024",
+  "title": "Autoencoders and variational autoencoders",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Autoencoders and variational autoencoders and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://pytorch.org/tutorials/",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Train a small autoencoder and inspect latent representations",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/deep-learning/deep-learning-024/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Autoencoders and variational autoencoders."
+    ],
+    "interview": [
+      "Explain when to use Autoencoders and variational autoencoders and its limitations."
+    ],
+    "coding": [
+      "Train a small autoencoder and inspect latent representations without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

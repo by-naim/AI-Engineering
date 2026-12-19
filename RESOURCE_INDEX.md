@@ -1,6 +1,6 @@
 # Resource Index
 
-128 lesson drafts. Four direct video links recorded; 124 pending. Video playback and documentation verification remain pending. This index is a snapshot of the current branch.
+175 lesson drafts; four direct video links recorded. Remaining videos and documentation require verification.
 
 ## foundations
 
@@ -68,19 +68,35 @@
 | Topic | Primary video | Status |
 | --- | --- | --- |
 | [Neural network fundamentals](curriculum/lessons/deep-learning-001.json) | — | Video pending |
+| [Perceptron and multilayer perceptrons](curriculum/lessons/deep-learning-015.json) | — | Video pending |
 | [PyTorch tensors and autograd](curriculum/lessons/deep-learning-002.json) | — | Video pending |
+| [Activation functions](curriculum/lessons/deep-learning-016.json) | — | Video pending |
+| [Computational graphs](curriculum/lessons/deep-learning-017.json) | — | Video pending |
 | [Loss functions](curriculum/lessons/deep-learning-004.json) | — | Video pending |
 | [Backpropagation](curriculum/lessons/deep-learning-005.json) | — | Video pending |
 | [Optimizers](curriculum/lessons/deep-learning-006.json) | — | Video pending |
+| [Custom datasets and data loaders](curriculum/lessons/deep-learning-018.json) | — | Video pending |
+| [Custom modules and layers](curriculum/lessons/deep-learning-019.json) | — | Video pending |
 | [Training loops](curriculum/lessons/deep-learning-003.json) | — | Video pending |
 | [Weight initialization and gradient stability](curriculum/lessons/deep-learning-011.json) | — | Video pending |
 | [Regularization and normalization](curriculum/lessons/deep-learning-007.json) | — | Video pending |
 | [CNN fundamentals](curriculum/lessons/deep-learning-008.json) | — | Video pending |
+| [Learning rate schedules](curriculum/lessons/deep-learning-020.json) | — | Video pending |
+| [Checkpointing and resuming training](curriculum/lessons/deep-learning-021.json) | — | Video pending |
+| [Training diagnostics](curriculum/lessons/deep-learning-022.json) | — | Video pending |
 | [Sequence models](curriculum/lessons/deep-learning-009.json) | — | Video pending |
 | [Attention and transformers](curriculum/lessons/deep-learning-010.json) | — | Video pending |
+| [RNN LSTM and GRU comparison](curriculum/lessons/deep-learning-023.json) | — | Video pending |
+| [Autoencoders and variational autoencoders](curriculum/lessons/deep-learning-024.json) | — | Video pending |
+| [Gradient accumulation](curriculum/lessons/deep-learning-025.json) | — | Video pending |
 | [TensorFlow and Keras basics](curriculum/lessons/deep-learning-012.json) | — | Video pending |
 | [GPU memory and mixed precision](curriculum/lessons/deep-learning-013.json) | — | Video pending |
 | [Experiment reproducibility](curriculum/lessons/deep-learning-014.json) | — | Video pending |
+| [Ablation studies](curriculum/lessons/deep-learning-026.json) | — | Video pending |
+| [Model compression and distillation](curriculum/lessons/deep-learning-027.json) | — | Video pending |
+| [Self-supervised representation learning](curriculum/lessons/deep-learning-028.json) | — | Video pending |
+| [Distributed training fundamentals](curriculum/lessons/deep-learning-029.json) | — | Video pending |
+| [Deep learning independent project](curriculum/lessons/deep-learning-030.json) | — | Video pending |
 
 ## computer-vision
 
@@ -103,6 +119,14 @@
 | [Vision transformers](curriculum/lessons/computer-vision-016.json) | — | Video pending |
 | [Medical imaging fundamentals](curriculum/lessons/computer-vision-017.json) | — | Video pending |
 | [Computer vision project](curriculum/lessons/computer-vision-010.json) | — | Video pending |
+| [Image augmentation and robustness](curriculum/lessons/computer-vision-018.json) | — | Video pending |
+| [Object detection architectures](curriculum/lessons/computer-vision-019.json) | — | Video pending |
+| [Feature pyramids and multiscale features](curriculum/lessons/computer-vision-020.json) | — | Video pending |
+| [Pose and keypoint estimation](curriculum/lessons/computer-vision-021.json) | — | Video pending |
+| [Optical flow and motion estimation](curriculum/lessons/computer-vision-022.json) | — | Video pending |
+| [OCR and document vision](curriculum/lessons/computer-vision-023.json) | — | Video pending |
+| [Domain adaptation for vision](curriculum/lessons/computer-vision-024.json) | — | Video pending |
+| [Vision inference optimization](curriculum/lessons/computer-vision-025.json) | — | Video pending |
 
 ## nlp
 
@@ -115,6 +139,9 @@
 | [Attention for NLP: applied review](curriculum/lessons/nlp-005.json) | — | Video pending |
 | [BERT and encoder models](curriculum/lessons/nlp-006.json) | — | Video pending |
 | [NLP evaluation](curriculum/lessons/nlp-007.json) | — | Video pending |
+| [Subword tokenization algorithms](curriculum/lessons/nlp-008.json) | — | Video pending |
+| [Named entity recognition](curriculum/lessons/nlp-009.json) | — | Video pending |
+| [Text retrieval and ranking fundamentals](curriculum/lessons/nlp-010.json) | — | Video pending |
 
 ## llm
 
@@ -128,6 +155,13 @@
 | [LoRA and QLoRA](curriculum/lessons/llm-006.json) | — | Video pending |
 | [Quantization](curriculum/lessons/llm-007.json) | — | Video pending |
 | [LLM evaluation and hallucinations](curriculum/lessons/llm-008.json) | — | Video pending |
+| [Autoregressive decoding and sampling](curriculum/lessons/llm-009.json) | — | Video pending |
+| [KV caching and inference efficiency](curriculum/lessons/llm-010.json) | — | Video pending |
+| [Positional encodings and RoPE](curriculum/lessons/llm-011.json) | — | Video pending |
+| [Preference optimization fundamentals](curriculum/lessons/llm-012.json) | — | Video pending |
+| [LLM dataset quality and contamination](curriculum/lessons/llm-013.json) | — | Video pending |
+| [Long-context evaluation](curriculum/lessons/llm-014.json) | — | Video pending |
+| [LLM serving and latency measurement](curriculum/lessons/llm-015.json) | — | Video pending |
 
 ## rag
 
@@ -142,6 +176,9 @@
 | [Grounded generation and citations](curriculum/lessons/rag-007.json) | — | Video pending |
 | [RAG evaluation and failure analysis](curriculum/lessons/rag-008.json) | — | Video pending |
 | [RAG project](curriculum/lessons/rag-009.json) | — | Video pending |
+| [Query rewriting and decomposition](curriculum/lessons/rag-010.json) | — | Video pending |
+| [Metadata filtering and access boundaries](curriculum/lessons/rag-011.json) | — | Video pending |
+| [RAG observability and regression tests](curriculum/lessons/rag-012.json) | — | Video pending |
 
 ## modern-ai
 
@@ -156,6 +193,9 @@
 | [Diffusion model fundamentals](curriculum/lessons/modern-ai-007.json) | — | Video pending |
 | [Tool calling and agent evaluation](curriculum/lessons/modern-ai-008.json) | — | Video pending |
 | [AI safety and responsible use](curriculum/lessons/modern-ai-009.json) | — | Video pending |
+| [Multimodal embeddings and retrieval](curriculum/lessons/modern-ai-010.json) | — | Video pending |
+| [Structured agent workflows and state](curriculum/lessons/modern-ai-011.json) | — | Video pending |
+| [Model adaptation and continual learning](curriculum/lessons/modern-ai-012.json) | — | Video pending |
 
 ## applied-ai
 
@@ -167,6 +207,10 @@
 | [Inference interfaces and batching](curriculum/lessons/applied-ai-004.json) | — | Video pending |
 | [Data drift and monitoring](curriculum/lessons/applied-ai-005.json) | — | Video pending |
 | [Privacy and responsible AI in practice](curriculum/lessons/applied-ai-006.json) | — | Video pending |
+| [Data validation and dataset versioning](curriculum/lessons/applied-ai-007.json) | — | Video pending |
+| [Model artifact testing](curriculum/lessons/applied-ai-008.json) | — | Video pending |
+| [Compute budgeting and experiment planning](curriculum/lessons/applied-ai-009.json) | — | Video pending |
+| [Production failure analysis](curriculum/lessons/applied-ai-010.json) | — | Video pending |
 
 ## career
 
@@ -179,5 +223,8 @@
 | [Debugging and error analysis interviews](curriculum/lessons/career-005.json) | — | Video pending |
 | [Model selection interviews](curriculum/lessons/career-006.json) | — | Video pending |
 | [Technical interview mock assessment](curriculum/lessons/career-007.json) | — | Video pending |
+| [AI coding interview practice](curriculum/lessons/career-008.json) | — | Video pending |
+| [Research paper implementation interview](curriculum/lessons/career-009.json) | — | Video pending |
+| [Portfolio review and technical communication](curriculum/lessons/career-010.json) | — | Video pending |
 
 Keep learning. Keep practicing. Study hard.

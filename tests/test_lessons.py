@@ -9,7 +9,7 @@ class LessonTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         topics = {t["id"]: t for t in load_topics()}
         paths = list((root / "curriculum" / "lessons").glob("*.json"))
-        self.assertEqual(len([p for p in paths if p.stem.startswith("foundations-")]), 10)
+        self.assertEqual({p.stem for p in paths}, set(topics))
         for path in paths:
             with self.subTest(path=path.name):
                 d = json.loads(path.read_text(encoding="utf-8"))

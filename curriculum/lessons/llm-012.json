@@ -1,0 +1,50 @@
+{
+  "topic_id": "llm-012",
+  "title": "Preference optimization fundamentals",
+  "status": "draft_pending_video_and_link_verification",
+  "objectives": [
+    "Explain Preference optimization fundamentals and its tradeoffs",
+    "Implement and evaluate the practical task independently"
+  ],
+  "resources": {
+    "primary_video": null,
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Candidate documentation",
+        "url": "https://huggingface.co/docs/transformers/index",
+        "verified": false
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Synthetic or permitted public data",
+        "type": "practice",
+        "instructions": "Use small reproducible data and record provenance."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Compute a toy pairwise preference loss",
+      "Record results, limitations and one edge-case test."
+    ],
+    "repository_path": "practice/llm/llm-012/"
+  },
+  "assessment": {
+    "concept": [
+      "Explain the core mechanism of Preference optimization fundamentals."
+    ],
+    "interview": [
+      "Explain when to use Preference optimization fundamentals and its limitations."
+    ],
+    "coding": [
+      "Compute a toy pairwise preference loss without copying a tutorial."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

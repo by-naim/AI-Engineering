@@ -1,26 +1,45 @@
 {
   "topic_id": "rag-006",
   "title": "Reranking",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Reranking and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Hybrid Search + Cohere Reranking in RAG | Weaviate + Qwen3-8B | Advanced RAG Tutorial",
+      "creator": "IT AI Enthusiast",
+      "url": "https://www.youtube.com/watch?v=iFT_MniMblk",
+      "duration_seconds": 4039,
+      "language": "en",
+      "purpose": "Primary explanation for Reranking.",
+      "coverage_note": "Provider-dependent demonstration; compare with a local cross-encoder if API access is unavailable.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=iFT_MniMblk&format=json",
+      "publication_date": "2026-06-15",
+      "sections": [
+        "Cohere reranking stage after hybrid retrieval"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://docs.llamaindex.ai/",
-        "verified": false
+        "title": "Cohere: Reranking",
+        "url": "https://docs.cohere.com/docs/rerank-overview",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If no source is named, write eight short synthetic documents and six test queries with known supporting passages, including a query with no supporting passage. Keep those test queries separate from tuning."
       }
     ]
   },
@@ -29,14 +48,20 @@
       "Rerank retrieved passages and measure recall and ranking quality",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/rag/rag-006/"
+    "repository_path": "practice/rag/rag-006/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [
-      "How does a cross-encoder differ from a bi-encoder?"
+      "How does a cross-encoder differ from a bi-encoder?",
+      "Why can a strong reranker not fix a relevant passage missing from the candidate set?"
     ],
     "interview": [
-      "Explain your design choices and limitations for Reranking using the experiment as evidence."
+      "Explain your design choices and limitations for Reranking using the experiment as evidence.",
+      "Given a fixed p95 latency target, where would you tune the candidate count versus reranker depth, and what would you measure?"
     ],
     "coding": [
       "Repeat the core implementation without copying a tutorial; add a relevant edge-case test."

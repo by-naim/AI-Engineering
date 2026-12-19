@@ -2,11 +2,11 @@
 
 Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.
 
-- Primary direct videos recorded: **131/175**
-- Primary video metadata verified: **131/175**
+- Primary direct videos recorded: **143/175**
+- Primary video metadata verified: **143/175**
 - Primary video playback tested: **0/175**
-- Lessons with verified reading links: **131/175**
-- Resource-ready lessons: **131/175**
+- Lessons with verified reading links: **143/175**
+- Resource-ready lessons: **143/175**
 
 Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.
 
@@ -175,18 +175,18 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 
 | Lesson | Primary direct video | Alternatives | Readings | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| [`rag-001` Document ingestion and parsing](curriculum/lessons/rag-001.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-002` Chunking strategies](curriculum/lessons/rag-002.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-003` Embeddings and similarity](curriculum/lessons/rag-003.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-004` Vector indexes and databases](curriculum/lessons/rag-004.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-005` Semantic and hybrid retrieval](curriculum/lessons/rag-005.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-006` Reranking](curriculum/lessons/rag-006.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-007` Grounded generation and citations](curriculum/lessons/rag-007.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-008` RAG evaluation and failure analysis](curriculum/lessons/rag-008.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-009` RAG project](curriculum/lessons/rag-009.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-010` Query rewriting and decomposition](curriculum/lessons/rag-010.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-011` Metadata filtering and access boundaries](curriculum/lessons/rag-011.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
-| [`rag-012` RAG observability and regression tests](curriculum/lessons/rag-012.json) | Pending | — | [Candidate documentation](https://docs.llamaindex.ai/) (pending) | Local practice data | Video pending |
+| [`rag-001` Document ingestion and parsing](curriculum/lessons/rag-001.json) | [What Is Docling? Transforming Unstructured Data for RAG and AI — IBM Technology](https://www.youtube.com/watch?v=zSA7ylHP6AY) | — | [Docling document converter reference](https://docling-project.github.io/docling/reference/document_converter/) | Local practice data | Ready |
+| [`rag-002` Chunking strategies](curriculum/lessons/rag-002.json) | [The Best Chunking Strategy for RAG? — Pinecone](https://www.youtube.com/watch?v=qvbMMButyAg) | — | [Docling chunking concepts](https://docling-project.github.io/docling/concepts/chunking/) | Local practice data | Ready |
+| [`rag-003` Embeddings and similarity](curriculum/lessons/rag-003.json) | [RAG From Scratch: Part 2 (Indexing) — LangChain](https://www.youtube.com/watch?v=bjb_EMsTDKI) | — | [Sentence Transformers: Semantic Textual Similarity](https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html) | Local practice data | Ready |
+| [`rag-004` Vector indexes and databases](curriculum/lessons/rag-004.json) | [What is a Vector Database? — IBM Technology](https://www.youtube.com/watch?v=t9IDoenf-lo) | — | [Faiss: Index types](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes) | Local practice data | Ready |
+| [`rag-005` Semantic and hybrid retrieval](curriculum/lessons/rag-005.json) | [Top 3 RAG Retrieval Strategies: Sparse, Dense, & Hybrid Explained — IBM Technology](https://www.youtube.com/watch?v=r0Dciuq0knU) | — | [Weaviate: Hybrid search](https://docs.weaviate.io/weaviate/search/hybrid) | Local practice data | Ready |
+| [`rag-006` Reranking](curriculum/lessons/rag-006.json) | [Hybrid Search + Cohere Reranking in RAG \| Weaviate + Qwen3-8B \| Advanced RAG Tutorial — IT AI Enthusiast](https://www.youtube.com/watch?v=iFT_MniMblk) | — | [Cohere: Reranking](https://docs.cohere.com/docs/rerank-overview) | Local practice data | Ready |
+| [`rag-007` Grounded generation and citations](curriculum/lessons/rag-007.json) | [Building a RAG System with In-line Citations Using Workflows — LlamaIndex](https://www.youtube.com/watch?v=P4xHWojIB-M) | — | [LlamaIndex: Citation query engine](https://docs.llamaindex.ai/en/stable/examples/query_engine/citation_query_engine/) | Local practice data | Ready |
+| [`rag-008` RAG evaluation and failure analysis](curriculum/lessons/rag-008.json) | [RAG Evaluation (Document Relevance) \| LangSmith Evaluations - Part 14 — LangChain](https://www.youtube.com/watch?v=Fr_7HtHjcf0) | — | [LangSmith: Evaluate a RAG application](https://docs.langchain.com/langsmith/evaluate-rag-tutorial) | Local practice data | Ready |
+| [`rag-009` RAG project](curriculum/lessons/rag-009.json) | [Build a RAG pipeline in LlamaIndex (simple) — AWS Developers](https://www.youtube.com/watch?v=vNpxWaVzky8) | — | [LangChain retrieval and RAG guide](https://docs.langchain.com/oss/python/langchain/rag) | Local practice data | Ready |
+| [`rag-010` Query rewriting and decomposition](curriculum/lessons/rag-010.json) | [RAG from scratch: Part 7 (Query Translation -- Decomposition) — LangChain](https://www.youtube.com/watch?v=h0OPWlEOank) | — | [LangChain RAG from Scratch: Query transformations](https://github.com/langchain-ai/rag-from-scratch/blob/main/rag_from_scratch_5_to_9.ipynb) | Local practice data | Ready |
+| [`rag-011` Metadata filtering and access boundaries](curriculum/lessons/rag-011.json) | [Meta Data Filters in Pinecone Vector Database — New Machina](https://www.youtube.com/watch?v=ztXrf88sX-M) | — | [Pinecone: Filter by metadata](https://docs.pinecone.io/guides/search/filter-by-metadata); [Pinecone: Multitenancy](https://docs.pinecone.io/guides/index-data/implement-multitenancy) | Local practice data | Ready |
+| [`rag-012` RAG observability and regression tests](curriculum/lessons/rag-012.json) | [LangSmith Crash Course \| LangSmith Tutorial for Beginners \| Observability in GenAI \| CampusX — CampusX](https://www.youtube.com/watch?v=4FFspU4riHk) | — | [LangSmith: Evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts); [LangSmith: Observability concepts](https://docs.langchain.com/langsmith/observability-concepts) | Local practice data | Ready |
 
 ## modern-ai
 

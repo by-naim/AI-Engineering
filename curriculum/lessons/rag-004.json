@@ -1,26 +1,45 @@
 {
   "topic_id": "rag-004",
   "title": "Vector indexes and databases",
-  "status": "draft_pending_video_and_link_verification",
+  "status": "ready",
   "objectives": [
     "Explain Vector indexes and databases and its limitations",
     "Complete and evaluate the practical task independently"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "What is a Vector Database?",
+      "creator": "IBM Technology",
+      "url": "https://www.youtube.com/watch?v=t9IDoenf-lo",
+      "duration_seconds": 491,
+      "language": "en",
+      "purpose": "Primary explanation for Vector indexes and databases.",
+      "coverage_note": "Overview; benchmark index recall and latency independently.",
+      "verified": true,
+      "verification_date": "2026-12-19",
+      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=t9IDoenf-lo&format=json",
+      "publication_date": "2024-03-04",
+      "sections": [
+        "Vector indexes and similarity search"
+      ]
+    },
     "alternative_videos": [],
     "readings": [
       {
-        "title": "Candidate documentation",
-        "url": "https://docs.llamaindex.ai/",
-        "verified": false
+        "title": "Faiss: Index types",
+        "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Official source page returned successfully; link and topic relevance reviewed."
       }
     ],
     "datasets": [
       {
         "title": "Local synthetic or permitted public data",
         "type": "practice",
-        "instructions": "Use the data specified in the task; otherwise generate a small reproducible synthetic dataset. Record provenance and split policy."
+        "instructions": "If no source is named, write eight short synthetic documents and six test queries with known supporting passages, including a query with no supporting passage. Keep those test queries separate from tuning."
       }
     ]
   },
@@ -29,7 +48,11 @@
       "Build a small vector index and compare exact and approximate search conceptually",
       "Record reproducible results, one failure case and a justified improvement."
     ],
-    "repository_path": "practice/rag/rag-004/"
+    "repository_path": "practice/rag/rag-004/",
+    "acceptance_criteria": [
+      "Save a runnable notebook or script with explicit inputs and reproducible steps.",
+      "Include a normal example, one meaningful edge case and the actual observed result. Explain what would make the result unreliable."
+    ]
   },
   "assessment": {
     "concept": [

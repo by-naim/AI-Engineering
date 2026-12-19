@@ -1,13 +1,13 @@
 # Resource Index
 
-175 lesson drafts; four direct video links recorded. Remaining videos and documentation require verification.
+175 lesson drafts; six direct video links recorded. Remaining videos and documentation require verification.
 
 ## foundations
 
 | Topic | Primary video | Status |
 | --- | --- | --- |
-| [Python fundamentals](curriculum/lessons/foundations-001.json) | — | Video pending |
-| [Python functions and collections](curriculum/lessons/foundations-002.json) | — | Video pending |
+| [Python fundamentals](curriculum/lessons/foundations-001.json) | [Corey Schafer — Integers and Floats](https://www.youtube.com/watch?v=khKv-8q7YmY) | Link recorded; partial coverage; playback pending |
+| [Python functions and collections](curriculum/lessons/foundations-002.json) | [Corey Schafer — Lists, Tuples, and Sets](https://www.youtube.com/watch?v=W8KRzm-HUcc) | Link recorded; partial coverage; playback pending |
 | [Python OOP and debugging](curriculum/lessons/foundations-009.json) | [Corey Schafer — Classes and Instances](https://www.youtube.com/watch?v=ZDa-Z5JzLYM) | Link recorded; playback pending |
 | [NumPy arrays and broadcasting](curriculum/lessons/foundations-003.json) | [Keith Galli — NumPy tutorial (selected sections)](https://www.youtube.com/watch?v=GB9ByFAIAH4) | Link recorded; playback pending |
 | [Pandas data manipulation](curriculum/lessons/foundations-004.json) | [Keith Galli — Complete Python Pandas Data Science Tutorial](https://www.youtube.com/watch?v=2uvysYbKdjM) | Link recorded; playback pending |

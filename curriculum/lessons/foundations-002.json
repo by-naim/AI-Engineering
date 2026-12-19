@@ -7,7 +7,13 @@
     "Apply Python functions and collections to a small reproducible problem"
   ],
   "resources": {
-    "primary_video": null,
+    "primary_video": {
+      "title": "Corey Schafer — Lists, Tuples, and Sets",
+      "url": "https://www.youtube.com/watch?v=W8KRzm-HUcc",
+      "verified": true,
+      "verification_scope": "Indexed title, creator and description checked; playback not tested",
+      "coverage_note": "Partial topic coverage; complete remaining concepts using reading and practice."
+    },
     "alternative_videos": [],
     "readings": [
       {

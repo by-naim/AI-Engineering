@@ -98,6 +98,13 @@ class Engine:
                     review_stage INTEGER NOT NULL DEFAULT 0
                 );
                 CREATE TABLE IF NOT EXISTS study_dates (day TEXT PRIMARY KEY);
+                CREATE TABLE IF NOT EXISTS learning_activity (
+                    day TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    kind TEXT NOT NULL CHECK(kind IN
+                        ('study', 'practice', 'assessment', 'completion', 'revision')),
+                    PRIMARY KEY (day, topic_id, kind)
+                );
                 CREATE TABLE IF NOT EXISTS weak_concepts (
                     topic_id TEXT NOT NULL, question_index INTEGER NOT NULL, prompt TEXT NOT NULL,
                     last_missed TEXT NOT NULL, PRIMARY KEY (topic_id, question_index)
@@ -109,6 +116,22 @@ class Engine:
                     next_due_date TEXT,
                     PRIMARY KEY (topic_id, day)
                 );
+            """)
+            # Backfill only activity with an attributable historical event date.
+            # Existing progress rows contain the latest practice/assessment, not
+            # every historical attempt; do not infer more from them.
+            for column, kind in (
+                ("practice_date", "practice"),
+                ("assessment_date", "assessment"),
+                ("completed_date", "completion"),
+            ):
+                conn.execute(f"""
+                    INSERT OR IGNORE INTO learning_activity (day, topic_id, kind)
+                    SELECT {column}, topic_id, ? FROM progress WHERE {column} IS NOT NULL
+                """, (kind,))
+            conn.execute("""
+                INSERT OR IGNORE INTO learning_activity (day, topic_id, kind)
+                SELECT day, topic_id, 'revision' FROM revision_log
             """)
 
     @contextmanager
@@ -240,6 +263,50 @@ class Engine:
     def _log(conn, day):
         conn.execute("INSERT OR IGNORE INTO study_dates(day) VALUES (?)", (day,))
 
+    @staticmethod
+    def _log_activity(conn, day, topic_id, kind):
+        saved = conn.execute(
+            "INSERT OR IGNORE INTO learning_activity VALUES (?, ?, ?)",
+            (day, topic_id, kind),
+        )
+        return saved.rowcount == 1
+
+    def record_study(self, topic_id=None):
+        """Self-report real study without advancing or opening a topic."""
+        day = self._date().isoformat()
+        with self._db(write=True) as conn:
+            if topic_id is None:
+                lesson = self._current(conn)
+                if lesson is None:
+                    raise ValueError("Choose a topic with /heatmap log TOPIC.")
+                topic_id = lesson["topic_id"]
+            elif topic_id not in self._lessons:
+                raise ValueError("Use /heatmap log TOPIC with a valid topic ID.")
+            saved = self._log_activity(conn, day, topic_id, "study")
+            self._log(conn, day)
+            return saved
+
+    def activity_heatmap(self):
+        """365 Asia/Dhaka calendar days and module totals, for the private DM only."""
+        today = self._date()
+        first = today - timedelta(days=364)
+        counts = {(first + timedelta(days=i)).isoformat(): 0 for i in range(365)}
+        with self._db() as conn:
+            events = conn.execute("""
+                SELECT day, topic_id FROM learning_activity WHERE day BETWEEN ? AND ?
+            """, (first.isoformat(), today.isoformat()))
+            for day, topic_id in events:
+                if day in counts and topic_id in self._topic_modules:
+                    counts[day] += 1
+            completed = self._done_ids(conn)
+        return {
+            "days": counts,
+            "modules": {
+                module: {"completed": len(completed.intersection(ids)), "total": len(ids)}
+                for module, ids in self._modules.items()
+            },
+        }
+
     def confirm_practice(self, commit_url=None):
         if commit_url is not None:
             commit_url = _check_practice_url(commit_url)
@@ -251,6 +318,7 @@ class Engine:
                 WHERE topic_id=?
                 """, (day, commit_url, topic_id))
             self._log(conn, day)
+            self._log_activity(conn, day, topic_id, "practice")
             return lesson
 
     def confirm_assessment(self, answers=None):
@@ -297,6 +365,9 @@ class Engine:
                 UPDATE progress SET assessment_date=?, assessment_score=? WHERE topic_id=?
                 """, (day if passed else None, fraction, topic_id))
             self._log(conn, day)
+            # A valid scored attempt is real study even below the mastery gate.
+            # Invalid submissions exit earlier and never reach this write.
+            self._log_activity(conn, day, topic_id, "assessment")
         if not passed:
             raise ValueError("Objective assessment requires at least 80% correct. Try again.")
         return fraction
@@ -316,6 +387,7 @@ class Engine:
                 """, (day, due, topic_id))
             conn.execute("UPDATE learning_sequence SET selected_topic=NULL WHERE id=1")
             self._log(conn, day)
+            self._log_activity(conn, day, topic_id, "completion")
             return lesson
 
     def _due(self, conn, day):
@@ -371,6 +443,7 @@ class Engine:
             conn.execute("INSERT INTO revision_log VALUES (?, ?, ?, ?)",
                          (topic_id, day, success, next_day))
             self._log(conn, day)
+            self._log_activity(conn, day, topic_id, "revision")
             return next_day
 
     def _status(self, conn, today):

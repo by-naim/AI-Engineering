@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A year of AI Engineering learning activity and curriculum progress.">
+  <title>Learning Activity · AI Engineering</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap masthead">
+      <a class="repo" href="https://github.com/by-naim/AI-Engineering"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0 0 4h13M8 7h7m-7 4h7"/></svg>AI Engineering<span class="repo-arrow" aria-hidden="true">↗</span></a>
+      <label class="theme">Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span></span> Personal learning log</p>
+      <h1 id="title">Learning activity</h1>
+      <p class="intro-text">A year of learning, one day at a time. No streaks, no daily targets.</p>
+    </section>
+    <p id="status" class="status" role="status">Loading learning activity…</p>
+    <section class="stats" aria-label="Year summary">
+      <div class="stat"><p id="activity-total" class="stat-value">—</p><h2>Learning commits</h2><p>In the last 365 days</p></div>
+      <div class="stat"><p id="active-days" class="stat-value">—</p><h2>Active days</h2><p>Not a streak or a goal</p></div>
+      <div class="stat"><p id="topic-total" class="stat-value">—</p><h2>Completed topics</h2><p>Across the curriculum</p></div>
+    </section>
+    <section class="card heatmap" aria-labelledby="heatmap-title">
+      <div class="card-header">
+        <div><h2 id="heatmap-title">365-day activity</h2><p id="date-range" class="muted">Dates use Asia/Dhaka.</p></div>
+        <div class="legend" aria-label="Green intensity scale: zero, one, two, three, four or more activities"><span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span></div>
+      </div>
+      <div class="heatmap-scroll" tabindex="0" role="region" aria-label="Activity chart. Scroll horizontally on small screens.">
+        <div class="chart">
+          <div id="months" aria-hidden="true"></div>
+          <div class="weekday-labels" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+          <div id="heatmap" class="days" role="group" aria-label="Learning activity by date" aria-describedby="date-detail"></div>
+        </div>
+      </div>
+      <p class="scroll-note">Swipe across the chart to see earlier weeks.</p>
+      <p id="date-detail" class="date-detail" aria-live="polite">Select a day for details.</p>
+    </section>
+    <section class="card progress" aria-labelledby="progress-title">
+      <div class="card-header">
+        <div><h2 id="progress-title">Module progress</h2><p id="progress-description" class="muted">Counts show completed topics, not time spent.</p></div>
+      </div>
+      <ul id="modules" class="modules"></ul>
+    </section>
+    <noscript><p class="status">Enable JavaScript to view the interactive chart, or open the <a href="./heatmap.svg">activity image</a>.</p></noscript>
+  </main>
+  <footer class="wrap footer"><span>Asia/Dhaka · Approved aggregates only</span><a href="https://github.com/by-naim/AI-Engineering">View the curriculum on GitHub ↗</a></footer>
+</body>
+</html>

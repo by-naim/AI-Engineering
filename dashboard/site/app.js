@@ -49,7 +49,7 @@ function draw(data) {
   const setText = (id, value) => { document.querySelector("#" + id).textContent = value; };
   const sharing = data.sharing_enabled;
   setText("status", sharing
-    ? "Showing approved activity and progress. Not all learning is recorded here."
+    ? "Showing approved GitHub learning commits. Not all learning is recorded here."
     : "Learning activity hasn’t been published. Blank cells don’t mean no learning took place.");
   const chart = document.querySelector(".chart");
   const grid = document.querySelector("#heatmap");
@@ -128,9 +128,9 @@ function draw(data) {
   const scroll = grid.closest(".heatmap-scroll");
   scroll.scrollLeft = scroll.scrollWidth;
   const modules = document.querySelector("#modules");
-  if (data.modules.length === 0) {
+  if (data.modules.every(module => module.completed === null)) {
     setText("progress-description", "Module progress hasn’t been published.");
-  } else if (sharing && data.modules.every(module => module.completed !== null)) {
+  } else if (data.modules.every(module => module.completed !== null)) {
     setText("topic-total", number.format(data.modules.reduce((sum, module) => sum + module.completed, 0)));
   }
   for (const module of data.modules) {
@@ -143,7 +143,7 @@ function draw(data) {
     title.textContent = module.title;
     const label = document.createElement("span");
     label.className = "module-count";
-    const publicCount = sharing ? module.completed : null;
+    const publicCount = module.completed;
     label.textContent = publicCount === null ? "Progress not published" :
       number.format(publicCount) + " / " + number.format(module.total);
     summary.append(title, label);

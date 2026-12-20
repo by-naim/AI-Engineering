@@ -2,6 +2,7 @@
 from datetime import datetime
 
 from automation.assessment import format_question, grade, hint, questions
+from automation.heatmap import format_heatmap
 from automation.lessons import MODE_LABELS, lesson_url
 from automation.telegram_delivery import format_lesson
 from automation.notifications import DHAKA, LABELS, Preferences
@@ -11,7 +12,7 @@ HELP = """Learning assistant
 /quiz · /hint · /answer A · /interview · /revision · /revise TOPIC pass|retry
 /postpone TOPIC [DAYS] · /defer · /return [TOPIC]
 /mode quick|standard|deep · /practiced [commit URL] · /assessed yes · /next
-/progress · /report · /github · /calendar · /revisit TOPIC
+/progress · /report · /heatmap [log [TOPIC]] · /github · /calendar · /revisit TOPIC
 /settings · /rest · /snooze 2h · /pause · /resume · /help
 Practice and qualitative assessments are self-confirmed. /next checks mastery; it never bypasses it."""
 
@@ -136,6 +137,15 @@ class Bot:
             return f"Active topic: {lesson['title']}." if lesson else "No topic is active. Use /today to check."
         if cmd == "/roadmap":
             return "Curriculum\n" + "\n".join(f"• {m.replace('-', ' ').title()}: {len(rows)}" for m, rows in self.modules)
+        if cmd == "/heatmap":
+            if not arg:
+                return format_heatmap(e.activity_heatmap())
+            parts = arg.split()
+            if parts[0].lower() != "log" or len(parts) > 2:
+                return "Use /heatmap to view activity or /heatmap log [TOPIC] to record study."
+            saved = e.record_study(parts[1] if len(parts) == 2 else None)
+            return ("Study recorded privately. Your topic and reminders are unchanged."
+                    if saved else "This topic's study is already recorded for today.")
         if cmd == "/progress":
             data = e.status()
             return plain_pairs({key: value for key, value in data.items() if key in {"mode", "paused", "total", "completed"}}) + (

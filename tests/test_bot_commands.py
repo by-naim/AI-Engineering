@@ -12,6 +12,7 @@ class BotCommandsTests(TestCase):
         self.addCleanup(temp.cleanup)
         modules = load_modules()
         self.bot = Bot(Engine(temp.name + "/local.sqlite3", modules), modules, 42, "feat/personal-learning-assistant")
+        self.bot.preferences.set_language("en")
 
     def message(self, text, sender=42, chat=42, chat_type="private"):
         return self.bot.handle_update({"message": {"chat": {"id": chat, "type": chat_type},

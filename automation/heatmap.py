@@ -11,7 +11,7 @@ def _mark(count):
     return _CELLS[0 if count == 0 else 1 if count == 1 else 2 if count <= 3 else 3]
 
 
-def format_heatmap(activity):
+def format_heatmap(activity, lang="en"):
     """Render aligned calendar-week panels sized for a mobile Telegram chat."""
     days = list(activity["days"].items())
     first, last = (date.fromisoformat(days[i][0]) for i in (0, -1))
@@ -25,11 +25,12 @@ def format_heatmap(activity):
     modules = activity["modules"]
     completed = sum(row["completed"] for row in modules.values())
     total = sum(row["total"] for row in modules.values())
+    bn = lang == "bn"
     lines = [
-        "Learning heatmap · Private",
+        "পড়াশোনার heatmap · ব্যক্তিগত" if bn else "Learning heatmap · Private",
         f"{first:%d %b %Y} – {last:%d %b %Y} · Asia/Dhaka",
-        f"Days with recorded activity: {active}",
-        "▫️ 0   🟢 1   🟩 2–3   ✅ 4+   ◻️ outside the window",
+        f"পড়ার রেকর্ড থাকা দিন: {active}" if bn else f"Days with recorded activity: {active}",
+        "▫️ 0   🟢 1   🟩 2–3   ✅ 4+   ◻️ সময়সীমার বাইরে" if bn else "▫️ 0   🟢 1   🟩 2–3   ✅ 4+   ◻️ outside the window",
     ]
     for offset in range(0, len(weeks), _WEEKS_PER_PANEL):
         panel = weeks[offset:offset + _WEEKS_PER_PANEL]
@@ -42,10 +43,10 @@ def format_heatmap(activity):
             )
             for i, label in enumerate(_WEEKDAYS)
         )
-    lines.extend(("", f"Topics completed: {completed}/{total}"))
+    lines.extend(("", f"সম্পন্ন টপিক: {completed}/{total}" if bn else f"Topics completed: {completed}/{total}"))
     lines.extend(
         f"• {module.replace('-', ' ').title()}: {row['completed']}/{row['total']}"
         for module, row in modules.items()
     )
-    lines.extend(("", "Studied? Use /heatmap log (or /heatmap log TOPIC) to record it."))
+    lines.extend(("", "পড়েছ? রেকর্ড করতে /heatmap log বা /heatmap log TOPIC লিখো।" if bn else "Studied? Use /heatmap log (or /heatmap log TOPIC) to record it."))
     return "\n".join(lines)

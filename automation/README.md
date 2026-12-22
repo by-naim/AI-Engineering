@@ -89,6 +89,51 @@ Send `/today` to the bot from your authorized DM and check that it shows the
 current lesson. This smoke test does not send reminders or mark work complete.
 If a different poller or webhook is already active, stop it before retrying.
 
+## বাংলা ও English interface
+
+The Telegram interface defaults to বাংলা. Use `/language bn` or
+`/language en`. The selection is saved privately in SQLite, separately from
+progress, quiz attempts and notification settings. All command names,
+lesson titles, video titles, links, exercises and interview questions stay
+in English. Assessment feedback uses authored Bengali text where available,
+otherwise existing English explanations or clearly labeled self-assessment.
+
+The Telegram command menu can be refreshed using
+`python3 -m automation.assistant register-commands` in the worker's
+existing authenticated environment. This updates Telegram's command menu
+(the same menu exposed via BotFather) with a Bengali fallback and explicit
+`bn` and `en` locales. It sends no chat messages and does not change the
+learner's in-bot language. Telegram clients choose their native command menu
+using their own interface locale.
+
+For a deployment that already has the optional 19:00 Asia/Dhaka follow-up
+hook, it can invoke
+`python3 -m automation.evening_followup --db /data/storage/progress.sqlite3`
+instead of the old English-only hook. This preserves its existing ledger
+key and respects the existing morning, pause, rest, snooze and revision
+preferences. Do not add a second host scheduled command to replace the old one.
+
+## Direct topic navigation
+
+- `/topics` lists all ten modules with completed/total counts and the module command.
+- `/topics ml` lists all 41 Machine Learning topics, IDs and actual completion status.
+  Other aliases include `dl`, `cv`, and `python`; full module IDs also work.
+- `/search linear regression` finds curriculum matches by case-insensitive title,
+  topic ID or module name. It does not change progress or the active lesson.
+- `/goto machine-learning-008` makes Linear regression the current topic, without
+  completing earlier or skipped topics. `/today`, resources, practice and quiz now
+  refer to the selected topic. Selecting a completed topic opens it for review;
+  practice/assessment confirmation and `/next` cannot overwrite its old record.
+- `/back` returns to the previous active topic through private persistent navigation
+  history (up to 200 selections). It neither records study nor completes a lesson.
+  After mastery-confirmed `/next` from a directly selected unfinished topic, the
+  next unfinished, non-deferred topic later in curriculum order becomes active;
+  if none remains later, the regular unfinished-topic fallback applies.
+- Saved quizzes remain associated with their original topic across jumps and
+  restarts. No new automatic notification, Calendar event, or completion is created
+  by navigation. The current topic is used by the existing reminder preferences.
+- `/heatmap` remains private; `/heatmap log [TOPIC]` explicitly records genuine study.
+
 ## Study workflow
 
 1. Use /today, choose /mode quick, standard, or deep, and do the exercise.

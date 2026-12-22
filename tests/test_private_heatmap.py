@@ -24,6 +24,7 @@ class PrivateHeatmapTests(TestCase):
     def reopen(self):
         self.engine = Engine(self.db, self.modules, today=lambda: self.today)
         self.bot = Bot(self.engine, self.modules, 42, "main")
+        self.bot.preferences.set_language("en")
 
     def message(self, text, *, actor=42, chat=42, chat_type="private", is_bot=False):
         return self.bot.handle_update({
@@ -133,6 +134,7 @@ class PrivateHeatmapTests(TestCase):
         with patch("automation.engine.datetime", FrozenDatetime):
             engine = Engine(self.db, self.modules)
             bot = Bot(engine, self.modules, 42, "main")
+            bot.preferences.set_language("en")
             self.assertIn("Study recorded", bot.command("/heatmap", "log"))
             FrozenDatetime.current += timedelta(minutes=1)
             self.assertIn("Study recorded", bot.command("/heatmap", "log"))

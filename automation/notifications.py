@@ -33,6 +33,11 @@ class Preferences:
                     revision_hint INTEGER NOT NULL DEFAULT 0
                 );
                 INSERT OR IGNORE INTO notification_preferences (id) VALUES (1);
+                CREATE TABLE IF NOT EXISTS interface_preferences (
+                    id INTEGER PRIMARY KEY CHECK(id=1),
+                    language TEXT NOT NULL DEFAULT 'bn' CHECK(language IN ('bn','en'))
+                );
+                INSERT OR IGNORE INTO interface_preferences (id) VALUES (1);
                 CREATE TABLE IF NOT EXISTS quiz_sessions (
                     topic_id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL,
                     next_index INTEGER NOT NULL, selected TEXT NOT NULL
@@ -48,6 +53,16 @@ class Preferences:
                 yield c
         finally:
             c.close()
+
+    def language(self):
+        with self._db() as c:
+            return c.execute("SELECT language FROM interface_preferences WHERE id=1").fetchone()[0]
+
+    def set_language(self, language):
+        if language not in {"bn", "en"}:
+            raise ValueError("Use /language bn or /language en.")
+        with self._db() as c:
+            c.execute("UPDATE interface_preferences SET language=? WHERE id=1", (language,))
 
     def get(self):
         with self._db() as c:
@@ -110,7 +125,14 @@ class Preferences:
 
     @staticmethod
     def fingerprint(lesson):
-        raw = json.dumps(lesson["assessment"], sort_keys=True, ensure_ascii=False).encode()
+        # A translation of feedback does not change the quiz or invalidate an old checkpoint.
+        def original(value):
+            if isinstance(value, dict):
+                return {key: original(entry) for key, entry in value.items() if key != "explanation_bn"}
+            if isinstance(value, (list, tuple)):
+                return [original(entry) for entry in value]
+            return value
+        raw = json.dumps(original(lesson["assessment"]), sort_keys=True, ensure_ascii=False).encode()
         return hashlib.sha256(raw).hexdigest()
 
     def load_quiz(self, lesson):

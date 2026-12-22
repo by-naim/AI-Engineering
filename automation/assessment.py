@@ -20,6 +20,14 @@ _HINTS = {
     "objective": "Try to explain the result to yourself before comparing the choices.",
 }
 
+_HINTS_BN = {
+    "concept": "সাধারণ নিয়ম বলার আগে একটি উদাহরণ আর একটি বিপরীত উদাহরণ ভেবে দেখো।",
+    "interview": "তোমার অনুমানটা বলো, বিকল্পগুলো তুলনা করো, আর কোনটার কী সুবিধা-অসুবিধা আছে বোঝাও।",
+    "coding": "সবচেয়ে ছোট input দিয়ে শুরু করো। Implementation-এর আগে একটি edge-case test লেখো।",
+    "debugging": "আগে সমস্যাটা আবার ঘটিয়ে দেখো। তারপর একবারে একটি সম্ভাব্য কারণ পরীক্ষা করো।",
+    "objective": "অপশনগুলো মেলানোর আগে উত্তরটা কেন এমন হবে, নিজে বুঝিয়ে দেখো।",
+}
+
 
 @dataclass(frozen=True)
 class Question:
@@ -28,6 +36,8 @@ class Question:
     choices: tuple[str, ...] = ()
     _answer: str | None = field(default=None, repr=False)
     _explanation: str | None = field(default=None, repr=False)
+
+    _explanation_bn: str | None = field(default=None, repr=False)
 
     @property
     def objective(self):
@@ -41,6 +51,7 @@ class Grade:
     correct: bool | None = None
     explanation: str | None = None
     selected: str | None = None
+    explanation_bn: str | None = None
 
 
 @dataclass(frozen=True)
@@ -77,7 +88,7 @@ def questions(lesson):
     """Parse assessment arrays in the public category order.
 
     Free-response items may be strings or objects with a prompt and optional
-    explanation. Each objective object requires prompt, choices and answer;
+    explanation and optional authored explanation_bn. Each objective object requires prompt, choices and answer;
     use an A–Z choice label or the exact text of a choice as its answer.
     """
     assessment = lesson.get("assessment", {})
@@ -99,6 +110,11 @@ def questions(lesson):
             explanation = entry.get("explanation")
             if explanation is not None and not isinstance(explanation, str):
                 raise ValueError(f"{category} explanation must be text")
+            explanation_bn = entry.get("explanation_bn")
+            if explanation_bn is not None:
+                if not isinstance(explanation_bn, str) or not explanation_bn.strip():
+                    raise ValueError(f"{category} Bengali explanation must be nonempty text")
+                explanation_bn = explanation_bn.strip()
             if category == "objective":
                 choices = entry.get("choices")
                 if (not isinstance(choices, (list, tuple)) or not 2 <= len(choices) <= 26
@@ -110,9 +126,10 @@ def questions(lesson):
                 answer = _choice_label(choices, entry.get("answer"))
                 if answer is None:
                     raise ValueError("objective question requires an explicit valid answer")
-                question = Question(category, prompt.strip(), tuple(choices), answer, explanation)
+                question = Question(category, prompt.strip(), tuple(choices), answer, explanation, explanation_bn)
             else:
-                question = Question(category, prompt.strip(), _explanation=explanation)
+                question = Question(category, prompt.strip(), _explanation=explanation,
+                                    _explanation_bn=explanation_bn)
             output.append(question)
     return tuple(output)
 
@@ -124,9 +141,9 @@ def format_question(question):
     return "\n".join(lines)
 
 
-def hint(question):
+def hint(question, lang="en"):
     """Return a category-based hint without consulting answer data."""
-    return _HINTS[question.category]
+    return (_HINTS_BN if lang == "bn" else _HINTS)[question.category]
 
 
 def grade(question, response):
@@ -134,14 +151,16 @@ def grade(question, response):
     if not isinstance(response, str) or not response.strip():
         return Grade(submitted=False, status="unsubmitted")
     if not question.objective:
-        return Grade(submitted=True, status="self_assessment", explanation=question._explanation)
+        return Grade(submitted=True, status="self_assessment", explanation=question._explanation,
+                     explanation_bn=question._explanation_bn)
     selected = _choice_label(question.choices, response)
     if selected is None:
         return Grade(submitted=False, status="invalid_choice")
     correct = selected == question._answer
     explanation = question._explanation or f"Correct choice: {question._answer}."
     return Grade(submitted=True, status="correct" if correct else "incorrect",
-                 correct=correct, explanation=explanation, selected=selected)
+                 correct=correct, explanation=explanation, selected=selected,
+                 explanation_bn=question._explanation_bn)
 
 
 def score(results):

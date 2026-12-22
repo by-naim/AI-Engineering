@@ -13,7 +13,8 @@ from automation.calendar_sync import CalendarHTTPError, CalendarSafetyError, syn
 from automation.engine import Engine
 from automation.lessons import lesson_url, load_modules
 from automation.notifications import DHAKA, Preferences
-from automation.telegram_delivery import Telegram, TelegramError, deliver, format_lesson, split_text
+from automation.telegram_commands import register_commands
+from automation.telegram_delivery import Telegram, TelegramError, deliver, evening_followup, format_lesson, split_text
 
 DEFAULT_DB = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "ai-engineering" / "progress.sqlite3"
 DEFAULT_REF = "main"
@@ -30,17 +31,21 @@ def telegram_from_env():
     return Telegram(os.environ.get("TELEGRAM_BOT_TOKEN")), int(chat)
 
 
-def one_delivery(client, chat, engine, db, ref, *, now, mode="scheduled", revision_hint=False):
+def one_delivery(client, chat, engine, db, ref, *, now, mode="scheduled", revision_hint=False, lang=None):
     current = engine.current()
     if engine.paused() or current is None:
         return {"status": "paused" if engine.paused() else "complete"}
     tid = current["topic_id"]
+    lang = Preferences(engine).language() if lang is None else lang
     if mode == "gentle":
-        text = f"If you have study time, your current topic is {current['title']}. Use /today whenever you're ready."
+        text = (f"সময় হলে পড়তে পারো। বর্তমান lesson: {current['title']}। খুলতে /today দাও।"
+                if lang == "bn" else
+                f"If you have study time, your current topic is {current['title']}. Use /today whenever you're ready.")
     else:
-        text = format_lesson(current, engine.mode(), lesson_url(tid, ref))
+        text = format_lesson(current, engine.mode(), lesson_url(tid, ref), lang=lang)
     if revision_hint and engine.due():
-        text += "\n\nOptional: use /revision for a short recall exercise."
+        text += ("\n\nসময় থাকলে ছোট্ট revision-এর জন্য /revision দাও।" if lang == "bn"
+                 else "\n\nOptional: use /revision for a short recall exercise.")
     return deliver(client, chat, db, now.astimezone(DHAKA).date(), [tid], text)
 
 
@@ -70,7 +75,7 @@ def automatic_delivery(client, chat, engine, prefs, db, ref, *, now):
     if mode is None or engine.current() is None:
         return {"status": "skipped"}
     return one_delivery(client, chat, engine, db, ref, now=now, mode=mode,
-                        revision_hint=bool(prefs.get()["revision_hint"]))
+                        revision_hint=bool(prefs.get()["revision_hint"]), lang=prefs.language())
 
 
 def handle_updates(client, chat, bot, db, updates):
@@ -131,6 +136,7 @@ def main(argv=None):
             cal.add_argument("--activate", action="store_true")
             cal.add_argument("--calendar-id", default="primary")
     sub.add_parser("poll")
+    sub.add_parser("register-commands", help="Update the Telegram command menu; sends no chat messages")
     try:
         args = parser.parse_args(argv)
         modules = load_modules()
@@ -138,9 +144,14 @@ def main(argv=None):
         args.db = engine.path
         if args.action == "preview":
             current = engine.current()
-            print(format_lesson(current, engine.mode(), lesson_url(current["topic_id"], args.ref)) if current
-                  else ("No active topic. Use /return to resume one you set aside."
-                        if engine.deferred() else "All curriculum topics are complete."))
+            lang = Preferences(engine).language()
+            if current:
+                print(format_lesson(current, engine.mode(), lesson_url(current["topic_id"], args.ref), lang=lang))
+            elif engine.deferred():
+                print("এখন কোনো lesson খোলা নেই। সরিয়ে রাখা lesson-এ ফিরতে /return দাও।" if lang == "bn"
+                      else "No active topic. Use /return to resume one you set aside.")
+            else:
+                print("Curriculum-এর সব lesson শেষ।" if lang == "bn" else "All curriculum topics are complete.")
         elif args.action in ("progress", "report"):
             print(json.dumps(engine.status() if args.action == "progress" else engine.weekly(),
                              ensure_ascii=False, indent=2))
@@ -161,6 +172,9 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             client, chat = telegram_from_env()
+            if args.action == "register-commands":
+                print("Telegram command menu:", ", ".join(register_commands(client)))
+                return 0
             if args.action == "deliver":
                 result = one_delivery(client, chat, engine, args.db, args.ref, now=datetime.now(DHAKA))
                 print("Manual daily delivery:", result["status"])

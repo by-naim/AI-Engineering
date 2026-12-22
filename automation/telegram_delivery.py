@@ -105,24 +105,61 @@ def split_text(text, limit=4096):
     return parts
 
 
-def format_lesson(lesson, mode, url):
+_LESSON_BN = {
+    "AI ENGINEERING — TODAY'S LEARNING": "AI Engineering: আজকের পড়া",
+    "Module": "মডিউল",
+    "min": "মিনিট",
+    "Video optional. Start with active recall and the coding challenge.":
+        "ভিডিও দেখা ঐচ্ছিক। আগে নোট না দেখে যা মনে আছে বলো, তারপর Coding Challenge করো।",
+    "Explain the reasoning, then compare an experiment and analyze a failure.":
+        "কেন এমন হলো বুঝিয়ে বলো। তারপর একটি experiment-এর ফল তুলনা করো এবং কোথায় কাজ করেনি দেখো।",
+    "runtime unconfirmed": "ভিডিওর সময়কাল যাচাই করা হয়নি",
+    "Objectives": "যা শিখবে",
+    "Primary video": "মূল ভিডিও",
+    "No primary video assigned.": "মূল ভিডিও দেওয়া হয়নি।",
+    "Optional videos": "ঐচ্ছিক ভিডিও",
+    "Readings": "পড়ার উপকরণ",
+    "Practice data": "অনুশীলনের Dataset",
+    "Practical tasks": "হাতে-কলমে অনুশীলন",
+    "Acceptance criteria": "কাজটি ঠিক হয়েছে কি না যাচাই করো",
+    "Concept questions": "ধারণা যাচাইয়ের প্রশ্ন",
+    "Interview practice": "Interview অনুশীলন",
+    "Coding challenge": "Coding Challenge",
+    "Lesson page": "পুরো Lesson-এর লিংক",
+    "None listed.": "কিছু দেওয়া হয়নি।",
+}
+
+
+def evening_followup(lesson, lang="en"):
+    """Short optional check-in; the technical lesson title is unchanged."""
+    title = lesson["title"]
+    if lang == "bn":
+        return f"আজ সময় পেলে {title} থেকে কী শিখেছ, নোট না দেখে একবার মনে করো। সময় না হলে সমস্যা নেই।"
+    return f"If you have time today, recall one thing you learned from {title} without looking at your notes. No pressure if not."
+
+
+def format_lesson(lesson, mode, url, lang="en"):
     """Create a readable plain-text lesson without Telegram markup escaping."""
     if mode not in ("quick", "standard", "deep"):
-        raise ValueError("Unknown lesson mode")
+        raise ValueError("অজানা Lesson মোড।" if lang == "bn" else "Unknown lesson mode")
     module = lesson["topic_id"].rsplit("-", 1)[0].replace("-", " ").title()
+    t = (lambda label: _LESSON_BN.get(label, label)) if lang == "bn" else (lambda label: label)
     blocks = [f"AI ENGINEERING — TODAY'S LEARNING\nModule: {module}\n{lesson['title']}\n"
               f"{lesson['topic_id']} • {mode.title()} mode • {lesson['estimated_minutes'][mode]} min"]
+    if lang == "bn":
+        blocks = [f"{t("AI ENGINEERING — TODAY'S LEARNING")}\n{t('Module')}: {module}\n{lesson['title']}\n"
+                  f"{lesson['topic_id']} • {mode.title()} মোড • {lesson['estimated_minutes'][mode]} {t('min')}"]
     if mode == "quick":
-        blocks.append("Video optional. Start with active recall and the coding challenge.")
+        blocks.append(t("Video optional. Start with active recall and the coding challenge."))
     elif mode == "deep":
-        blocks.append("Explain the reasoning, then compare an experiment and analyze a failure.")
+        blocks.append(t("Explain the reasoning, then compare an experiment and analyze a failure."))
     resources = lesson["resources"]
     def section(label, entries, empty="None listed."):
-        blocks.append(label + "\n" + ("\n".join(f"• {entry}" for entry in entries) if entries else empty))
+        blocks.append(t(label) + "\n" + ("\n".join(f"• {entry}" for entry in entries) if entries else t(empty)))
     def video(item):
         details = list(item.get("sections", [])) + [str(item[k]) for k in ("segment", "chapter", "coverage_note") if item.get(k)]
         seconds = item.get("duration_seconds")
-        runtime = "runtime unconfirmed" if seconds is None else f"{seconds // 60}:{seconds % 60:02d}"
+        runtime = t("runtime unconfirmed") if seconds is None else f"{seconds // 60}:{seconds % 60:02d}"
         result = f"{item['title']} ({item['creator']}; {runtime})\n{item['url']}"
         return result + ("\n" + "\n".join(details) if details else "")
     def linked(item):
@@ -143,7 +180,7 @@ def format_lesson(lesson, mode, url):
     section("Concept questions", assessment["concept"])
     section("Interview practice", assessment["interview"])
     section("Coding challenge", assessment["coding"])
-    blocks.append("Lesson page\n" + url)
+    blocks.append(t("Lesson page") + "\n" + url)
     return "\n\n".join(blocks)
 
 

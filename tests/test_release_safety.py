@@ -55,6 +55,7 @@ class ReleaseSafetyTests(TestCase):
         modules = load_modules()
         engine = Engine(self.dir / "study.sqlite3", modules)
         prefs = Preferences(engine)
+        prefs.set_language("en")
         prefs.set_mode("scheduled", "19:00")
         authorized = {"update_id": 52, "message": {"chat": {"id": 42, "type": "private"},
                                                    "from": {"id": 42}, "text": "/rest"}}
@@ -80,6 +81,7 @@ class ReleaseSafetyTests(TestCase):
         modules = [(name, rows[:1]) for name, rows in load_modules()[:1]]
         engine = Engine(self.dir / "deferred.sqlite3", modules)
         bot = Bot(engine, modules, 42, "main")
+        bot.preferences.set_language("en")
         bot.command("/defer")
         self.assertIn("/return", bot.command("/today"))
         self.assertIn("/return", bot.command("/progress"))

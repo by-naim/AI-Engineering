@@ -29,6 +29,14 @@ Run notebooks from their own topic folders when using adjacent datasets. Existin
 
 Save your own notebooks, Python implementations and task solutions in the corresponding topic directory. Lesson packages live in `curriculum/lessons/`, not in personal practice files. Only mark topics completed after actual practice and assessment.
 
+## Learning activity
+
+[![365-day learning contribution heatmap, Asia/Dhaka](https://by-naim.github.io/AI-Engineering/heatmap.svg)](https://by-naim.github.io/AI-Engineering/)
+
+[Open the learning dashboard](https://by-naim.github.io/AI-Engineering/) · [What is counted and shared](dashboard/README.md)
+
+Only explicitly approved aggregates are published. The Telegram `/heatmap` command shows private study activity and module progress separately. Neither view sets a daily target or applies a streak penalty.
+
 ## Status
 
-The personal assistant is implemented for a local runtime and validated with mocked services. Telegram polling and daily delivery are not running, and Google Calendar writes require separate opt-in. The public site is deferred. No repository-wide license has been selected; third-party datasets retain their original terms.
+The personal assistant is implemented for a local runtime and validated with mocked services. Telegram polling and daily delivery are not running, and Google Calendar writes require separate opt-in. The activity site is deployed by GitHub Pages when enabled. No repository-wide license has been selected; third-party datasets retain their original terms.

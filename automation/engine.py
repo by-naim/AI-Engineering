@@ -86,6 +86,15 @@ class Engine:
                     weekly_intention INTEGER
                 );
                 INSERT OR IGNORE INTO learning_sequence(id) VALUES (1);
+                CREATE TABLE IF NOT EXISTS navigation_state (
+                    id INTEGER PRIMARY KEY CHECK(id=1),
+                    direct_selection INTEGER NOT NULL DEFAULT 0 CHECK(direct_selection IN (0,1))
+                );
+                INSERT OR IGNORE INTO navigation_state(id) VALUES (1);
+                CREATE TABLE IF NOT EXISTS navigation_history (
+                    id INTEGER PRIMARY KEY,
+                    topic_id TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS deferred_topics (topic_id TEXT PRIMARY KEY);
                 CREATE TABLE IF NOT EXISTS progress (
                     topic_id TEXT PRIMARY KEY,
@@ -98,6 +107,13 @@ class Engine:
                     review_stage INTEGER NOT NULL DEFAULT 0
                 );
                 CREATE TABLE IF NOT EXISTS study_dates (day TEXT PRIMARY KEY);
+                CREATE TABLE IF NOT EXISTS learning_activity (
+                    day TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    kind TEXT NOT NULL CHECK(kind IN
+                        ('study', 'practice', 'assessment', 'completion', 'revision')),
+                    PRIMARY KEY (day, topic_id, kind)
+                );
                 CREATE TABLE IF NOT EXISTS weak_concepts (
                     topic_id TEXT NOT NULL, question_index INTEGER NOT NULL, prompt TEXT NOT NULL,
                     last_missed TEXT NOT NULL, PRIMARY KEY (topic_id, question_index)
@@ -109,6 +125,22 @@ class Engine:
                     next_due_date TEXT,
                     PRIMARY KEY (topic_id, day)
                 );
+            """)
+            # Backfill only activity with an attributable historical event date.
+            # Existing progress rows contain the latest practice/assessment, not
+            # every historical attempt; do not infer more from them.
+            for column, kind in (
+                ("practice_date", "practice"),
+                ("assessment_date", "assessment"),
+                ("completed_date", "completion"),
+            ):
+                conn.execute(f"""
+                    INSERT OR IGNORE INTO learning_activity (day, topic_id, kind)
+                    SELECT {column}, topic_id, ? FROM progress WHERE {column} IS NOT NULL
+                """, (kind,))
+            conn.execute("""
+                INSERT OR IGNORE INTO learning_activity (day, topic_id, kind)
+                SELECT day, topic_id, 'revision' FROM revision_log
             """)
 
     @contextmanager
@@ -177,9 +209,72 @@ class Engine:
     def _current(self, conn):
         unavailable = self._done_ids(conn) | self._deferred_ids(conn)
         selected = self._selection(conn)["selected_topic"]
-        if selected in self._lessons and selected not in unavailable:
+        if selected in self._lessons and (selected not in unavailable or (
+                self._is_direct(conn) and selected in self._done_ids(conn))):
             return self._lessons[selected]
         return next((lesson for key, lesson in self._lessons.items() if key not in unavailable), None)
+
+    @staticmethod
+    def _is_direct(conn):
+        return bool(conn.execute("SELECT direct_selection FROM navigation_state WHERE id=1").fetchone()[0])
+
+    @staticmethod
+    def _set_direct(conn, value):
+        conn.execute("UPDATE navigation_state SET direct_selection=? WHERE id=1", (int(value),))
+
+    def _remember(self, conn, current):
+        if current is None:
+            return
+        tid = current["topic_id"]
+        last = conn.execute("SELECT topic_id FROM navigation_history ORDER BY id DESC LIMIT 1").fetchone()
+        if last is None or last[0] != tid:
+            conn.execute("INSERT INTO navigation_history(topic_id) VALUES (?)", (tid,))
+        # Keep a bounded, private navigation stack, not a study activity log.
+        conn.execute("DELETE FROM navigation_history WHERE id NOT IN (SELECT id FROM navigation_history ORDER BY id DESC LIMIT 200)")
+
+    def topic_catalog(self):
+        """Read-only, consistent completion and activity state in curriculum order."""
+        with self._db() as conn:
+            done, deferred = self._done_ids(conn), self._deferred_ids(conn)
+            current = self._current(conn)
+            active = current["topic_id"] if current else None
+            rows = {row["topic_id"]: row for row in conn.execute(
+                "SELECT topic_id, practice_date, assessment_date FROM progress")}
+            return [{"topic_id": tid, "title": lesson["title"], "module": self._topic_modules[tid],
+                     "completed": tid in done, "active": tid == active, "deferred": tid in deferred,
+                     "started": bool(tid in rows and (rows[tid]["practice_date"] or rows[tid]["assessment_date"]))}
+                    for tid, lesson in self._lessons.items()]
+
+    def _navigate(self, conn, topic_id):
+        # Selecting an incomplete topic explicitly resumes it if it was deferred.
+        # Other unfinished topics remain untouched, and finished ones are read-only.
+        conn.execute("DELETE FROM deferred_topics WHERE topic_id=?", (topic_id,))
+        conn.execute("UPDATE learning_sequence SET selected_topic=? WHERE id=1", (topic_id,))
+        self._set_direct(conn, True)
+        return self._lessons[topic_id]
+
+    def goto_topic(self, topic_id):
+        with self._db(write=True) as conn:
+            if topic_id not in self._lessons:
+                raise ValueError("Use /goto TOPIC_ID with a valid topic ID.")
+            current = self._current(conn)
+            if current is None or current["topic_id"] != topic_id:
+                self._remember(conn, current)
+            return self._navigate(conn, topic_id)
+
+    def back_topic(self):
+        with self._db(write=True) as conn:
+            current = self._current(conn)
+            active = current["topic_id"] if current else None
+            for row in conn.execute("SELECT id,topic_id FROM navigation_history ORDER BY id DESC").fetchall():
+                conn.execute("DELETE FROM navigation_history WHERE id=?", (row["id"],))
+                if row["topic_id"] != active and row["topic_id"] in self._lessons:
+                    return self._navigate(conn, row["topic_id"])
+            return None
+
+    def is_completed(self, topic_id):
+        with self._db() as conn:
+            return topic_id in self._done_ids(conn)
 
     def current(self):
         with self._db() as conn:
@@ -197,8 +292,12 @@ class Engine:
             lesson = self._current(conn)
             if lesson is None:
                 raise ValueError("No current topic to set aside.")
+            if lesson["topic_id"] in self._done_ids(conn):
+                raise ValueError("This topic is already completed. Use /goto or /back to switch topics.")
+            self._remember(conn, lesson)
             conn.execute("INSERT OR IGNORE INTO deferred_topics VALUES (?)", (lesson["topic_id"],))
             conn.execute("UPDATE learning_sequence SET selected_topic=NULL WHERE id=1")
+            self._set_direct(conn, False)
             return lesson
 
     def _select(self, conn, topic_id):
@@ -206,9 +305,12 @@ class Engine:
             raise ValueError("Choose an incomplete topic from the curriculum.")
         current = self._current(conn)
         if current is not None and current["topic_id"] != topic_id:
-            conn.execute("INSERT OR IGNORE INTO deferred_topics VALUES (?)", (current["topic_id"],))
+            self._remember(conn, current)
+            if current["topic_id"] not in self._done_ids(conn):
+                conn.execute("INSERT OR IGNORE INTO deferred_topics VALUES (?)", (current["topic_id"],))
         conn.execute("DELETE FROM deferred_topics WHERE topic_id=?", (topic_id,))
         conn.execute("UPDATE learning_sequence SET selected_topic=? WHERE id=1", (topic_id,))
+        self._set_direct(conn, False)
         return self._lessons[topic_id]
 
     def select_topic(self, topic_id):
@@ -233,12 +335,58 @@ class Engine:
                 raise ValueError("Resume a topic you set aside before recording progress.")
             raise ValueError("All lessons are complete.")
         topic_id = current["topic_id"]
+        if topic_id in self._done_ids(conn):
+            raise ValueError("This topic is already completed. Use /goto or /back to switch topics.")
         conn.execute("INSERT OR IGNORE INTO progress(topic_id) VALUES (?)", (topic_id,))
         return current, topic_id
 
     @staticmethod
     def _log(conn, day):
         conn.execute("INSERT OR IGNORE INTO study_dates(day) VALUES (?)", (day,))
+
+    @staticmethod
+    def _log_activity(conn, day, topic_id, kind):
+        saved = conn.execute(
+            "INSERT OR IGNORE INTO learning_activity VALUES (?, ?, ?)",
+            (day, topic_id, kind),
+        )
+        return saved.rowcount == 1
+
+    def record_study(self, topic_id=None):
+        """Self-report real study without advancing or opening a topic."""
+        day = self._date().isoformat()
+        with self._db(write=True) as conn:
+            if topic_id is None:
+                lesson = self._current(conn)
+                if lesson is None:
+                    raise ValueError("Choose a topic with /heatmap log TOPIC.")
+                topic_id = lesson["topic_id"]
+            elif topic_id not in self._lessons:
+                raise ValueError("Use /heatmap log TOPIC with a valid topic ID.")
+            saved = self._log_activity(conn, day, topic_id, "study")
+            self._log(conn, day)
+            return saved
+
+    def activity_heatmap(self):
+        """365 Asia/Dhaka calendar days and module totals, for the private DM only."""
+        today = self._date()
+        first = today - timedelta(days=364)
+        counts = {(first + timedelta(days=i)).isoformat(): 0 for i in range(365)}
+        with self._db() as conn:
+            events = conn.execute("""
+                SELECT day, topic_id FROM learning_activity WHERE day BETWEEN ? AND ?
+            """, (first.isoformat(), today.isoformat()))
+            for day, topic_id in events:
+                if day in counts and topic_id in self._topic_modules:
+                    counts[day] += 1
+            completed = self._done_ids(conn)
+        return {
+            "days": counts,
+            "modules": {
+                module: {"completed": len(completed.intersection(ids)), "total": len(ids)}
+                for module, ids in self._modules.items()
+            },
+        }
 
     def confirm_practice(self, commit_url=None):
         if commit_url is not None:
@@ -251,6 +399,7 @@ class Engine:
                 WHERE topic_id=?
                 """, (day, commit_url, topic_id))
             self._log(conn, day)
+            self._log_activity(conn, day, topic_id, "practice")
             return lesson
 
     def confirm_assessment(self, answers=None):
@@ -297,6 +446,9 @@ class Engine:
                 UPDATE progress SET assessment_date=?, assessment_score=? WHERE topic_id=?
                 """, (day if passed else None, fraction, topic_id))
             self._log(conn, day)
+            # A valid scored attempt is real study even below the mastery gate.
+            # Invalid submissions exit earlier and never reach this write.
+            self._log_activity(conn, day, topic_id, "assessment")
         if not passed:
             raise ValueError("Objective assessment requires at least 80% correct. Try again.")
         return fraction
@@ -314,8 +466,16 @@ class Engine:
                 UPDATE progress SET completed_date=?, review_date=?, review_stage=0
                 WHERE topic_id=?
                 """, (day, due, topic_id))
-            conn.execute("UPDATE learning_sequence SET selected_topic=NULL WHERE id=1")
+            self._remember(conn, lesson)
+            following = None
+            if self._is_direct(conn):
+                ordered = list(self._lessons)
+                unavailable = self._done_ids(conn) | self._deferred_ids(conn)
+                following = next((tid for tid in ordered[ordered.index(topic_id)+1:] if tid not in unavailable), None)
+            conn.execute("UPDATE learning_sequence SET selected_topic=? WHERE id=1", (following,))
+            self._set_direct(conn, following is not None)
             self._log(conn, day)
+            self._log_activity(conn, day, topic_id, "completion")
             return lesson
 
     def _due(self, conn, day):
@@ -371,6 +531,7 @@ class Engine:
             conn.execute("INSERT INTO revision_log VALUES (?, ?, ?, ?)",
                          (topic_id, day, success, next_day))
             self._log(conn, day)
+            self._log_activity(conn, day, topic_id, "revision")
             return next_day
 
     def _status(self, conn, today):

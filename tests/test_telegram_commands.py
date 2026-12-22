@@ -9,7 +9,7 @@ from automation.telegram_delivery import TelegramError
 class TelegramCommandsTests(unittest.TestCase):
     def test_catalog_has_valid_commands_and_localized_help(self):
         bn, en = command_list(), command_list("en")
-        self.assertEqual(len(bn), 32)
+        self.assertEqual(len(bn), 37)
         self.assertEqual([c["command"] for c in bn], [c["command"] for c in en])
         self.assertEqual(len({c["command"] for c in bn}), len(bn))
         for locale, commands in (("bn", bn), ("en", en)):

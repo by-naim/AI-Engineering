@@ -5,6 +5,10 @@ LABELS_BN = {"demand": "চাইলে দেখব", "gentle": "হালক�
 PAIRS_BN = {"mode": "মোড", "paused": "রিমাইন্ডার থামানো", "total": "মোট টপিক", "completed": "শেষ হয়েছে"}
 
 _ERRORS = {
+    "Use /goto TOPIC_ID with a valid topic ID.": "/goto TOPIC_ID দিয়ে সঠিক টপিক আইডি লিখো। /topics বা /search দিয়ে খুঁজে নাও।",
+    "This topic is already completed. Use /goto or /back to switch topics.": "টপিকটি আগেই সম্পন্ন। বদলাতে /goto বা /back লিখো।",
+    "Use /heatmap log TOPIC with a valid topic ID.": "/heatmap log TOPIC দিয়ে সঠিক টপিক আইডি লিখো।",
+    "Choose a topic with /heatmap log TOPIC.": "/heatmap log TOPIC দিয়ে টপিক বেছে নাও।",
     "Practice URL must link to a GitHub commit.": "অনুশীলনের লিংকটি একটি GitHub commit-এর হতে হবে।",
     "Choose a positive number of sessions, or leave the intention unset.": "সেশনের জন্য শূন্যের চেয়ে বড় সংখ্যা দাও, না হলে /settings intention off লিখো।",
     "No current topic to set aside.": "পরে রাখার মতো কোনো বর্তমান টপিক নেই।",

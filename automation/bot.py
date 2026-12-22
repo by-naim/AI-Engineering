@@ -2,6 +2,7 @@
 from datetime import datetime
 
 from automation.assessment import format_question, grade, hint, questions
+from automation.heatmap import format_heatmap
 from automation.lessons import MODE_LABELS, lesson_url
 from automation.telegram_delivery import format_lesson
 from automation.bot_i18n import PAIRS_BN, MODE_BN, LABELS_BN, error_bn, priority_bn
@@ -9,6 +10,9 @@ from automation.telegram_commands import help_text
 from automation.notifications import DHAKA, LABELS, Preferences
 
 HELP = help_text("en")
+MODULE_ALIASES = {"ml": "machine-learning", "dl": "deep-learning", "cv": "computer-vision",
+                  "python": "foundations", "ai": "applied-ai"}
+
 
 
 def bullets(values, empty="None listed."):
@@ -145,6 +149,58 @@ class Bot:
         header = self._ui("Question", "প্রশ্ন")
         return f"{header} {self.quiz_index + 1}/{len(self.quiz)}\n{format_question(self.quiz[self.quiz_index])}"
 
+    def _topic_line(self, row):
+        if row["completed"]:
+            status = self._ui("Completed", "সম্পন্ন")
+        elif row["deferred"]:
+            status = self._ui("Set aside · incomplete", "পরে রাখা · অসম্পূর্ণ")
+        elif row["started"]:
+            status = self._ui("In progress · incomplete", "চলছে · অসম্পূর্ণ")
+        else:
+            status = self._ui("Not completed", "সম্পন্ন হয়নি")
+        if row["active"]:
+            status += self._ui(" · Current", " · বর্তমান")
+        return f"• {row['topic_id']} | {row['title']} | {status}"
+
+    def _topics(self, arg):
+        rows = self.engine.topic_catalog()
+        if not arg:
+            lines = [self._ui("Curriculum modules", "কারিকুলামের মডিউল")]
+            for module, lessons in self.modules:
+                done = sum(row["completed"] for row in rows if row["module"] == module)
+                alias = next((key for key, value in MODULE_ALIASES.items() if value == module), module)
+                lines.append(f"• {module.replace('-', ' ').title()} — {done}/{len(lessons)} · /topics {alias}")
+            return "\n".join(lines)
+        module = "-".join(arg.casefold().split())
+        module = MODULE_ALIASES.get(module, module)
+        matches = [row for row in rows if row["module"] == module]
+        if not matches:
+            return self._ui("Unknown module. Use /topics to see the module IDs.", "মডিউলটি পাওয়া যায়নি। মডিউলের আইডি দেখতে /topics লিখো।")
+        return "\n".join([module.replace("-", " ").title(), *(self._topic_line(row) for row in matches),
+                          self._ui("Open a topic: /goto TOPIC_ID", "টপিক খুলতে: /goto TOPIC_ID")])
+
+    def _search(self, arg):
+        if not arg:
+            return self._ui("Use /search KEYWORD, for example /search linear regression.", "/search KEYWORD লিখো, যেমন /search linear regression।")
+        terms = arg.casefold().split()
+        rows = self.engine.topic_catalog()
+        matches = [row for row in rows if all(term in (row["title"] + " " + row["topic_id"] + " " + row["module"].replace("-", " ")).casefold() for term in terms)]
+        if not matches:
+            return self._ui("No topics matched. Try another keyword.", "কোনো টপিক মেলেনি। অন্য keyword দিয়ে চেষ্টা করো।")
+        return "\n".join([self._ui(f"Search results: {len(matches)}", f"খুঁজে পাওয়া টপিক: {len(matches)}"),
+                          *(self._topic_line(row) for row in matches),
+                          self._ui("Open a topic: /goto TOPIC_ID", "টপিক খুলতে: /goto TOPIC_ID")])
+
+    def _navigation_result(self, lesson):
+        # Discard only process-local quiz variables; stored per-topic attempts remain intact.
+        self.quiz, self.quiz_index, self.responses, self.quiz_topic = None, 0, {}, None
+        name = f"{lesson['topic_id']} · {lesson['title']}"
+        if self.engine.is_completed(lesson["topic_id"]):
+            return self._ui(f"Active review: {name}. Already completed; progress is unchanged. Use /today or /back.",
+                            f"বর্তমান রিভিশন: {name}। আগেই সম্পন্ন হয়েছে; অগ্রগতি বদলায়নি। /today বা /back লিখো।")
+        return self._ui(f"Active topic: {name}. Previous topics remain unchanged. Use /today to study or /back to return.",
+                        f"বর্তমান টপিক: {name}। আগের টপিকের অগ্রগতি বদলায়নি। পড়তে /today, ফিরতে /back লিখো।")
+
     def command(self, cmd, arg=""):
         e = self.engine
         current = e.current()
@@ -160,6 +216,25 @@ class Bot:
             return self._ui("Ready. Your existing progress was not reset.", "প্রস্তুত। তোমার আগের অগ্রগতি ঠিক আছে।") + "\n\n" + (help_text(self.lang) if self.lang == "bn" else HELP)
         if cmd == "/help":
             return help_text(self.lang) if self.lang == "bn" else HELP
+        if cmd == "/topics":
+            return self._topics(arg)
+        if cmd == "/search":
+            return self._search(arg)
+        if cmd == "/goto":
+            return self._navigation_result(e.goto_topic(arg.casefold()))
+        if cmd == "/back":
+            if arg:
+                return self._ui("Use /back without arguments.", "শুধু /back লিখো।")
+            lesson = e.back_topic()
+            return self._navigation_result(lesson) if lesson else self._ui("No previous topic in navigation history.", "ফিরে যাওয়ার মতো আগের টপিক নেই।")
+        if cmd == "/heatmap":
+            if not arg:
+                return format_heatmap(e.activity_heatmap(), lang=self.lang)
+            parts = arg.split()
+            if parts[0].lower() != "log" or len(parts) > 2:
+                return self._ui("Use /heatmap to view activity or /heatmap log [TOPIC] to record study.", "শেখার রেকর্ড দেখতে /heatmap, পড়া নথিভুক্ত করতে /heatmap log [TOPIC] লিখো।")
+            saved = e.record_study(parts[1] if len(parts) == 2 else None)
+            return self._ui("Study recorded privately. Your topic and reminders are unchanged.", "পড়ার রেকর্ড ব্যক্তিগতভাবে সেভ হয়েছে। বর্তমান টপিক ও রিমাইন্ডার বদলায়নি।") if saved else self._ui("This topic's study is already recorded for today.", "আজ এই টপিকের পড়া আগেই সেভ হয়েছে।")
         if cmd == "/mode":
             if not arg:
                 return self._ui(f"Current mode: {self._mode(e.mode())}.\nUse /mode quick, /mode standard or /mode deep.", f"বর্তমান মোড: {self._mode(e.mode())}।\n/mode quick, /mode standard বা /mode deep লিখো।")
@@ -265,7 +340,8 @@ class Bot:
         url = lesson_url(tid, self.ref)
         res = current["resources"]
         if cmd == "/today":
-            return format_lesson(current, e.mode(), url, lang=self.lang)
+            prefix = self._ui("Review of a completed topic\n\n", "সম্পন্ন টপিকের রিভিশন\n\n") if e.is_completed(tid) else ""
+            return prefix + format_lesson(current, e.mode(), url, lang=self.lang)
         if cmd == "/github":
             return url
         if cmd == "/resources":

@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Pytorch CNN example (Convolutional Neural Network)](<https://www.youtube.com/watch?v=wnK3uWv_WkU>) · Aladdin Persson · 10:19
+  - Scope: PyTorch CNN coding example; use the same approach independently on FashionMNIST.
+
+## Optional alternatives
+
 - [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](<https://www.youtube.com/watch?v=HGwBXDKFk9I>) · StatQuest with Josh Starmer · 15:23
   - Scope: Focuses on CNN intuition.
 

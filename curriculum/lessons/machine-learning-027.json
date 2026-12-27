@@ -8,21 +8,39 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Clustering with DBSCAN, Clearly Explained!!!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=RDZUdRSDOok",
-      "duration_seconds": 569,
-      "language": "en",
-      "purpose": "Primary explanation for DBSCAN.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "title": "DBSCAN Clustering Algorithms | Density Based Clustering | How DBSCAN Works | CampusX",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=1_bLnsNmhCI",
+      "duration_seconds": 2056,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "DBSCAN explanation and demo; vary epsilon and observe noise labels.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2022-01-10"
+      "evidence_url": "https://www.youtube.com/watch?v=1_bLnsNmhCI",
+      "sections": [
+        "25:21–28:55 DBSCAN demo; 28:56–32:40 limitations"
+      ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Clustering with DBSCAN, Clearly Explained!!!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=RDZUdRSDOok",
+        "duration_seconds": 569,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2022-01-10"
+      }
+    ],
     "readings": [
       {
         "title": "DBSCAN",

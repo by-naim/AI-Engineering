@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Neural Networks Part 6: Cross Entropy",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=6ArSys5qHAU",
-      "duration_seconds": 571,
+      "title": "Loss Functions: What Are We Minimizing? — Practical PyTorch | 1.6",
+      "creator": "Glass Box Computing",
+      "url": "https://www.youtube.com/watch?v=XAOZ78NXRyM",
+      "duration_seconds": 698,
       "language": "en",
-      "purpose": "Primary explanation for Loss functions.",
-      "coverage_note": "The video explains categorical cross-entropy; the PyTorch readings document the different inputs and targets each loss expects.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Practical PyTorch MSE and cross-entropy, including correct logits. Compare their gradient norms in the existing experiment.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2021-02-28"
+      "evidence_url": "https://www.youtube.com/watch?v=XAOZ78NXRyM"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Neural Networks Part 6: Cross Entropy",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=6ArSys5qHAU",
+        "duration_seconds": 571,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "The video explains categorical cross-entropy; the PyTorch readings document the different inputs and targets each loss expects.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2021-02-28"
+      }
+    ],
     "readings": [
       {
         "title": "CrossEntropyLoss",

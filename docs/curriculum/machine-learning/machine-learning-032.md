@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Hyperparameter tuning](<machi
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Tutorial 45-Handling imbalanced Dataset  using python- Part 1](<https://www.youtube.com/watch?v=YMPMZmlH5Bo>) · Krish Naik · 13:00
-  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
-
-## Official documentation
-
-- [Imbalanced-learn: common pitfalls and recommended practices](<https://imbalanced-learn.org/stable/common_pitfalls.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,15 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Imbalanced-learn: common pitfalls and recommended practices](<https://imbalanced-learn.org/stable/common_pitfalls.html>)
+
+## Primary video
+
+- [Tutorial 45-Handling imbalanced Dataset  using python- Part 1](<https://www.youtube.com/watch?v=YMPMZmlH5Bo>) · Krish Naik · 13:00
+  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
 Next in this module: [Pipelines](<machine-learning-033.md>)
 

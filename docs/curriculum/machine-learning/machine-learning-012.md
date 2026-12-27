@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Regularization](<machine-lear
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [StatQuest: Logistic Regression](<https://www.youtube.com/watch?v=yIYKR4sgzI8>) · StatQuest with Josh Starmer · 8:47
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Logistic regression](<https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,22 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Logistic regression](<https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression>)
+
+## Primary video
+
+- [Logistic Regression Part 5 | Gradient Descent & Code From Scratch](<https://www.youtube.com/watch?v=ABrrSwMYWSg>) · CampusX · 36:41
+  - Scope: Logistic regression gradient descent and independent code; use the official estimator for the main experiment.
+
+## Optional alternatives
+
+- [Logistic Regression Part 3 | Sigmoid Function | 100 Days of ML](<https://www.youtube.com/watch?v=ehO0-6i9qD4>) · CampusX · 40:44
+  - Scope: Optional sigmoid intuition before implementation.
+- [StatQuest: Logistic Regression](<https://www.youtube.com/watch?v=yIYKR4sgzI8>) · StatQuest with Josh Starmer · 8:47
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Classification metrics](<machine-learning-013.md>)
 

@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [PCA](<machine-learning-028.md
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Anomaly Detection with Isolation Forest | Unsupervised Machine Learning](<https://www.youtube.com/watch?v=DoUhCLbLeH0>) · Grab N Go Info · 6:03
-  - 02:33 train the Isolation Forest model
-  - Scope: Focuses on Isolation Forest.
-
-## Official documentation
-
-- [Novelty and outlier detection](<https://scikit-learn.org/stable/modules/outlier_detection.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Novelty and outlier detection](<https://scikit-learn.org/stable/modules/outlier_detection.html>)
+
+## Primary video
+
+- [Anomaly Detection with Isolation Forest | Unsupervised Machine Learning](<https://www.youtube.com/watch?v=DoUhCLbLeH0>) · Grab N Go Info · 6:03
+  - 02:33 train the Isolation Forest model
+  - Scope: Focuses on Isolation Forest.
 
 Next in this module: [Cross-validation](<machine-learning-030.md>)
 

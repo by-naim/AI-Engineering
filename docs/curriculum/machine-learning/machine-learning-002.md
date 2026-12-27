@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Introduction to machine learn
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Boxplots are Awesome!!!](<https://www.youtube.com/watch?v=fHLhBnmwUM0>) · StatQuest with Josh Starmer · 2:33
-  - Scope: Covers exploratory box plots, not the entire EDA workflow.
-
-## Official documentation
-
-- [Descriptive statistics and data inspection](<https://pandas.pydata.org/docs/user_guide/basics.html#descriptive-statistics>)
-- [Plotting for exploratory analysis](<https://pandas.pydata.org/docs/user_guide/visualization.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Descriptive statistics and data inspection](<https://pandas.pydata.org/docs/user_guide/basics.html#descriptive-statistics>)
+- [Plotting for exploratory analysis](<https://pandas.pydata.org/docs/user_guide/visualization.html>)
+
+## Primary video
+
+- [EDA using Univariate Analysis | Day 20 | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=4HyTlbHUKSw>) · CampusX · 30:31
+  - Scope: Univariate EDA and distributions; use pandas documentation and the lesson exercise for relationships and correlations.
+
+## Optional alternatives
+
+- [Boxplots are Awesome!!!](<https://www.youtube.com/watch?v=fHLhBnmwUM0>) · StatQuest with Josh Starmer · 2:33
+  - Scope: Covers exploratory box plots, not the entire EDA workflow.
 
 Next in this module: [Train validation test splits and leakage](<machine-learning-007.md>)
 

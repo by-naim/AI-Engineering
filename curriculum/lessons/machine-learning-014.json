@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "StatQuest: K-nearest neighbors, Clearly Explained",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=HVXime0nQeI",
-      "duration_seconds": 330,
+      "title": "K Nearest Neighbour Easily Explained with Implementation",
+      "creator": "Krish Naik",
+      "url": "https://www.youtube.com/watch?v=wTF6vzS9fy4",
+      "duration_seconds": 1082,
       "language": "en",
-      "purpose": "Primary explanation for K-nearest neighbors.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "KNN implementation; run a scaled sklearn pipeline and compare neighbors.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2017-06-26"
+      "evidence_url": "https://www.youtube.com/watch?v=wTF6vzS9fy4"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "StatQuest: K-nearest neighbors, Clearly Explained",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=HVXime0nQeI",
+        "duration_seconds": 330,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2017-06-26"
+      }
+    ],
     "readings": [
       {
         "title": "Nearest neighbors classification",

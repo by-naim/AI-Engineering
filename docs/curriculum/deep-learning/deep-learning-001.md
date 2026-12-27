@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Forward Propagation | How a neural network predicts output?](<https://www.youtube.com/watch?v=7MuiScUkboE>) · CampusX · 15:31
+  - Scope: Forward propagation; independently implement the two-layer NumPy MLP.
+
+## Optional alternatives
+
 - [The Essential Main Ideas of Neural Networks](<https://www.youtube.com/watch?v=CqOfi41LfDw>) · StatQuest with Josh Starmer · 18:54
   - Scope: Conceptual introduction; use the lesson exercise for implementation.
 

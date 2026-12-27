@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Activation Functions in Deep Learning | Sigmoid, Tanh and Relu Activation Function](<https://www.youtube.com/watch?v=7LcUkgzx3AY>) · CampusX · 44:51
+  - Scope: Sigmoid, tanh and ReLU; compare them and GELU using the official documentation.
+
+## Optional alternatives
+
 - [Neural Networks Pt. 3: ReLU In Action!!!](<https://www.youtube.com/watch?v=68BZ5f7P94E>) · StatQuest with Josh Starmer · 8:58
   - Scope: A focused ReLU explanation; compare smooth functions in the reading.
 

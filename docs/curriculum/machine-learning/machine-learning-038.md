@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Classification project](<mach
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [100 Most Common Interview Questions on Machine Learning | With Solutions](<https://www.youtube.com/watch?v=yA_Vtygj5FA>) · CampusX · 3:54
-  - Use as interview practice; pause before each relevant solution
-  - Scope: Exact chapter timestamps not confirmed.
-
-## Official documentation
-
-- [CampusX: Machine learning interview questions with answers](<https://github.com/campusx-official/Machine-Learning-Interview-Questions>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,5 +54,15 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [CampusX: Machine learning interview questions with answers](<https://github.com/campusx-official/Machine-Learning-Interview-Questions>)
+
+## Primary video
+
+- [100 Most Common Interview Questions on Machine Learning | With Solutions](<https://www.youtube.com/watch?v=yA_Vtygj5FA>) · CampusX · 3:54
+  - Use as interview practice; pause before each relevant solution
+  - Scope: Exact chapter timestamps not confirmed.
 
 [Source JSON](../../../curriculum/lessons/machine-learning-038.json)

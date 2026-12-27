@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Feature engineering and selec
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Linear Regression, Clearly Explained!!!](<https://www.youtube.com/watch?v=7ArmBVF2dCs>) · StatQuest with Josh Starmer · 27:26
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Ordinary least squares](<https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Ordinary least squares](<https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares>)
+
+## Primary video
+
+- [Simple Linear Regression | Code + Intuition | Simplest Explanation in Hindi](<https://www.youtube.com/watch?v=UZPfbG0jNec>) · CampusX · 33:36
+  - Scope: Code and intuition for simple linear regression; use the task to extend the fit to diabetes features and evaluate residuals.
+
+## Optional alternatives
+
+- [Linear Regression, Clearly Explained!!!](<https://www.youtube.com/watch?v=7ArmBVF2dCs>) · StatQuest with Josh Starmer · 27:26
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Gradient descent](<machine-learning-009.md>)
 

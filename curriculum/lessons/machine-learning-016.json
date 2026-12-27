@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Support Vector Machines Part 1 (of 3): Main Ideas!!!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=efR1C6CvhmE",
-      "duration_seconds": 1232,
+      "title": "SVM Kernal- Polynomial And RBF Implementation Using Sklearn- Machine Learning",
+      "creator": "Krish Naik",
+      "url": "https://www.youtube.com/watch?v=dl_ZsuHSIFE",
+      "duration_seconds": 880,
       "language": "en",
-      "purpose": "Primary explanation for Support vector machines.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Hands-on SVM kernels, including polynomial and RBF; compare linear and RBF on two moons.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2019-09-30"
+      "evidence_url": "https://www.youtube.com/watch?v=dl_ZsuHSIFE"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Support Vector Machines Part 1 (of 3): Main Ideas!!!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=efR1C6CvhmE",
+        "duration_seconds": 1232,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2019-09-30"
+      }
+    ],
     "readings": [
       {
         "title": "Support vector machines",

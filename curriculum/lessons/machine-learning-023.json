@@ -8,21 +8,39 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "CatBoost Part 2: Building and Using Trees",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=3Bg2XRFOTzg",
-      "duration_seconds": 976,
-      "language": "en",
-      "purpose": "Primary explanation for LightGBM and CatBoost.",
-      "coverage_note": "Covers CatBoost, not LightGBM; use the lesson reading to compare LightGBM.",
+      "title": "Introduction to XGBOOST | Machine Learning | CampusX",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=C6aDw4y8qJ0",
+      "duration_seconds": 4776,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Only the final LightGBM and CatBoost chapters are relevant. Use the official library docs for implementation, not the full XGBoost lecture.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2023-03-05"
+      "evidence_url": "https://www.youtube.com/watch?v=C6aDw4y8qJ0",
+      "sections": [
+        "01:17:13 LightGBM; 01:18:30 CatBoost (until the end)"
+      ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "CatBoost Part 2: Building and Using Trees",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=3Bg2XRFOTzg",
+        "duration_seconds": 976,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Covers CatBoost, not LightGBM; use the lesson reading to compare LightGBM.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2023-03-05"
+      }
+    ],
     "readings": [
       {
         "title": "LightGBM features",

@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Class imbalance](<machine-lea
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Machine Learning Pipelines A-Z | Day 29 | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=xOccYkgRV4Q>) · CampusX · 45:38
-  - 21:35 pipeline strategy; 30:00 pipeline creation
-  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
-
-## Official documentation
-
-- [Pipeline: chaining estimators](<https://scikit-learn.org/stable/modules/compose.html#pipeline-chaining-estimators>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -45,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Build a ColumnTransformer pipeline for numeric and categorical features
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Pipelines](<https://www.kaggle.com/code/alexisbcook/exercise-pipelines>)
 
 ## Acceptance criteria
 
@@ -62,6 +58,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Pipeline: chaining estimators](<https://scikit-learn.org/stable/modules/compose.html#pipeline-chaining-estimators>)
+
+## Primary video
+
+- [Machine Learning Pipelines A-Z | Day 29 | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=xOccYkgRV4Q>) · CampusX · 45:38
+  - 21:35 pipeline strategy; 30:00 pipeline creation
+  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
 Next in this module: [Calibration and threshold selection](<machine-learning-040.md>)
 

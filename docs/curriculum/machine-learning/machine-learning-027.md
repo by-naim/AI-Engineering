@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Hierarchical clustering](<mac
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Clustering with DBSCAN, Clearly Explained!!!](<https://www.youtube.com/watch?v=RDZUdRSDOok>) · StatQuest with Josh Starmer · 9:29
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [DBSCAN](<https://scikit-learn.org/stable/modules/clustering.html#dbscan>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [DBSCAN](<https://scikit-learn.org/stable/modules/clustering.html#dbscan>)
+
+## Primary video
+
+- [DBSCAN Clustering Algorithms | Density Based Clustering | How DBSCAN Works | CampusX](<https://www.youtube.com/watch?v=1_bLnsNmhCI>) · CampusX · 34:16
+  - 25:21–28:55 DBSCAN demo; 28:56–32:40 limitations
+  - Scope: DBSCAN explanation and demo; vary epsilon and observe noise labels.
+
+## Optional alternatives
+
+- [Clustering with DBSCAN, Clearly Explained!!!](<https://www.youtube.com/watch?v=RDZUdRSDOok>) · StatQuest with Josh Starmer · 9:29
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [PCA](<machine-learning-028.md>)
 

@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Pipelines](<machine-learning-
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [ROC and AUC, Clearly Explained!](<https://www.youtube.com/watch?v=4jRBRDbJemM>) · StatQuest with Josh Starmer · 16:17
-  - Scope: Explains thresholds and ROC tradeoffs, not probability calibration; use the reading for calibration.
-
-## Official documentation
-
-- [Probability calibration](<https://scikit-learn.org/stable/modules/calibration.html>)
-- [Tuning the decision threshold](<https://scikit-learn.org/stable/modules/classification_threshold.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Probability calibration](<https://scikit-learn.org/stable/modules/calibration.html>)
+- [Tuning the decision threshold](<https://scikit-learn.org/stable/modules/classification_threshold.html>)
+
+## Primary video
+
+- [Probability Calibration for Classification (Platt, isotonic, logistic and beta)](<https://www.youtube.com/watch?v=O5undKIazqs>) · CanConTech · 21:22
+  - Scope: Classifier probability calibration methods; tune threshold separately on validation data.
+
+## Optional alternatives
+
+- [ROC and AUC, Clearly Explained!](<https://www.youtube.com/watch?v=4jRBRDbJemM>) · StatQuest with Josh Starmer · 16:17
+  - Scope: Explains thresholds and ROC tradeoffs, not probability calibration; use the reading for calibration.
 
 Next in this module: [Generalization and error analysis](<machine-learning-034.md>)
 

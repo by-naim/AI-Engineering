@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Ridge vs Lasso Regression, Visualized!!!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=Xm2C_gTAl8c",
-      "duration_seconds": 545,
-      "language": "en",
-      "purpose": "Primary explanation for Regularization.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "title": "Ridge Regression Part 1 | Geometric Intuition and Code | Regularized Linear Models",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=aEow1QoTLo0",
+      "duration_seconds": 1198,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Ridge intuition and code; compare Ridge and Lasso using the sklearn documentation.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2020-05-18"
+      "evidence_url": "https://www.youtube.com/watch?v=aEow1QoTLo0"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Ridge vs Lasso Regression, Visualized!!!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=Xm2C_gTAl8c",
+        "duration_seconds": 545,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2020-05-18"
+      }
+    ],
     "readings": [
       {
         "title": "Ridge regression and classification",

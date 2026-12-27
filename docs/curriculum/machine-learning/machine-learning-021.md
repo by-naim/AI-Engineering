@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [AdaBoost](<machine-learning-0
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Gradient Boost Part 1 (of 4): Regression Main Ideas](<https://www.youtube.com/watch?v=3CC4N4z3GJc>) · StatQuest with Josh Starmer · 15:52
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Gradient-boosted trees](<https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosted-trees>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Gradient-boosted trees](<https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosted-trees>)
+
+## Primary video
+
+- [Gradient Boosting Regression Part 2 | Mathematics of Gradient Boosting](<https://www.youtube.com/watch?v=nMNiTZm-qY0>) · CampusX · 56:42
+  - 09:45 Gradient Boost demo on Kaggle; 12:44 explanation (focus on the demo, not the full derivation)
+  - Scope: Gradient-boosting regression and demonstration; vary depth and learning rate in the practical task.
+
+## Optional alternatives
+
+- [Gradient Boost Part 1 (of 4): Regression Main Ideas](<https://www.youtube.com/watch?v=3CC4N4z3GJc>) · StatQuest with Josh Starmer · 15:52
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [XGBoost](<machine-learning-022.md>)
 

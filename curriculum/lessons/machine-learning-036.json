@@ -8,22 +8,18 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Bangalore House Price Prediction | Regression Project | End to End Machine Learning Projects",
-      "creator": "CampusX",
-      "url": "https://www.youtube.com/watch?v=DVxkI1VmpCk",
-      "duration_seconds": 3444,
+      "title": "Linear Regression Practical Implementation In Hindi",
+      "creator": "Krish Naik Hindi",
+      "url": "https://www.youtube.com/watch?v=bRl2IXIjuqE",
+      "duration_seconds": 1409,
       "language": "hi",
-      "purpose": "Primary explanation for Regression project.",
-      "coverage_note": "Exact chapter timestamps not confirmed.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Shorter practical regression workflow. Use the local diabetes benchmark and the official gradient-boosting example to compare models and errors.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://www.youtube.com/watch?v=DVxkI1VmpCk",
-      "publication_date": "2021-01-03",
-      "sections": [
-        "Regression workflow: clean data, engineer features, fit and evaluate the price model"
-      ]
+      "evidence_url": "https://www.youtube.com/watch?v=bRl2IXIjuqE"
     },
     "alternative_videos": [],
     "readings": [

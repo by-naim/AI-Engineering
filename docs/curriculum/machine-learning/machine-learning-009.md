@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Linear regression](<machine-l
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Gradient Descent, Step-by-Step](<https://www.youtube.com/watch?v=sDv4f4s2SB8>) · StatQuest with Josh Starmer · 23:54
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Linear regression: Gradient descent](<https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Linear regression: Gradient descent](<https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent>)
+
+## Primary video
+
+- [Batch Gradient Descent with Code Demo | Simple Explanation in Hindi](<https://www.youtube.com/watch?v=Jyo53pAyVAM>) · CampusX · 64:49
+  - 10:02 mathematical formulation (only if stuck); 36:05 GDRegressor implementation (watch this coding chapter as needed)
+  - Scope: Batch gradient descent; use only the selected sections to unblock the from-scratch implementation.
+
+## Optional alternatives
+
+- [Gradient Descent, Step-by-Step](<https://www.youtube.com/watch?v=sDv4f4s2SB8>) · StatQuest with Josh Starmer · 23:54
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Polynomial regression](<machine-learning-010.md>)
 

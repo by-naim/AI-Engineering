@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Bagging and voting](<machine-
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [StatQuest: Random Forests Part 1 - Building, Using and Evaluating](<https://www.youtube.com/watch?v=J4Wdy0Wc_xQ>) · StatQuest with Josh Starmer · 9:54
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Random forests](<https://scikit-learn.org/stable/modules/ensemble.html#random-forests>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -44,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Train random forests with different feature sampling settings
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Random Forests](<https://www.kaggle.com/code/dansbecker/exercise-random-forests>)
 
 ## Acceptance criteria
 
@@ -63,6 +60,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Random forests](<https://scikit-learn.org/stable/modules/ensemble.html#random-forests>)
+
+## Primary video
+
+- [Introduction to Random Forest | Intuition behind the Algorithm](<https://www.youtube.com/watch?v=F9uESCHGjhA>) · CampusX · 33:54
+  - Scope: Random forest algorithm and intuition; use the sklearn experiment to vary feature sampling.
+
+## Optional alternatives
+
+- [StatQuest: Random Forests Part 1 - Building, Using and Evaluating](<https://www.youtube.com/watch?v=J4Wdy0Wc_xQ>) · StatQuest with Josh Starmer · 9:54
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [AdaBoost](<machine-learning-020.md>)
 

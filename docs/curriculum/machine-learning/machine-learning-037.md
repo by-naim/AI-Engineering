@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Regression project](<machine-
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Email Spam Classifier | SMS Spam Classifier | End to End Project | Heroku Deployment](<https://www.youtube.com/watch?v=YncZ0WwxyzU>) · CampusX · 99:39
-  - 07:30 cleaning; 29:17 preprocessing; 54:25 models; 01:09:17 improving performance
-  - Scope: Skip the historical Heroku deployment section if your goal is classification.
-
-## Official documentation
-
-- [Column Transformer with Mixed Types (Titanic classification)](<https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Column Transformer with Mixed Types (Titanic classification)](<https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html>)
+
+## Primary video
+
+- [End to End Toy Project | Day 13 | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=dr7z7a_8lQw>) · CampusX · 30:43
+  - 08:17–16:07 preprocessing/EDA; 16:07 train-test split; 22:10–25:50 model evaluation
+  - Scope: Compact end-to-end classification example; skip deployment and implement the independent breast cancer benchmark.
 
 Next in this module: [ML interview review](<machine-learning-038.md>)
 

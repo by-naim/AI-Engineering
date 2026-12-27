@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Multi Layer Perceptron | MLP Intuition](<https://www.youtube.com/watch?v=qw7wFGgNCSU>) · CampusX · 37:46
+  - Scope: Multilayer perceptron intuition; implement XOR independently to demonstrate nonlinear capacity.
+
+## Optional alternatives
+
 - [Neural Networks Pt. 4: Multiple Inputs and Outputs](<https://www.youtube.com/watch?v=83LYR-1IcjA>) · StatQuest with Josh Starmer · 13:49
   - Scope: Focuses on the transition to multi-input/output networks; implement a standalone perceptron in the lesson task.
 

@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Tutorial 47- Bayes' Theorem| Conditional Probability- Machine Learning](<https://www.youtube.com/watch?v=71oNiqPoKD8>) · Krish Naik · 11:02
+  - Scope: Conditional probability and Bayes’ theorem; use existing readings and the NumPy simulation for descriptive statistics.
+
+## Optional alternatives
+
 - [The Normal Distribution, Clearly Explained!!!](<https://www.youtube.com/watch?v=rzFX5NWojp0>) · StatQuest with Josh Starmer · 5:12
   - Scope: Normal distributions as an anchor; use the readings and practice for conditional probability and sampling.
 

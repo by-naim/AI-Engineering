@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Exploratory data analysis](<m
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Train/Dev/Test Sets (C2W1L01)](<https://www.youtube.com/watch?v=1waHlpKiNyY>) · DeepLearningAI · 12:05
-  - Scope: Covers split purpose, not every leakage pattern.
-
-## Official documentation
-
-- [Cross-validation: evaluating estimator performance](<https://scikit-learn.org/stable/modules/cross_validation.html>)
-- [Data leakage](<https://scikit-learn.org/stable/common_pitfalls.html#data-leakage>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -45,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Compare preprocessing before and after splitting on synthetic data; demonstrate leakage
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Model Validation](<https://www.kaggle.com/code/dansbecker/exercise-model-validation>)
 
 ## Acceptance criteria
 
@@ -64,6 +60,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Cross-validation: evaluating estimator performance](<https://scikit-learn.org/stable/modules/cross_validation.html>)
+- [Data leakage](<https://scikit-learn.org/stable/common_pitfalls.html#data-leakage>)
+
+## Primary video
+
+- [Train/Dev/Test Sets (C2W1L01)](<https://www.youtube.com/watch?v=1waHlpKiNyY>) · DeepLearningAI · 12:05
+  - Scope: Covers split purpose, not every leakage pattern.
 
 Next in this module: [Missing values and outliers](<machine-learning-003.md>)
 

@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Polynomial regression](<machi
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Ridge vs Lasso Regression, Visualized!!!](<https://www.youtube.com/watch?v=Xm2C_gTAl8c>) · StatQuest with Josh Starmer · 9:05
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Ridge regression and classification](<https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification>)
-- [Lasso](<https://scikit-learn.org/stable/modules/linear_model.html#lasso>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Ridge regression and classification](<https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification>)
+- [Lasso](<https://scikit-learn.org/stable/modules/linear_model.html#lasso>)
+
+## Primary video
+
+- [Ridge Regression Part 1 | Geometric Intuition and Code | Regularized Linear Models](<https://www.youtube.com/watch?v=aEow1QoTLo0>) · CampusX · 19:58
+  - Scope: Ridge intuition and code; compare Ridge and Lasso using the sklearn documentation.
+
+## Optional alternatives
+
+- [Ridge vs Lasso Regression, Visualized!!!](<https://www.youtube.com/watch?v=Xm2C_gTAl8c>) · StatQuest with Josh Starmer · 9:05
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Logistic regression](<machine-learning-012.md>)
 

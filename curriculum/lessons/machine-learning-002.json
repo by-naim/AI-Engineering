@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Boxplots are Awesome!!!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=fHLhBnmwUM0",
-      "duration_seconds": 153,
-      "language": "en",
-      "purpose": "Primary explanation for Exploratory data analysis.",
-      "coverage_note": "Covers exploratory box plots, not the entire EDA workflow.",
+      "title": "EDA using Univariate Analysis | Day 20 | 100 Days of Machine Learning",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=4HyTlbHUKSw",
+      "duration_seconds": 1831,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Univariate EDA and distributions; use pandas documentation and the lesson exercise for relationships and correlations.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2017-07-10"
+      "evidence_url": "https://www.youtube.com/watch?v=4HyTlbHUKSw"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Boxplots are Awesome!!!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=fHLhBnmwUM0",
+        "duration_seconds": 153,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Covers exploratory box plots, not the entire EDA workflow.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2017-07-10"
+      }
+    ],
     "readings": [
       {
         "title": "Descriptive statistics and data inspection",

@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [SHAP and LIME](<machine-learn
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Bangalore House Price Prediction | Regression Project | End to End Machine Learning Projects](<https://www.youtube.com/watch?v=DVxkI1VmpCk>) · CampusX · 57:24
-  - Regression workflow: clean data, engineer features, fit and evaluate the price model
-  - Scope: Exact chapter timestamps not confirmed.
-
-## Official documentation
-
-- [Gradient boosting regression example](<https://scikit-learn.org/stable/auto_examples/ensemble/plot_gradient_boosting_regression.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,15 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Gradient boosting regression example](<https://scikit-learn.org/stable/auto_examples/ensemble/plot_gradient_boosting_regression.html>)
+
+## Primary video
+
+- [Linear Regression Practical Implementation In Hindi](<https://www.youtube.com/watch?v=bRl2IXIjuqE>) · Krish Naik Hindi · 23:29
+  - Scope: Shorter practical regression workflow. Use the local diabetes benchmark and the official gradient-boosting example to compare models and errors.
 
 Next in this module: [Classification project](<machine-learning-037.md>)
 

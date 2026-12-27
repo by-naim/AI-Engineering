@@ -8,24 +8,39 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Machine Learning Fundamentals: Cross Validation",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=fSytzGwwBVw",
-      "duration_seconds": 364,
-      "language": "en",
-      "purpose": "Primary explanation for Cross-validation.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "title": "Cross-validation in Machine Learning",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=S5NkE-xgx98",
+      "duration_seconds": 919,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Cross-validation concept; use the sklearn docs and exercise for splitters and repeated subjects.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2018-04-24",
-      "sections": [
-        "Start with the illustration of k-fold splits and model comparison; apply it to a fit-on-training-only Pipeline."
-      ]
+      "evidence_url": "https://www.youtube.com/watch?v=S5NkE-xgx98"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Machine Learning Fundamentals: Cross Validation",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=fSytzGwwBVw",
+        "duration_seconds": 364,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2018-04-24",
+        "sections": [
+          "Start with the illustration of k-fold splits and model comparison; apply it to a fit-on-training-only Pipeline."
+        ]
+      }
+    ],
     "readings": [
       {
         "title": "Cross-validation: evaluating estimator performance",
@@ -40,6 +55,15 @@
         "title": "Local synthetic or permitted public data",
         "type": "practice",
         "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ],
+    "practice_exercises": [
+      {
+        "title": "Kaggle Learn: Exercise: Cross-Validation",
+        "url": "https://www.kaggle.com/code/alexisbcook/exercise-cross-validation",
+        "verified": true,
+        "verification_date": "2026-12-27",
+        "verification_scope": "Exact Kaggle Learn exercise page title and URL verified; notebook execution and sign-in not tested."
       }
     ]
   },

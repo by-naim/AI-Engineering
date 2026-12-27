@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Time-series validation fundam
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Hyperparameter Tuning Random Forest using GridSearchCV and RandomizedSearchCV | Code Example](<https://www.youtube.com/watch?v=4Im0CT43QxY>) · CampusX · 11:43
-  - GridSearchCV and RandomizedSearchCV code example
-  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
-
-## Official documentation
-
-- [Tuning estimator hyperparameters](<https://scikit-learn.org/stable/modules/grid_search.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Tuning estimator hyperparameters](<https://scikit-learn.org/stable/modules/grid_search.html>)
+
+## Primary video
+
+- [Hyperparameter Tuning Random Forest using GridSearchCV and RandomizedSearchCV | Code Example](<https://www.youtube.com/watch?v=4Im0CT43QxY>) · CampusX · 11:43
+  - GridSearchCV and RandomizedSearchCV code example
+  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
 Next in this module: [Class imbalance](<machine-learning-032.md>)
 

@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Missing values and outliers](
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!](<https://www.youtube.com/watch?v=589nCGeWG1w>) · StatQuest with Josh Starmer · 15:23
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Encoding categorical features](<https://scikit-learn.org/stable/modules/preprocessing.html#encoding-categorical-features>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -44,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Compare one-hot and ordinal encoding on synthetic categories including unseen values
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Categorical Variables](<https://www.kaggle.com/code/alexisbcook/exercise-categorical-variables>)
 
 ## Acceptance criteria
 
@@ -61,6 +58,23 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Encoding categorical features](<https://scikit-learn.org/stable/modules/preprocessing.html#encoding-categorical-features>)
+
+## Primary video
+
+- [One Hot Encoding | Handling Categorical Data | Day 27 | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=U5oCv3JKWKA>) · CampusX · 30:12
+  - 18:30 sklearn code example
+  - Scope: One-hot encoding and the sklearn example; compare ordinal encoding in the local task.
+
+## Optional alternatives
+
+- [Encoding Categorical Data | Ordinal Encoding | Label Encoding](<https://www.youtube.com/watch?v=w2GglmYHfmM>) · CampusX · 19:53
+  - Scope: Optional ordinal encoding and code example.
+- [One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!](<https://www.youtube.com/watch?v=589nCGeWG1w>) · StatQuest with Josh Starmer · 15:23
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Feature scaling](<machine-learning-005.md>)
 

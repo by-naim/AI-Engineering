@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=HGwBXDKFk9I",
-      "duration_seconds": 923,
+      "title": "Pytorch CNN example (Convolutional Neural Network)",
+      "creator": "Aladdin Persson",
+      "url": "https://www.youtube.com/watch?v=wnK3uWv_WkU",
+      "duration_seconds": 619,
       "language": "en",
-      "purpose": "Primary explanation for CNN fundamentals.",
-      "coverage_note": "Focuses on CNN intuition.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "PyTorch CNN coding example; use the same approach independently on FashionMNIST.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2021-03-07"
+      "evidence_url": "https://www.youtube.com/watch?v=wnK3uWv_WkU"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=HGwBXDKFk9I",
+        "duration_seconds": 923,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Focuses on CNN intuition.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2021-03-07"
+      }
+    ],
     "readings": [
       {
         "title": "Conv2d",

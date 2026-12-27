@@ -8,21 +8,20 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Email Spam Classifier | SMS Spam Classifier | End to End Project | Heroku Deployment",
+      "title": "End to End Toy Project | Day 13 | 100 Days of Machine Learning",
       "creator": "CampusX",
-      "url": "https://www.youtube.com/watch?v=YncZ0WwxyzU",
-      "duration_seconds": 5979,
+      "url": "https://www.youtube.com/watch?v=dr7z7a_8lQw",
+      "duration_seconds": 1843,
       "language": "hi",
-      "purpose": "Primary explanation for Classification project.",
-      "coverage_note": "Skip the historical Heroku deployment section if your goal is classification.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Compact end-to-end classification example; skip deployment and implement the independent breast cancer benchmark.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://www.youtube.com/watch?v=YncZ0WwxyzU",
-      "publication_date": "2021-07-10",
+      "evidence_url": "https://www.youtube.com/watch?v=dr7z7a_8lQw",
       "sections": [
-        "07:30 cleaning; 29:17 preprocessing; 54:25 models; 01:09:17 improving performance"
+        "08:17–16:07 preprocessing/EDA; 16:07 train-test split; 22:10–25:50 model evaluation"
       ]
     },
     "alternative_videos": [],

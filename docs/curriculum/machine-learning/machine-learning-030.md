@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Anomaly detection](<machine-l
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Machine Learning Fundamentals: Cross Validation](<https://www.youtube.com/watch?v=fSytzGwwBVw>) · StatQuest with Josh Starmer · 6:04
-  - Start with the illustration of k-fold splits and model comparison; apply it to a fit-on-training-only Pipeline.
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Cross-validation: evaluating estimator performance](<https://scikit-learn.org/stable/modules/cross_validation.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -45,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Compare stratified and grouped cross-validation on repeated subjects
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Cross-Validation](<https://www.kaggle.com/code/alexisbcook/exercise-cross-validation>)
 
 ## Acceptance criteria
 
@@ -62,6 +58,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Cross-validation: evaluating estimator performance](<https://scikit-learn.org/stable/modules/cross_validation.html>)
+
+## Primary video
+
+- [Cross-validation in Machine Learning](<https://www.youtube.com/watch?v=S5NkE-xgx98>) · CampusX · 15:19
+  - Scope: Cross-validation concept; use the sklearn docs and exercise for splitters and repeated subjects.
+
+## Optional alternatives
+
+- [Machine Learning Fundamentals: Cross Validation](<https://www.youtube.com/watch?v=fSytzGwwBVw>) · StatQuest with Josh Starmer · 6:04
+  - Start with the illustration of k-fold splits and model comparison; apply it to a fit-on-training-only Pipeline.
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Time-series validation fundamentals](<machine-learning-039.md>)
 

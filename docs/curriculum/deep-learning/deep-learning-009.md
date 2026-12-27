@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Recurrent Neural Network | Forward Propagation | Architecture](<https://www.youtube.com/watch?v=BjWqCcbusMM>) · CampusX · 41:44
+  - Scope: Recurrent network forward propagation and hidden-state architecture; consult PyTorch GRU documentation for the task.
+
+## Optional alternatives
+
 - [Recurrent Neural Networks (RNNs), Clearly Explained!!!](<https://www.youtube.com/watch?v=AsNTP8Kwu80>) · StatQuest with Josh Starmer · 16:37
   - Scope: Focuses on recurrent sequence models rather than transformers.
 

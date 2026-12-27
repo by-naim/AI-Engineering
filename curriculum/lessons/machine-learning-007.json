@@ -45,6 +45,15 @@
         "type": "practice",
         "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
       }
+    ],
+    "practice_exercises": [
+      {
+        "title": "Kaggle Learn: Exercise: Model Validation",
+        "url": "https://www.kaggle.com/code/dansbecker/exercise-model-validation",
+        "verified": true,
+        "verification_date": "2026-12-27",
+        "verification_scope": "Exact Kaggle Learn exercise page title and URL verified; notebook execution and sign-in not tested."
+      }
     ]
   },
   "practice": {

@@ -27,16 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Dataset shift and robustness]
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Explainable AI explained! | #4 SHAP](<https://www.youtube.com/watch?v=9haIOplEIGM>) · DeepFindr · 15:50
-  - 03:50 Shapley values; 09:34 code examples; 14:30 visualization
-  - Scope: SHAP focus; use the lesson reading for LIME.
-
-## Official documentation
-
-- [SHAP documentation](<https://shap.readthedocs.io/en/latest/>)
-- [LIME: official implementation and examples](<https://github.com/marcotcr/lime>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -63,6 +54,17 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [SHAP documentation](<https://shap.readthedocs.io/en/latest/>)
+- [LIME: official implementation and examples](<https://github.com/marcotcr/lime>)
+
+## Primary video
+
+- [Explainable AI explained! | #4 SHAP](<https://www.youtube.com/watch?v=9haIOplEIGM>) · DeepFindr · 15:50
+  - 03:50 Shapley values; 09:34 code examples; 14:30 visualization
+  - Scope: SHAP focus; use the lesson reading for LIME.
 
 Next in this module: [Regression project](<machine-learning-036.md>)
 

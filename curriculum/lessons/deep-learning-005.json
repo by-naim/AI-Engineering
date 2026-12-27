@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Neural Networks Pt. 2: Backpropagation Main Ideas",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=IN2XmBhILt4",
-      "duration_seconds": 1053,
+      "title": "Backpropagation calculus | Deep Learning Chapter 4",
+      "creator": "3Blue1Brown",
+      "url": "https://www.youtube.com/watch?v=tIeHLnjs5U8",
+      "duration_seconds": 617,
       "language": "en",
-      "purpose": "Primary explanation for Backpropagation.",
-      "coverage_note": "Introduces chain-rule intuition before tensor implementations.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Chain rule and backpropagation derivatives; derive and implement the tiny MLP gradients.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2020-10-18"
+      "evidence_url": "https://www.youtube.com/watch?v=tIeHLnjs5U8"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Neural Networks Pt. 2: Backpropagation Main Ideas",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=IN2XmBhILt4",
+        "duration_seconds": 1053,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Introduces chain-rule intuition before tensor implementations.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2020-10-18"
+      }
+    ],
     "readings": [
       {
         "title": "Automatic differentiation with torch.autograd",

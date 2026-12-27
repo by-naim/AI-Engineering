@@ -8,21 +8,39 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Standardized Data",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=A88rDEf-pfk",
-      "duration_seconds": 29,
-      "language": "en",
-      "purpose": "Primary explanation for Feature scaling.",
-      "coverage_note": "Covers standardization; consult lesson reading for min-max and robust scaling.",
+      "title": "Feature Scaling - Standardization | Day 24 | 100 Days of Machine Learning",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=1Yw9sC0PNwY",
+      "duration_seconds": 1957,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Standardization and the effect of outliers; apply scaling inside the training pipeline.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2023-03-20"
+      "evidence_url": "https://www.youtube.com/watch?v=1Yw9sC0PNwY",
+      "sections": [
+        "13:55 code example and outliers"
+      ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Standardized Data",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=A88rDEf-pfk",
+        "duration_seconds": 29,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Covers standardization; consult lesson reading for min-max and robust scaling.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2023-03-20"
+      }
+    ],
     "readings": [
       {
         "title": "Standardization",

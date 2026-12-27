@@ -27,16 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Decision trees](<machine-lear
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Bagging | Introduction | Part 1](<https://www.youtube.com/watch?v=LUiBOAy7x6Y>) · CampusX · 31:12
-  - 01:50 concept; 14:32 code demo
-  - Scope: Pure voting ensembles are not the focus.
-
-## Official documentation
-
-- [Bagging meta-estimator](<https://scikit-learn.org/stable/modules/ensemble.html#bagging-meta-estimator>)
-- [Voting classifier](<https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -63,6 +54,17 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Bagging meta-estimator](<https://scikit-learn.org/stable/modules/ensemble.html#bagging-meta-estimator>)
+- [Voting classifier](<https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier>)
+
+## Primary video
+
+- [Bagging | Introduction | Part 1](<https://www.youtube.com/watch?v=LUiBOAy7x6Y>) · CampusX · 31:12
+  - 01:50 concept; 14:32 code demo
+  - Scope: Pure voting ensembles are not the focus.
 
 Next in this module: [Random forests](<machine-learning-019.md>)
 

@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Gradient descent](<machine-le
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Polynomial Regression | Machine Learning](<https://www.youtube.com/watch?v=BNWLf3cKdbQ>) · CampusX · 26:45
-  - 00:10 concept; 07:25 code demo
-  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
-
-## Official documentation
-
-- [Polynomial regression: extending linear models with basis functions](<https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Polynomial regression: extending linear models with basis functions](<https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions>)
+
+## Primary video
+
+- [Polynomial Regression | Machine Learning](<https://www.youtube.com/watch?v=BNWLf3cKdbQ>) · CampusX · 26:45
+  - 00:10 concept; 07:25 code demo
+  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
 Next in this module: [Regularization](<machine-learning-011.md>)
 

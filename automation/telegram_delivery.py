@@ -109,8 +109,9 @@ _LESSON_BN = {
     "AI ENGINEERING — TODAY'S LEARNING": "AI Engineering: আজকের পড়া",
     "Module": "মডিউল",
     "min": "মিনিট",
-    "Video optional. Start with active recall and the coding challenge.":
-        "ভিডিও দেখা ঐচ্ছিক। আগে নোট না দেখে যা মনে আছে বলো, তারপর Coding Challenge করো।",
+    "Start with active recall and the coding challenge. Video optional: skip it if you can explain and implement the idea. Use the primary video or documentation only for gaps.":
+        "আগে নোট ছাড়া ধারণাটি মনে করো ও Coding Challenge করো। ভিডিও দেখা ঐচ্ছিক: বুঝিয়ে বলতে ও implement করতে পারলে বাদ দাও। আটকে গেলে মূল ভিডিও বা documentation দেখো।",
+    "Optional practice exercises": "ঐচ্ছিক অতিরিক্ত অনুশীলন",
     "Explain the reasoning, then compare an experiment and analyze a failure.":
         "কেন এমন হলো বুঝিয়ে বলো। তারপর একটি experiment-এর ফল তুলনা করো এবং কোথায় কাজ করেনি দেখো।",
     "runtime unconfirmed": "ভিডিওর সময়কাল যাচাই করা হয়নি",
@@ -138,6 +139,16 @@ def evening_followup(lesson, lang="en"):
     return f"If you have time today, recall one thing you learned from {title} without looking at your notes. No pressure if not."
 
 
+def format_video(item, lang="en"):
+    """Describe the selected video scope and duration in a plain-text message."""
+    details = list(item.get("sections", [])) + [str(item[k]) for k in ("segment", "chapter", "coverage_note") if item.get(k)]
+    seconds = item.get("duration_seconds")
+    unconfirmed = _LESSON_BN["runtime unconfirmed"] if lang == "bn" else "runtime unconfirmed"
+    runtime = unconfirmed if seconds is None else f"{seconds // 60}:{seconds % 60:02d}"
+    result = f"{item['title']} ({item['creator']}; {runtime})\n{item['url']}"
+    return result + ("\n" + "\n".join(details) if details else "")
+
+
 def format_lesson(lesson, mode, url, lang="en"):
     """Create a readable plain-text lesson without Telegram markup escaping."""
     if mode not in ("quick", "standard", "deep"):
@@ -149,37 +160,32 @@ def format_lesson(lesson, mode, url, lang="en"):
     if lang == "bn":
         blocks = [f"{t("AI ENGINEERING — TODAY'S LEARNING")}\n{t('Module')}: {module}\n{lesson['title']}\n"
                   f"{lesson['topic_id']} • {mode.title()} মোড • {lesson['estimated_minutes'][mode]} {t('min')}"]
-    if mode == "quick":
-        blocks.append(t("Video optional. Start with active recall and the coding challenge."))
-    elif mode == "deep":
+    blocks.append(t("Start with active recall and the coding challenge. Video optional: skip it if you can explain and implement the idea. Use the primary video or documentation only for gaps."))
+    if mode == "deep":
         blocks.append(t("Explain the reasoning, then compare an experiment and analyze a failure."))
     resources = lesson["resources"]
     def section(label, entries, empty="None listed."):
         blocks.append(t(label) + "\n" + ("\n".join(f"• {entry}" for entry in entries) if entries else t(empty)))
-    def video(item):
-        details = list(item.get("sections", [])) + [str(item[k]) for k in ("segment", "chapter", "coverage_note") if item.get(k)]
-        seconds = item.get("duration_seconds")
-        runtime = t("runtime unconfirmed") if seconds is None else f"{seconds // 60}:{seconds % 60:02d}"
-        result = f"{item['title']} ({item['creator']}; {runtime})\n{item['url']}"
-        return result + ("\n" + "\n".join(details) if details else "")
     def linked(item):
         return item["title"] + (f": {item['url']}" if item.get("url") else "")
     section("Objectives", lesson["objectives"])
-    primary = resources.get("primary_video")
-    section("Primary video", [video(primary)] if primary else [], "No primary video assigned.")
-    if resources.get("alternative_videos"):
-        section("Optional videos", [video(item) for item in resources["alternative_videos"]])
-    section("Readings", [linked(item) for item in resources.get("readings", [])])
-    section("Practice data", [linked(item) + (f"\n{item['instructions']}" if item.get("instructions") else "")
-                              for item in resources.get("datasets", [])])
     practice = lesson["practice"]
-    section("Practical tasks", practice["tasks"])
-    if practice.get("acceptance_criteria"):
-        section("Acceptance criteria", practice["acceptance_criteria"])
     assessment = lesson["assessment"]
     section("Concept questions", assessment["concept"])
-    section("Interview practice", assessment["interview"])
+    section("Practical tasks", practice["tasks"])
     section("Coding challenge", assessment["coding"])
+    section("Practice data", [linked(item) + (f"\n{item['instructions']}" if item.get("instructions") else "")
+                              for item in resources.get("datasets", [])])
+    if resources.get("practice_exercises"):
+        section("Optional practice exercises", [linked(item) for item in resources["practice_exercises"]])
+    if practice.get("acceptance_criteria"):
+        section("Acceptance criteria", practice["acceptance_criteria"])
+    section("Interview practice", assessment["interview"])
+    section("Readings", [linked(item) for item in resources.get("readings", [])])
+    primary = resources.get("primary_video")
+    section("Primary video", [format_video(primary, lang)] if primary else [], "No primary video assigned.")
+    if resources.get("alternative_videos"):
+        section("Optional videos", [format_video(item, lang) for item in resources["alternative_videos"]])
     blocks.append(t("Lesson page") + "\n" + url)
     return "\n\n".join(blocks)
 

@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [DBSCAN](<machine-learning-027
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [StatQuest: Principal Component Analysis (PCA), Step-by-Step](<https://www.youtube.com/watch?v=FgakZw6K1QQ>) · StatQuest with Josh Starmer · 21:57
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Principal component analysis (PCA)](<https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Principal component analysis (PCA)](<https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca>)
+
+## Primary video
+
+- [Principle Component Analysis(PCA) | Part 3 | Code Example and Visualization](<https://www.youtube.com/watch?v=tofVCUDrg4M>) · CampusX · 43:25
+  - Scope: PCA code example and visualization; apply it to digits and plot explained variance.
+
+## Optional alternatives
+
+- [StatQuest: Principal Component Analysis (PCA), Step-by-Step](<https://www.youtube.com/watch?v=FgakZw6K1QQ>) · StatQuest with Josh Starmer · 21:57
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Anomaly detection](<machine-learning-029.md>)
 

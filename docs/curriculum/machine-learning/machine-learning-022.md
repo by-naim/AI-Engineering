@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Gradient boosting](<machine-l
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [XGBoost Part 1 (of 4): Regression](<https://www.youtube.com/watch?v=OtD8wVaFm6E>) · StatQuest with Josh Starmer · 25:46
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Introduction to boosted trees](<https://xgboost.readthedocs.io/en/stable/tutorials/model.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -44,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Train XGBoost with validation-based early stopping
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: XGBoost](<https://www.kaggle.com/code/alexisbcook/exercise-xgboost>)
 
 ## Acceptance criteria
 
@@ -61,6 +58,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Introduction to boosted trees](<https://xgboost.readthedocs.io/en/stable/tutorials/model.html>)
+
+## Primary video
+
+- [XGBoost For Classification | How XGBoost works on Classification Problems | CampusX](<https://www.youtube.com/watch?v=mELtxVUNNrw>) · CampusX · 39:07
+  - 09:21 worked solution
+  - Scope: XGBoost classification intuition; use official XGBoost docs and the exercise for fitting and early stopping.
+
+## Optional alternatives
+
+- [XGBoost Part 1 (of 4): Regression](<https://www.youtube.com/watch?v=OtD8wVaFm6E>) · StatQuest with Josh Starmer · 25:46
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [LightGBM and CatBoost](<machine-learning-023.md>)
 

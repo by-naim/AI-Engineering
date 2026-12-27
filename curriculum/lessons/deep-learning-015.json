@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Neural Networks Pt. 4: Multiple Inputs and Outputs",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=83LYR-1IcjA",
-      "duration_seconds": 829,
-      "language": "en",
-      "purpose": "Primary explanation for Perceptron and multilayer perceptrons.",
-      "coverage_note": "Focuses on the transition to multi-input/output networks; implement a standalone perceptron in the lesson task.",
+      "title": "Multi Layer Perceptron | MLP Intuition",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=qw7wFGgNCSU",
+      "duration_seconds": 2266,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Multilayer perceptron intuition; implement XOR independently to demonstrate nonlinear capacity.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2021-01-31"
+      "evidence_url": "https://www.youtube.com/watch?v=qw7wFGgNCSU"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Neural Networks Pt. 4: Multiple Inputs and Outputs",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=83LYR-1IcjA",
+        "duration_seconds": 829,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Focuses on the transition to multi-input/output networks; implement a standalone perceptron in the lesson task.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2021-01-31"
+      }
+    ],
     "readings": [
       {
         "title": "Multilayer perceptrons",

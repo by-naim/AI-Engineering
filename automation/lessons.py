@@ -70,16 +70,30 @@ def render_lesson(module_id, lesson, previous=None, following=None):
             f"No formal prerequisite listed. Suggested warm-up: {link(previous['title'], previous['topic_id'] + '.md')}.")
     section("Mathematical concepts", lesson.get("mathematics", []),
             "No separate math notes listed; follow the lesson resources where applicable.")
-    out += ["## Primary video", "", *video_lines(res["primary_video"]), ""]
-    if res["alternative_videos"]:
-        out += ["## Optional alternatives", "", *[line for v in res["alternative_videos"] for line in video_lines(v)], ""]
-    section("Official documentation", [link(r["title"], r["url"]) for r in res["readings"]])
+    def videos():
+        out.extend(["## Primary video", "", *video_lines(res["primary_video"]), ""])
+        if res["alternative_videos"]:
+            out.extend(["## Optional alternatives", "", *[line for v in res["alternative_videos"] for line in video_lines(v)], ""])
+
+    def readings():
+        section("Official documentation", [link(r["title"], r["url"]) for r in res["readings"]])
+
+    practice_first = module_id == "machine-learning"
+    if practice_first:
+        out.extend(["**Practice first.** Attempt the concept questions and the core implementation without a tutorial. "
+                    "Use official documentation to unblock yourself; watch the primary video only if needed. "
+                    "Optional exercises and conceptual videos are not completion requirements.", ""])
+    else:
+        videos()
+        readings()
     section("Practice data", [
         (link(d["title"], d["url"]) if d.get("url") else d["title"]) +
         (f": {d['instructions']}" if d.get("instructions") else "")
         for d in res["datasets"]
     ])
     section("Practical implementation", practice["tasks"])
+    if res.get("practice_exercises"):
+        section("Optional practice exercises", [link(r["title"], r["url"]) for r in res["practice_exercises"]])
     section("Acceptance criteria", practice["acceptance_criteria"])
     section("Conceptual questions", quiz["concept"])
     if quiz.get("objective"):
@@ -88,6 +102,9 @@ def render_lesson(module_id, lesson, previous=None, following=None):
         ) for q in quiz["objective"]])
     section("Interview questions", quiz["interview"])
     section("Independent coding challenges", quiz["coding"])
+    if practice_first:
+        readings()
+        videos()
     if following:
         out += [f"Next in this module: {link(following['title'], following['topic_id'] + '.md')}", ""]
     out += [f"[Source JSON](../../../curriculum/lessons/{tid}.json)", ""]

@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [K-means](<machine-learning-02
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [StatQuest: Hierarchical Clustering](<https://www.youtube.com/watch?v=7xHsRkOdVwo>) · StatQuest with Josh Starmer · 11:19
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Hierarchical clustering](<https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Hierarchical clustering](<https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering>)
+
+## Primary video
+
+- [Agglomerative Hierarchical Clustering | Python Code Example](<https://www.youtube.com/watch?v=Ka5i9TVUT-E>) · CampusX · 37:23
+  - 13:03 coding the algorithm; 18:20 linkage types; 32:10 code example
+  - Scope: Agglomerative clustering implementation, linkage and cluster count.
+
+## Optional alternatives
+
+- [StatQuest: Hierarchical Clustering](<https://www.youtube.com/watch?v=7xHsRkOdVwo>) · StatQuest with Josh Starmer · 11:19
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [DBSCAN](<machine-learning-027.md>)
 

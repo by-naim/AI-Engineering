@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Random forests](<machine-lear
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [AdaBoost, Clearly Explained](<https://www.youtube.com/watch?v=LsK-xG1cLYA>) · StatQuest with Josh Starmer · 20:54
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [AdaBoost](<https://scikit-learn.org/stable/modules/ensemble.html#adaboost>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [AdaBoost](<https://scikit-learn.org/stable/modules/ensemble.html#adaboost>)
+
+## Primary video
+
+- [AdaBoost Algorithm | Code from Scratch](<https://www.youtube.com/watch?v=a20TaKNsriE>) · CampusX · 16:27
+  - Scope: AdaBoost from scratch; compare the sklearn model on clean and noisy labels.
+
+## Optional alternatives
+
+- [AdaBoost, Clearly Explained](<https://www.youtube.com/watch?v=LsK-xG1cLYA>) · StatQuest with Josh Starmer · 20:54
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Gradient boosting](<machine-learning-021.md>)
 

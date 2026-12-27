@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [What is Self Attention | Transformers Part 2 | CampusX](<https://www.youtube.com/watch?v=XnGGmvpDLA0>) · CampusX · 23:21
+  - Scope: Self-attention intuition; use the existing documentation to implement scaled attention and causal masking.
+
+## Optional alternatives
+
 - [Transformer Neural Networks, ChatGPT's foundation, Clearly Explained!!!](<https://www.youtube.com/watch?v=zxQyTK8quyY>) · StatQuest with Josh Starmer · 36:15
   - Study the attention and transformer block walkthrough.
   - Scope: An architectural explanation rather than a coding tutorial.

@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "A Gentle Introduction to Machine Learning",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=Gv9_4yMHFhI",
-      "duration_seconds": 765,
-      "language": "en",
-      "purpose": "Primary explanation for Introduction to machine learning.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "title": "What is Machine Learning? | 100 Days of Machine Learning",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=ZftI2fEz0Fw",
+      "duration_seconds": 1200,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Introduction; use the local dummy classifier and logistic baseline rather than repeating a whole course.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2018-11-26"
+      "evidence_url": "https://www.youtube.com/watch?v=ZftI2fEz0Fw"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "A Gentle Introduction to Machine Learning",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=Gv9_4yMHFhI",
+        "duration_seconds": 765,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2018-11-26"
+      }
+    ],
     "readings": [
       {
         "title": "Machine Learning Crash Course",
@@ -37,6 +52,15 @@
         "title": "Local synthetic or permitted public data",
         "type": "practice",
         "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ],
+    "practice_exercises": [
+      {
+        "title": "Kaggle Learn: Exercise: Your First Machine Learning Model",
+        "url": "https://www.kaggle.com/code/dansbecker/exercise-your-first-machine-learning-model",
+        "verified": true,
+        "verification_date": "2026-12-27",
+        "verification_scope": "Exact Kaggle Learn exercise page title and URL verified; notebook execution and sign-in not tested."
       }
     ]
   },

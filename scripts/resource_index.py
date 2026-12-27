@@ -21,13 +21,15 @@ def render(root=ROOT):
     verified = sum(bool((d['resources']['primary_video'] or {}).get('verified')) for d in all_lessons)
     playable = sum(bool((d['resources']['primary_video'] or {}).get('playback_verified')) for d in all_lessons)
     readings = sum(bool(d['resources']['readings']) and all(r.get('verified') for r in d['resources']['readings']) for d in all_lessons)
+    exercises = sum(bool(d['resources'].get('practice_exercises')) for d in all_lessons)
     ready = sum(d['status'] == 'ready' for d in all_lessons)
     out = ['# Resource Index', '', 'Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.', '',
            f'- Primary direct videos recorded: **{recorded}/{total}**',
            f'- Primary video metadata verified: **{verified}/{total}**',
            f'- Primary video playback tested: **{playable}/{total}**',
            f'- Lessons with verified reading links: **{readings}/{total}**',
-           f'- Resource-ready lessons: **{ready}/{total}**', '',
+           f'- Resource-ready lessons: **{ready}/{total}**',
+           f'- Lessons with optional external practice exercises: **{exercises}/{total}**', '',
            'Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.', '']
 
     def esc(s):
@@ -35,7 +37,7 @@ def render(root=ROOT):
 
     for name, rows in modules:
         out += [f'## {name}', '',
-                '| Lesson | Primary direct video | Alternatives | Readings | Data | Status |',
+                '| Lesson | Primary direct video | Alternatives | Readings | Data / Exercises | Status |',
                 '| --- | --- | --- | --- | --- | --- |']
         for d in rows:
             r = d['resources']
@@ -53,6 +55,9 @@ def render(root=ROOT):
                 if x.get('url') else 'Local practice data'
                 for x in r['datasets']
             ) or 'Pending'
+            optional = '; '.join(link(v) for v in r.get('practice_exercises', []))
+            if optional:
+                data += '; ' + optional + ' (optional)'
             status = 'Ready' if d['status'] == 'ready' else 'Review pending' if p else 'Video pending'
             tid = d['topic_id']
             out.append(f"| [`{tid}` {esc(d['title'])}](curriculum/lessons/{tid}.json) | {primary} | {alternatives} | {docs} | {data} | {status} |")

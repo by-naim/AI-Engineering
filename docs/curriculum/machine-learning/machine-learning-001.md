@@ -27,14 +27,7 @@ No formal prerequisite listed.
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [A Gentle Introduction to Machine Learning](<https://www.youtube.com/watch?v=Gv9_4yMHFhI>) · StatQuest with Josh Starmer · 12:45
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Machine Learning Crash Course](<https://developers.google.com/machine-learning/crash-course>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -44,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Fit a dummy classifier and logistic baseline on breast cancer data; compare held-out scores
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Your First Machine Learning Model](<https://www.kaggle.com/code/dansbecker/exercise-your-first-machine-learning-model>)
 
 ## Acceptance criteria
 
@@ -61,6 +58,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Machine Learning Crash Course](<https://developers.google.com/machine-learning/crash-course>)
+
+## Primary video
+
+- [What is Machine Learning? | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=ZftI2fEz0Fw>) · CampusX · 20:00
+  - Scope: Introduction; use the local dummy classifier and logistic baseline rather than repeating a whole course.
+
+## Optional alternatives
+
+- [A Gentle Introduction to Machine Learning](<https://www.youtube.com/watch?v=Gv9_4yMHFhI>) · StatQuest with Josh Starmer · 12:45
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Exploratory data analysis](<machine-learning-002.md>)
 

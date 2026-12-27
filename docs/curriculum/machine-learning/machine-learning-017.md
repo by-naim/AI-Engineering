@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Support vector machines](<mac
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Decision and Classification Trees, Clearly Explained!!!](<https://www.youtube.com/watch?v=_L39rN6gz7Y>) · StatQuest with Josh Starmer · 18:08
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Decision trees](<https://scikit-learn.org/stable/modules/tree.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -44,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Train and prune a decision tree; plot train and validation scores
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Underfitting and Overfitting](<https://www.kaggle.com/code/dansbecker/exercise-underfitting-and-overfitting>)
 
 ## Acceptance criteria
 
@@ -61,6 +58,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Decision trees](<https://scikit-learn.org/stable/modules/tree.html>)
+
+## Primary video
+
+- [Part 3- Decision Tree And Post Prunning Practical Implementation In Hindi | Krish Naik](<https://www.youtube.com/watch?v=OMFQvcBx-Fc>) · Krish Naik Hindi · 15:46
+  - Scope: Practical decision-tree post-pruning; measure train and validation scores independently.
+
+## Optional alternatives
+
+- [Decision and Classification Trees, Clearly Explained!!!](<https://www.youtube.com/watch?v=_L39rN6gz7Y>) · StatQuest with Josh Starmer · 18:08
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Bagging and voting](<machine-learning-018.md>)
 

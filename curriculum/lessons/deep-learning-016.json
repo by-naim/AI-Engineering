@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Neural Networks Pt. 3: ReLU In Action!!!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=68BZ5f7P94E",
-      "duration_seconds": 538,
-      "language": "en",
-      "purpose": "Primary explanation for Activation functions.",
-      "coverage_note": "A focused ReLU explanation; compare smooth functions in the reading.",
+      "title": "Activation Functions in Deep Learning | Sigmoid, Tanh and Relu Activation Function",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=7LcUkgzx3AY",
+      "duration_seconds": 2691,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Sigmoid, tanh and ReLU; compare them and GELU using the official documentation.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2020-11-23"
+      "evidence_url": "https://www.youtube.com/watch?v=7LcUkgzx3AY"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Neural Networks Pt. 3: ReLU In Action!!!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=68BZ5f7P94E",
+        "duration_seconds": 538,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "A focused ReLU explanation; compare smooth functions in the reading.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2020-11-23"
+      }
+    ],
     "readings": [
       {
         "title": "PyTorch activation functions and operators",

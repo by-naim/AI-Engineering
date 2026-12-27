@@ -27,7 +27,7 @@ Run notebooks from their own topic folders when using adjacent datasets. Existin
 
 ## Daily practice
 
-Save your own notebooks, Python implementations and task solutions in the corresponding topic directory. Lesson packages live in `curriculum/lessons/`, not in personal practice files. Only mark topics completed after actual practice and assessment.
+Start with the coding task and use documentation to unblock yourself. Videos and supplemental Kaggle exercises are optional; skip a video when you can explain and implement the concept. See the [practice-first learning workflow](docs/learning-philosophy.md#practice-first-workflow). Save your own notebooks, Python implementations and task solutions in the corresponding topic directory. Lesson packages live in `curriculum/lessons/`, not in personal practice files. Only mark topics completed after actual practice and assessment.
 
 ## Learning activity
 

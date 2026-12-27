@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Stacking](<machine-learning-0
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [StatQuest: K-means clustering](<https://www.youtube.com/watch?v=4b5d3muPQmA>) · StatQuest with Josh Starmer · 8:30
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [K-means](<https://scikit-learn.org/stable/modules/clustering.html#k-means>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [K-means](<https://scikit-learn.org/stable/modules/clustering.html#k-means>)
+
+## Primary video
+
+- [K-Means Clustering Algorithm From Scratch In Python | ML Algorithms From Scratch](<https://www.youtube.com/watch?v=MFraC1JObUo>) · CampusX · 33:52
+  - Scope: K-means coding from scratch; use the lesson experiment for inertia and silhouette.
+
+## Optional alternatives
+
+- [StatQuest: K-means clustering](<https://www.youtube.com/watch?v=4b5d3muPQmA>) · StatQuest with Josh Starmer · 8:30
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Hierarchical clustering](<machine-learning-026.md>)
 

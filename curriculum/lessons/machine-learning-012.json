@@ -8,21 +8,50 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "StatQuest: Logistic Regression",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=yIYKR4sgzI8",
-      "duration_seconds": 527,
-      "language": "en",
-      "purpose": "Primary explanation for Logistic regression.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "title": "Logistic Regression Part 5 | Gradient Descent & Code From Scratch",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=ABrrSwMYWSg",
+      "duration_seconds": 2201,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Logistic regression gradient descent and independent code; use the official estimator for the main experiment.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2018-03-05"
+      "evidence_url": "https://www.youtube.com/watch?v=ABrrSwMYWSg"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Logistic Regression Part 3 | Sigmoid Function | 100 Days of ML",
+        "creator": "CampusX",
+        "url": "https://www.youtube.com/watch?v=ehO0-6i9qD4",
+        "duration_seconds": 2444,
+        "language": "hi",
+        "purpose": "Optional supplemental explanation.",
+        "coverage_note": "Optional sigmoid intuition before implementation.",
+        "verified": true,
+        "verification_date": "2026-12-27",
+        "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=ehO0-6i9qD4"
+      },
+      {
+        "title": "StatQuest: Logistic Regression",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=yIYKR4sgzI8",
+        "duration_seconds": 527,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2018-03-05"
+      }
+    ],
     "readings": [
       {
         "title": "Logistic regression",

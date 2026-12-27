@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [K-nearest neighbors](<machine
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Naive Bayes, Clearly Explained!!!](<https://www.youtube.com/watch?v=O2L2Uv9pdDA>) · StatQuest with Josh Starmer · 15:12
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Naive Bayes](<https://scikit-learn.org/stable/modules/naive_bayes.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,22 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Naive Bayes](<https://scikit-learn.org/stable/modules/naive_bayes.html>)
+
+## Primary video
+
+- [Tutorial 49- How To Apply Naive Bayes' Classifier On Text Data (NLP)- Machine Learning](<https://www.youtube.com/watch?v=temQ8mHpe3k>) · Krish Naik · 13:10
+  - Scope: Multinomial Naive Bayes applied to text; use sklearn documentation for the Gaussian variant.
+
+## Optional alternatives
+
+- [Tutorial 48- Naive Bayes' Classifier Indepth Intuition-  Machine Learning](<https://www.youtube.com/watch?v=jS1CKhALUBQ>) · Krish Naik · 15:54
+  - Scope: Optional general Naive Bayes intuition.
+- [Naive Bayes, Clearly Explained!!!](<https://www.youtube.com/watch?v=O2L2Uv9pdDA>) · StatQuest with Josh Starmer · 15:12
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Support vector machines](<machine-learning-016.md>)
 

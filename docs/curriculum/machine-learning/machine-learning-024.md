@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [LightGBM and CatBoost](<machi
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Stacking and Blending Ensembles](<https://www.youtube.com/watch?v=O-aDHBGMqXA>) · CampusX · 35:20
-  - Stacking and blending comparison
-  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
-
-## Official documentation
-
-- [Stacked generalization](<https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Stacked generalization](<https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization>)
+
+## Primary video
+
+- [Stacking and Blending Ensembles](<https://www.youtube.com/watch?v=O-aDHBGMqXA>) · CampusX · 35:20
+  - Stacking and blending comparison
+  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
 Next in this module: [K-means](<machine-learning-025.md>)
 

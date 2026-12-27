@@ -8,21 +8,39 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "XGBoost Part 1 (of 4): Regression",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=OtD8wVaFm6E",
-      "duration_seconds": 1546,
-      "language": "en",
-      "purpose": "Primary explanation for XGBoost.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "title": "XGBoost For Classification | How XGBoost works on Classification Problems | CampusX",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=mELtxVUNNrw",
+      "duration_seconds": 2347,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "XGBoost classification intuition; use official XGBoost docs and the exercise for fitting and early stopping.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2019-12-16"
+      "evidence_url": "https://www.youtube.com/watch?v=mELtxVUNNrw",
+      "sections": [
+        "09:21 worked solution"
+      ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "XGBoost Part 1 (of 4): Regression",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=OtD8wVaFm6E",
+        "duration_seconds": 1546,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2019-12-16"
+      }
+    ],
     "readings": [
       {
         "title": "Introduction to boosted trees",
@@ -37,6 +55,15 @@
         "title": "Local synthetic or permitted public data",
         "type": "practice",
         "instructions": "If the task does not name data, generate 300 rows locally with seed 42 and a target appropriate to the task. Set aside the holdout before fitting any preprocessing; add missingness, groups or time order only if the task calls for it."
+      }
+    ],
+    "practice_exercises": [
+      {
+        "title": "Kaggle Learn: Exercise: XGBoost",
+        "url": "https://www.kaggle.com/code/alexisbcook/exercise-xgboost",
+        "verified": true,
+        "verification_date": "2026-12-27",
+        "verification_scope": "Exact Kaggle Learn exercise page title and URL verified; notebook execution and sign-in not tested."
       }
     ]
   },

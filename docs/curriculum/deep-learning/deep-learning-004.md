@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Loss Functions: What Are We Minimizing? — Practical PyTorch | 1.6](<https://www.youtube.com/watch?v=XAOZ78NXRyM>) · Glass Box Computing · 11:38
+  - Scope: Practical PyTorch MSE and cross-entropy, including correct logits. Compare their gradient norms in the existing experiment.
+
+## Optional alternatives
+
 - [Neural Networks Part 6: Cross Entropy](<https://www.youtube.com/watch?v=6ArSys5qHAU>) · StatQuest with Josh Starmer · 9:31
   - Scope: The video explains categorical cross-entropy; the PyTorch readings document the different inputs and targets each loss expects.
 

@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "The Normal Distribution, Clearly Explained!!!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=rzFX5NWojp0",
-      "duration_seconds": 312,
+      "title": "Tutorial 47- Bayes' Theorem| Conditional Probability- Machine Learning",
+      "creator": "Krish Naik",
+      "url": "https://www.youtube.com/watch?v=71oNiqPoKD8",
+      "duration_seconds": 662,
       "language": "en",
-      "purpose": "Primary explanation for Probability and statistics.",
-      "coverage_note": "Normal distributions as an anchor; use the readings and practice for conditional probability and sampling.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Conditional probability and Bayes’ theorem; use existing readings and the NumPy simulation for descriptive statistics.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2017-10-09"
+      "evidence_url": "https://www.youtube.com/watch?v=71oNiqPoKD8"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "The Normal Distribution, Clearly Explained!!!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=rzFX5NWojp0",
+        "duration_seconds": 312,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Normal distributions as an anchor; use the readings and practice for conditional probability and sampling.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2017-10-09"
+      }
+    ],
     "readings": [
       {
         "title": "Python descriptive statistics",

@@ -8,21 +8,50 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Naive Bayes, Clearly Explained!!!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=O2L2Uv9pdDA",
-      "duration_seconds": 912,
+      "title": "Tutorial 49- How To Apply Naive Bayes' Classifier On Text Data (NLP)- Machine Learning",
+      "creator": "Krish Naik",
+      "url": "https://www.youtube.com/watch?v=temQ8mHpe3k",
+      "duration_seconds": 790,
       "language": "en",
-      "purpose": "Primary explanation for Naive Bayes.",
-      "coverage_note": "Creator-index verification; playback not tested.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Multinomial Naive Bayes applied to text; use sklearn documentation for the Gaussian variant.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2020-06-03"
+      "evidence_url": "https://www.youtube.com/watch?v=temQ8mHpe3k"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Tutorial 48- Naive Bayes' Classifier Indepth Intuition-  Machine Learning",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=jS1CKhALUBQ",
+        "duration_seconds": 954,
+        "language": "en",
+        "purpose": "Optional supplemental explanation.",
+        "coverage_note": "Optional general Naive Bayes intuition.",
+        "verified": true,
+        "verification_date": "2026-12-27",
+        "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=jS1CKhALUBQ"
+      },
+      {
+        "title": "Naive Bayes, Clearly Explained!!!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=O2L2Uv9pdDA",
+        "duration_seconds": 912,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Creator-index verification; playback not tested.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2020-06-03"
+      }
+    ],
     "readings": [
       {
         "title": "Naive Bayes",

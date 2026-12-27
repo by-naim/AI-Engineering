@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Naive Bayes](<machine-learnin
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Support Vector Machines Part 1 (of 3): Main Ideas!!!](<https://www.youtube.com/watch?v=efR1C6CvhmE>) · StatQuest with Josh Starmer · 20:32
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Support vector machines](<https://scikit-learn.org/stable/modules/svm.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Support vector machines](<https://scikit-learn.org/stable/modules/svm.html>)
+
+## Primary video
+
+- [SVM Kernal- Polynomial And RBF Implementation Using Sklearn- Machine Learning](<https://www.youtube.com/watch?v=dl_ZsuHSIFE>) · Krish Naik · 14:40
+  - Scope: Hands-on SVM kernels, including polynomial and RBF; compare linear and RBF on two moons.
+
+## Optional alternatives
+
+- [Support Vector Machines Part 1 (of 3): Main Ideas!!!](<https://www.youtube.com/watch?v=efR1C6CvhmE>) · StatQuest with Josh Starmer · 20:32
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Decision trees](<machine-learning-017.md>)
 

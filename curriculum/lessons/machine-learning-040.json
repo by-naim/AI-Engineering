@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "ROC and AUC, Clearly Explained!",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=4jRBRDbJemM",
-      "duration_seconds": 977,
+      "title": "Probability Calibration for Classification (Platt, isotonic, logistic and beta)",
+      "creator": "CanConTech",
+      "url": "https://www.youtube.com/watch?v=O5undKIazqs",
+      "duration_seconds": 1282,
       "language": "en",
-      "purpose": "Primary explanation for Calibration and threshold selection.",
-      "coverage_note": "Explains thresholds and ROC tradeoffs, not probability calibration; use the reading for calibration.",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Classifier probability calibration methods; tune threshold separately on validation data.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2019-07-11"
+      "evidence_url": "https://www.youtube.com/watch?v=O5undKIazqs"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "ROC and AUC, Clearly Explained!",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=4jRBRDbJemM",
+        "duration_seconds": 977,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Explains thresholds and ROC tradeoffs, not probability calibration; use the reading for calibration.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2019-07-11"
+      }
+    ],
     "readings": [
       {
         "title": "Probability calibration",

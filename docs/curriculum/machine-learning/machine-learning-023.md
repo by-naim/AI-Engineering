@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [XGBoost](<machine-learning-02
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [CatBoost Part 2: Building and Using Trees](<https://www.youtube.com/watch?v=3Bg2XRFOTzg>) · StatQuest with Josh Starmer · 16:16
-  - Scope: Covers CatBoost, not LightGBM; use the lesson reading to compare LightGBM.
-
-## Official documentation
-
-- [LightGBM features](<https://lightgbm.readthedocs.io/en/latest/Features.html>)
-- [How training is performed in CatBoost](<https://catboost.ai/docs/en/concepts/algorithm-main-stages>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,22 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [LightGBM features](<https://lightgbm.readthedocs.io/en/latest/Features.html>)
+- [How training is performed in CatBoost](<https://catboost.ai/docs/en/concepts/algorithm-main-stages>)
+
+## Primary video
+
+- [Introduction to XGBOOST | Machine Learning | CampusX](<https://www.youtube.com/watch?v=C6aDw4y8qJ0>) · CampusX · 79:36
+  - 01:17:13 LightGBM; 01:18:30 CatBoost (until the end)
+  - Scope: Only the final LightGBM and CatBoost chapters are relevant. Use the official library docs for implementation, not the full XGBoost lecture.
+
+## Optional alternatives
+
+- [CatBoost Part 2: Building and Using Trees](<https://www.youtube.com/watch?v=3Bg2XRFOTzg>) · StatQuest with Josh Starmer · 16:16
+  - Scope: Covers CatBoost, not LightGBM; use the lesson reading to compare LightGBM.
 
 Next in this module: [Stacking](<machine-learning-024.md>)
 

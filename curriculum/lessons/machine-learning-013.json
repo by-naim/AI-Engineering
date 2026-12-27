@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "Machine Learning Fundamentals: The Confusion Matrix",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
-      "duration_seconds": 432,
-      "language": "en",
-      "purpose": "Primary explanation for Classification metrics.",
-      "coverage_note": "Start with confusion-matrix counts; other classification metrics are covered in the lesson reading.",
+      "title": "Classification Metrics in Machine Learning",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=eK-mHaZOV08",
+      "duration_seconds": 870,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Classification metric foundations; calculate F1, ROC-AUC and PR-AUC independently.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2018-10-29"
+      "evidence_url": "https://www.youtube.com/watch?v=eK-mHaZOV08"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Machine Learning Fundamentals: The Confusion Matrix",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+        "duration_seconds": 432,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Start with confusion-matrix counts; other classification metrics are covered in the lesson reading.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2018-10-29"
+      }
+    ],
     "readings": [
       {
         "title": "Classification metrics",

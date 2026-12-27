@@ -29,6 +29,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Primary video
 
+- [Backpropagation calculus | Deep Learning Chapter 4](<https://www.youtube.com/watch?v=tIeHLnjs5U8>) · 3Blue1Brown · 10:17
+  - Scope: Chain rule and backpropagation derivatives; derive and implement the tiny MLP gradients.
+
+## Optional alternatives
+
 - [Neural Networks Pt. 2: Backpropagation Main Ideas](<https://www.youtube.com/watch?v=IN2XmBhILt4>) · StatQuest with Josh Starmer · 17:33
   - Scope: Introduces chain-rule intuition before tensor implementations.
 

@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Cross-validation](<machine-le
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Time Series Forecasting with XGBoost - Advanced Methods](<https://www.youtube.com/watch?v=z3ZnOW-S550>) · Rob Mulla · 22:01
-  - 04:25 time-series cross-validation; 13:15 fold-based training
-  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
-
-## Official documentation
-
-- [Cross-validation of time series data](<https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-of-time-series-data>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,16 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Cross-validation of time series data](<https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-of-time-series-data>)
+
+## Primary video
+
+- [Time Series Forecasting with XGBoost - Advanced Methods](<https://www.youtube.com/watch?v=z3ZnOW-S550>) · Rob Mulla · 22:01
+  - 04:25 time-series cross-validation; 13:15 fold-based training
+  - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
 Next in this module: [Hyperparameter tuning](<machine-learning-031.md>)
 

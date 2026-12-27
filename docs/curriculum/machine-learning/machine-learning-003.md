@@ -27,16 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Train validation test splits 
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Handling missing data | Numerical Data | Simple Imputer](<https://www.youtube.com/watch?v=mCL2xLBDw8M>) · CampusX · 31:21
-  - 03:33 mean/median imputation; 17:15 scikit-learn imputation
-  - Scope: Outlier handling is not covered.
-
-## Official documentation
-
-- [Imputation of missing values](<https://scikit-learn.org/stable/modules/impute.html>)
-- [Novelty and outlier detection](<https://scikit-learn.org/stable/modules/outlier_detection.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -46,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Inject missing values and outliers; compare median imputation and robust preprocessing
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Missing Values](<https://www.kaggle.com/code/alexisbcook/exercise-missing-values>)
 
 ## Acceptance criteria
 
@@ -63,6 +58,17 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Imputation of missing values](<https://scikit-learn.org/stable/modules/impute.html>)
+- [Novelty and outlier detection](<https://scikit-learn.org/stable/modules/outlier_detection.html>)
+
+## Primary video
+
+- [Handling missing data | Numerical Data | Simple Imputer](<https://www.youtube.com/watch?v=mCL2xLBDw8M>) · CampusX · 31:21
+  - 03:33 mean/median imputation; 17:15 scikit-learn imputation
+  - Scope: Outlier handling is not covered.
 
 Next in this module: [Categorical encoding](<machine-learning-004.md>)
 

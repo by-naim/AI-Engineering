@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Calibration and threshold sel
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Machine Learning Fundamentals: Bias and Variance](<https://www.youtube.com/watch?v=EuBBz3bI-aA>) · StatQuest with Josh Starmer · 6:36
-  - Scope: Explains bias and variance; use the exercise for hands-on error analysis.
-
-## Official documentation
-
-- [Overfitting and generalization](<https://developers.google.com/machine-learning/crash-course/overfitting/overfitting>)
-- [Learning curves](<https://scikit-learn.org/stable/modules/learning_curve.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -62,6 +54,21 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Overfitting and generalization](<https://developers.google.com/machine-learning/crash-course/overfitting/overfitting>)
+- [Learning curves](<https://scikit-learn.org/stable/modules/learning_curve.html>)
+
+## Primary video
+
+- [Carrying Out Error Analysis (C3W2L01)](<https://www.youtube.com/watch?v=JoAxZsdw_3w>) · DeepLearningAI · 10:32
+  - Scope: Andrew Ng’s error analysis workflow; inspect failure types and compare error counts by subgroup.
+
+## Optional alternatives
+
+- [Machine Learning Fundamentals: Bias and Variance](<https://www.youtube.com/watch?v=EuBBz3bI-aA>) · StatQuest with Josh Starmer · 6:36
+  - Scope: Explains bias and variance; use the exercise for hands-on error analysis.
 
 Next in this module: [Dataset shift and robustness](<machine-learning-041.md>)
 

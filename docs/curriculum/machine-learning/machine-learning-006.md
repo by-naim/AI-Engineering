@@ -27,15 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Feature scaling](<machine-lea
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [StatQuest: Decision Trees, Part 2 - Feature Selection and Missing Data](<https://www.youtube.com/watch?v=wpNl-JwwplA>) · StatQuest with Josh Starmer · 5:16
-  - Scope: Feature-selection example is specific to trees; compare general-purpose selectors using the lesson exercise.
-
-## Official documentation
-
-- [Preprocessing data](<https://scikit-learn.org/stable/modules/preprocessing.html>)
-- [Feature selection](<https://scikit-learn.org/stable/modules/feature_selection.html>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -45,6 +37,10 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Compare feature selection inside cross-validation with a baseline
 - Record reproducible results, one failure case and a justified improvement.
+
+## Optional practice exercises
+
+- [Kaggle Learn: Exercise: Permutation Importance](<https://www.kaggle.com/code/dansbecker/exercise-permutation-importance>)
 
 ## Acceptance criteria
 
@@ -62,6 +58,23 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Preprocessing data](<https://scikit-learn.org/stable/modules/preprocessing.html>)
+- [Feature selection](<https://scikit-learn.org/stable/modules/feature_selection.html>)
+
+## Primary video
+
+- [Feature Importance using Random Forest and Decision Trees | How is Feature Importance calculated](<https://www.youtube.com/watch?v=R47JAob1xBY>) · CampusX · 27:19
+  - Scope: Feature importance for tree models; compare selection inside cross-validation with the baseline.
+
+## Optional alternatives
+
+- [What is Feature Engineering | Day 23 | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=sluoVhT0ehg>) · CampusX · 24:51
+  - Scope: Optional orientation to feature construction, selection and extraction.
+- [StatQuest: Decision Trees, Part 2 - Feature Selection and Missing Data](<https://www.youtube.com/watch?v=wpNl-JwwplA>) · StatQuest with Josh Starmer · 5:16
+  - Scope: Feature-selection example is specific to trees; compare general-purpose selectors using the lesson exercise.
 
 Next in this module: [Linear regression](<machine-learning-008.md>)
 

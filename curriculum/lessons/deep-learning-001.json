@@ -8,21 +8,36 @@
   ],
   "resources": {
     "primary_video": {
-      "title": "The Essential Main Ideas of Neural Networks",
-      "creator": "StatQuest with Josh Starmer",
-      "url": "https://www.youtube.com/watch?v=CqOfi41LfDw",
-      "duration_seconds": 1134,
-      "language": "en",
-      "purpose": "Primary explanation for Neural network fundamentals.",
-      "coverage_note": "Conceptual introduction; use the lesson exercise for implementation.",
+      "title": "Forward Propagation | How a neural network predicts output?",
+      "creator": "CampusX",
+      "url": "https://www.youtube.com/watch?v=7MuiScUkboE",
+      "duration_seconds": 931,
+      "language": "hi",
+      "purpose": "Primary video reference, only if needed.",
+      "coverage_note": "Forward propagation; independently implement the two-layer NumPy MLP.",
       "verified": true,
-      "verification_date": "2026-12-19",
-      "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+      "verification_date": "2026-12-27",
+      "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
       "playback_verified": false,
-      "evidence_url": "https://statquest.org/video_index",
-      "publication_date": "2020-08-30"
+      "evidence_url": "https://www.youtube.com/watch?v=7MuiScUkboE"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "The Essential Main Ideas of Neural Networks",
+        "creator": "StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=CqOfi41LfDw",
+        "duration_seconds": 1134,
+        "language": "en",
+        "purpose": "Optional conceptual reference (not required for completion).",
+        "coverage_note": "Conceptual introduction; use the lesson exercise for implementation.",
+        "verified": true,
+        "verification_date": "2026-12-19",
+        "verification_scope": "Original YouTube title and channel metadata checked; topic scope checked against the selected resource. Playback was not tested.",
+        "playback_verified": false,
+        "evidence_url": "https://statquest.org/video_index",
+        "publication_date": "2020-08-30"
+      }
+    ],
     "readings": [
       {
         "title": "What is torch.nn really?",

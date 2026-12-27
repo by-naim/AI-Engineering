@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Classification metrics](<mach
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [StatQuest: K-nearest neighbors, Clearly Explained](<https://www.youtube.com/watch?v=HVXime0nQeI>) · StatQuest with Josh Starmer · 5:30
-  - Scope: Creator-index verification; playback not tested.
-
-## Official documentation
-
-- [Nearest neighbors classification](<https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Nearest neighbors classification](<https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification>)
+
+## Primary video
+
+- [K Nearest Neighbour Easily Explained with Implementation](<https://www.youtube.com/watch?v=wTF6vzS9fy4>) · Krish Naik · 18:02
+  - Scope: KNN implementation; run a scaled sklearn pipeline and compare neighbors.
+
+## Optional alternatives
+
+- [StatQuest: K-nearest neighbors, Clearly Explained](<https://www.youtube.com/watch?v=HVXime0nQeI>) · StatQuest with Josh Starmer · 5:30
+  - Scope: Creator-index verification; playback not tested.
 
 Next in this module: [Naive Bayes](<machine-learning-015.md>)
 

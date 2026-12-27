@@ -4,7 +4,7 @@ from datetime import datetime
 from automation.assessment import format_question, grade, hint, questions
 from automation.heatmap import format_heatmap
 from automation.lessons import MODE_LABELS, lesson_url
-from automation.telegram_delivery import format_lesson
+from automation.telegram_delivery import format_lesson, format_video
 from automation.bot_i18n import PAIRS_BN, MODE_BN, LABELS_BN, error_bn, priority_bn
 from automation.telegram_commands import help_text
 from automation.notifications import DHAKA, LABELS, Preferences
@@ -345,15 +345,32 @@ class Bot:
         if cmd == "/github":
             return url
         if cmd == "/resources":
-            videos = [res["primary_video"], *res["alternative_videos"]]
-            return self._bullets(f"{r['title']}: {r['url']}" for r in videos + res["readings"])
+            blocks = [self._ui("Try /practice first. Video is optional; skip it if you understand and can code the concept.",
+                               "আগে /practice করো। ভিডিও ঐচ্ছিক; ধারণাটি বুঝে কোড করতে পারলে বাদ দাও।")]
+            for label, entries in (
+                (self._ui("Readings and documentation", "পড়ার উপকরণ ও documentation"), res["readings"]),
+                (self._ui("Primary video (optional)", "মূল ভিডিও (ঐচ্ছিক)"), [res["primary_video"]]),
+                (self._ui("Optional alternatives", "ঐচ্ছিক বিকল্প ভিডিও"), res["alternative_videos"]),
+                (self._ui("Optional practice exercises", "ঐচ্ছিক অতিরিক্ত অনুশীলন"), res.get("practice_exercises", [])),
+            ):
+                if entries:
+                    blocks.append(label + "\n" + self._bullets(
+                        format_video(r, self.lang) if "creator" in r else f"{r['title']}: {r['url']}"
+                        for r in entries))
+            return "\n\n".join(blocks)
         if cmd == "/dataset":
             return self._bullets(f"{r['title']}: {r.get('url') or r.get('instructions')}" for r in res["datasets"])
         if cmd == "/practice":
-            return (self._ui("Implementation", "কোডিং অনুশীলন") + "\n" +
-                    self._bullets(current["practice"]["tasks"]) + "\n\n" +
-                    self._ui("Acceptance criteria", "কাজ যাচাইয়ের শর্ত") + "\n" +
-                    self._bullets(current["practice"]["acceptance_criteria"]))
+            blocks = [self._ui("Implementation", "কোডিং অনুশীলন") + "\n" +
+                      self._bullets(current["practice"]["tasks"]),
+                      self._ui("Acceptance criteria", "কাজ যাচাইয়ের শর্ত") + "\n" +
+                      self._bullets(current["practice"]["acceptance_criteria"])]
+            if res.get("practice_exercises"):
+                blocks.append(self._ui("Optional practice exercises", "ঐচ্ছিক অতিরিক্ত অনুশীলন") + "\n" +
+                              self._bullets(f"{r['title']}: {r['url']}" for r in res["practice_exercises"]))
+            blocks.append(self._ui("Try independently before opening /resources. Watching videos is not required.",
+                                   "নিজে চেষ্টা করে তারপর /resources দেখো। ভিডিও দেখা বাধ্যতামূলক নয়।"))
+            return "\n\n".join(blocks)
         if cmd == "/interview":
             return self._bullets(current["assessment"]["interview"])
         if cmd == "/quiz":

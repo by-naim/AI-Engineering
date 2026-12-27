@@ -27,14 +27,7 @@ No formal prerequisite listed. Suggested warm-up: [Logistic regression](<machine
 
 No separate math notes listed; follow the lesson resources where applicable.
 
-## Primary video
-
-- [Machine Learning Fundamentals: The Confusion Matrix](<https://www.youtube.com/watch?v=Kdsp6soqA7o>) · StatQuest with Josh Starmer · 7:12
-  - Scope: Start with confusion-matrix counts; other classification metrics are covered in the lesson reading.
-
-## Official documentation
-
-- [Classification metrics](<https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics>)
+**Practice first.** Attempt the concept questions and the core implementation without a tutorial. Use official documentation to unblock yourself; watch the primary video only if needed. Optional exercises and conceptual videos are not completion requirements.
 
 ## Practice data
 
@@ -61,6 +54,20 @@ No separate math notes listed; follow the lesson resources where applicable.
 ## Independent coding challenges
 
 - Repeat the core implementation without copying a tutorial; add a relevant edge-case test.
+
+## Official documentation
+
+- [Classification metrics](<https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics>)
+
+## Primary video
+
+- [Classification Metrics in Machine Learning](<https://www.youtube.com/watch?v=eK-mHaZOV08>) · CampusX · 14:30
+  - Scope: Classification metric foundations; calculate F1, ROC-AUC and PR-AUC independently.
+
+## Optional alternatives
+
+- [Machine Learning Fundamentals: The Confusion Matrix](<https://www.youtube.com/watch?v=Kdsp6soqA7o>) · StatQuest with Josh Starmer · 7:12
+  - Scope: Start with confusion-matrix counts; other classification metrics are covered in the lesson reading.
 
 Next in this module: [K-nearest neighbors](<machine-learning-014.md>)
 

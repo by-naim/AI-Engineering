@@ -39,4 +39,4 @@ Only explicitly approved aggregates are published. The Telegram `/heatmap` comma
 
 ## Status
 
-The personal assistant is implemented for a local runtime and validated with mocked services. Telegram polling and daily delivery are not running, and Google Calendar writes require separate opt-in. The activity site is deployed by GitHub Pages when enabled. No repository-wide license has been selected; third-party datasets retain their original terms.
+The personal assistant is implemented for a local runtime and validated with mocked services. The optional personal learning coach provides scheduled check-ins, read-only GitHub practice evidence, and topic checklists. Live hosting requires the existing worker to run the updated code; Google Calendar writes still require separate opt-in. The activity site is deployed by GitHub Pages when enabled. No repository-wide license has been selected; third-party datasets retain their original terms.

@@ -98,6 +98,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertRegex(client.messages[0][1], BENGALI)
         before = len(client.messages)
         self.prefs.set_language("en")
+        self.prefs.set_coach(False)
         self.assertEqual(send_evening(self.db, evening, lambda: (client, 42)), "delivered")
         self.assertNotRegex(client.messages[-1][1], BENGALI)
         self.assertEqual(send_evening(self.db, evening, lambda: (client, 42)), "delivered")

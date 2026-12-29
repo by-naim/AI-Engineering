@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 from automation.assistant import telegram_from_env
+from automation.coach_messages import coach_enabled
 from automation.engine import Engine
 from automation.lessons import load_modules
 from automation.notifications import DHAKA, Preferences
@@ -18,6 +19,8 @@ def send_evening(db, now, client_factory=telegram_from_env):
         raise SystemExit("Persistent SQLite file is unavailable")
     engine = Engine(db, load_modules())
     prefs = Preferences(engine)
+    if coach_enabled(prefs):
+        return "skipped: coach uses 21:00 instead of legacy 19:00"
     rules = prefs.get()
     if rules["mode"] != "scheduled" or rules["local_time"] != "07:00" or prefs.blocked(local, rules):
         return "skipped by reminder settings"

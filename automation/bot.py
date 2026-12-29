@@ -1,6 +1,8 @@
 """Single-learner Telegram controller; use only in the configured private DM."""
 from datetime import datetime
 
+from automation.github_coach import GitHubCoach
+from automation.coach_messages import event_report, navigation_note, overview_text, related_text, topic_report, tracking_status
 from automation.assessment import format_question, grade, hint, questions
 from automation.heatmap import format_heatmap
 from automation.lessons import MODE_LABELS, lesson_url
@@ -24,13 +26,14 @@ def plain_pairs(data):
 
 
 class Bot:
-    def __init__(self, engine, modules, chat_id, ref, *, preferences=None, now=None):
+    def __init__(self, engine, modules, chat_id, ref, *, preferences=None, now=None, coach=None):
         self.engine = engine
         self.modules = modules
         self.chat_id = int(chat_id)
         self.ref = ref
         self.preferences = preferences or Preferences(engine)
         self.now = now or (lambda: datetime.now(DHAKA))
+        self.coach = coach or GitHubCoach(engine, modules)
         self.quiz = None
         self.quiz_index = 0
         self.responses = {}
@@ -90,7 +93,13 @@ class Bot:
                 ]
             else:
                 lines.append("Weekly intention: " + str(intention or "off") + " (optional)")
+            lines.append(self._ui("Coach: " + ("on" if prefs.coach_enabled() else "off") + " · /settings coach on|off",
+                                  "শেখার Coach: " + ("চালু" if prefs.coach_enabled() else "বন্ধ") + " · /settings coach on|off"))
             return "\n".join(lines)
+        if len(words) == 2 and words[0] == "coach" and words[1] in ("on", "off"):
+            prefs.set_coach(words[1] == "on")
+            return self._ui("Coach enabled for 07:00 scheduled mode: 07:00, 12:00, 17:00, 21:00. Practice changes may prompt a separate update every 30 minutes in daytime." if prefs.coach_enabled() else "Coach automatic checks off. Existing reminder mode is preserved.",
+                            "Coach চালু: 07:00 scheduled মোডে সকাল ৭টা, দুপুর ১২টা, বিকেল ৫টা ও রাত ৯টায় reminder। দিনের বেলায় নতুন practice push-এর জন্য প্রতি ৩০ মিনিটে check।" if prefs.coach_enabled() else "Coach-এর স্বয়ংক্রিয় check বন্ধ। আগের reminder মোড ঠিক আছে।")
         if words[0] in LABELS and len(words) <= 2:
             prefs.set_mode(words[0], words[1] if len(words) == 2 else None)
             return self._ui(f"Notifications set to {self._notification(words[0])}. This doesn't change your topic.", f"নোটিফিকেশন মোড: {self._notification(words[0])}। তোমার বর্তমান টপিক বদলায়নি।")
@@ -221,12 +230,17 @@ class Bot:
         if cmd == "/search":
             return self._search(arg)
         if cmd == "/goto":
-            return self._navigation_result(e.goto_topic(arg.casefold()))
+            lesson = e.goto_topic(arg.casefold())
+            note = navigation_note(self.coach, current, lesson, self.lang)
+            return self._navigation_result(lesson) + ("\n\n" + note if note else "")
         if cmd == "/back":
             if arg:
                 return self._ui("Use /back without arguments.", "শুধু /back লিখো।")
             lesson = e.back_topic()
-            return self._navigation_result(lesson) if lesson else self._ui("No previous topic in navigation history.", "ফিরে যাওয়ার মতো আগের টপিক নেই।")
+            if not lesson:
+                return self._ui("No previous topic in navigation history.", "ফিরে যাওয়ার মতো আগের টপিক নেই।")
+            note = navigation_note(self.coach, current, lesson, self.lang)
+            return self._navigation_result(lesson) + ("\n\n" + note if note else "")
         if cmd == "/heatmap":
             if not arg:
                 return format_heatmap(e.activity_heatmap(), lang=self.lang)
@@ -258,13 +272,34 @@ class Bot:
             return self._ui(f"Reminders snoozed until {until:%d %b %H:%M} Asia/Dhaka. Your topic stays the same.", f"রিমাইন্ডার {until:%d %b %H:%M} (ঢাকা সময়) পর্যন্ত বন্ধ থাকবে। টপিক বদলায়নি।")
         if cmd == "/defer":
             lesson = e.defer_current()
-            return self._ui(f"Set aside {lesson['title']}. Use /return when you'd like to pick it back up.", f"পরে পড়ার জন্য রাখা হলো: {lesson['title']}। আবার শুরু করতে /return লিখো।")
+            return self._ui(f"Set aside {lesson['title']}. Use /return when you'd like to pick it back up.", f"পরে পড়ার জন্য রাখা হলো: {lesson['title']}। আবার শুরু করতে /return লিখো।") + "\n\n" + topic_report(self.coach, lesson["topic_id"], self.lang, compact=True)
         if cmd == "/return":
             if arg == "list":
                 return self._ui("Set-aside topics (no deadlines)", "পরে পড়ার টপিক (ডেডলাইন নেই)") + "\n" + self._bullets(
                     f"{lesson['topic_id']} · {lesson['title']}" for lesson in e.deferred())
             lesson = e.resume_topic(arg or None)
-            return self._ui(f"Active topic: {lesson['title']}.", f"বর্তমান টপিক: {lesson['title']}।") if lesson else self._ui("No topic is active. Use /today to check.", "বর্তমানে কোনো টপিক চালু নেই। দেখতে /today লিখো।")
+            if not lesson:
+                return self._ui("No topic is active. Use /today to check.", "বর্তমানে কোনো টপিক চালু নেই। দেখতে /today লিখো।")
+            note = navigation_note(self.coach, current, lesson, self.lang)
+            return self._ui(f"Active topic: {lesson['title']}.", f"বর্তমান টপিক: {lesson['title']}।") + ("\n\n" + note if note else "")
+        if cmd == "/tracking":
+            if arg == "reset":
+                self.coach.reset_baseline()
+                return self._ui("Baseline reset requested. Existing evidence remains; intervening commits will not be imported.", "নতুন baseline-এর অনুরোধ সেভ হয়েছে; আগের evidence থাকবে, মাঝের commit যাচাই হবে না।")
+            if arg == "check":
+                self.coach.scan(now=self.now())
+            elif arg:
+                return self._ui("Use /tracking, /tracking check or /tracking reset.", "/tracking, /tracking check বা /tracking reset লিখো।")
+            result = tracking_status(self.coach, self.lang)
+            pending, _ = event_report(self.coach, self.coach.pending_events(), self.lang)
+            if pending:
+                result += "\n\n" + pending
+            return result + ("\n\n" + topic_report(self.coach, current["topic_id"], self.lang, compact=True) if current else "")
+        if cmd == "/checklist":
+            tid = arg or (current["topic_id"] if current else "")
+            if tid not in self.coach.lessons:
+                return self._ui("Use /checklist TOPIC_ID.", "/checklist TOPIC_ID লিখো।")
+            return topic_report(self.coach, tid, self.lang)
         if cmd == "/roadmap":
             return self._ui("Curriculum", "কারিকুলাম") + "\n" + "\n".join(f"• {m.replace('-', ' ').title()}: {len(rows)}" for m, rows in self.modules)
         if cmd == "/progress":
@@ -274,14 +309,14 @@ class Bot:
                         for key, value in data.items() if key in PAIRS_BN]
                 rows.append(f"বর্তমান টপিক: {current['topic_id']} · {current['title']}" if current else
                             "পরে রাখা টপিক ধরতে /return লিখো।" if e.deferred() else "কারিকুলামের সব টপিক শেষ।")
-                return "\n".join(rows)
+                return "\n".join(rows) + "\n" + overview_text(self.coach, self.lang, self.now().astimezone(DHAKA).date())
             return plain_pairs({key: value for key, value in data.items() if key in {"mode", "paused", "total", "completed"}}) + (
                 f"\nCurrent: {current['topic_id']} · {current['title']}" if current else ("\nNo active topic. Use /return to pick up a topic you set aside."
-                                 if e.deferred() else "\nAll curriculum topics completed."))
+                                 if e.deferred() else "\nAll curriculum topics completed.")) + "\n" + overview_text(self.coach, self.lang, self.now().astimezone(DHAKA).date())
         if cmd == "/report":
             r = e.weekly()
             if self.lang == "bn":
-                return self._report_bn(r, current)
+                return self._report_bn(r, current) + "\n" + overview_text(self.coach, self.lang, self.now().astimezone(DHAKA).date())
             lines = [f"Weekly learning · {r['start']} to {r['end']}",
                      f"Completed: {len(r['completed'])} · Practice: {len(r['practices'])} "
                      f"· Revisions: {len(r['revision_results'])}",
@@ -303,7 +338,7 @@ class Bot:
                 lines.append(f"Revisions passed: {passed}; retry: {len(r['revision_results']) - passed}.")
             if r.get("weekly_intention") is not None:
                 lines.append(f"Optional intention: {r['weekly_intention']} study sessions this week.")
-            return "\n".join([*lines, r["priority"]])
+            return "\n".join([*lines, r["priority"], overview_text(self.coach, self.lang, self.now().astimezone(DHAKA).date())])
         if cmd == "/revision":
             due = e.due()
             if self.lang == "bn" and due:
@@ -399,7 +434,7 @@ class Bot:
             return verdict + explanation + "\n\n" + self._show_quiz_item()
         if cmd == "/practiced":
             e.confirm_practice(arg or None)
-            return self._ui("Practice confirmed by you. Use /next after assessment.", "অনুশীলন শেষ বলে নিশ্চিত করেছ। যাচাই শেষে /next লিখো।")
+            return self._ui("Practice confirmed by you.", "অনুশীলন শেষ বলে নিশ্চিত করেছ।") + "\n" + topic_report(self.coach, tid, self.lang, compact=True)
         if cmd == "/assessed":
             if arg.lower() != "yes" or not self._load_quiz(current) or self.quiz_index != len(self.quiz or ()):
                 return self._ui("Finish /quiz and review your work, then use /assessed yes.", "/quiz শেষ করে কাজ যাচাই করো, তারপর /assessed yes লিখো।")
@@ -407,7 +442,7 @@ class Bot:
                 e.confirm_assessment(self.responses)
             except ValueError as exc:
                 return self._ui(f"{exc} Use /quiz reset for another attempt.", f"{error_bn(str(exc))} আবার চেষ্টা করতে /quiz reset লিখো।")
-            return self._ui("Assessment recorded. /next checks the completion requirements.", "যাচাই সেভ হয়েছে। /next দিলে টপিক শেষ করার শর্তগুলো দেখা হবে।")
+            return self._ui("Assessment recorded. /next checks the completion requirements.", "যাচাই সেভ হয়েছে। /next দিলে টপিক শেষ করার শর্তগুলো দেখা হবে।") + "\n" + topic_report(self.coach, tid, self.lang, compact=True)
         if cmd in {"/done", "/next"}:
             finished = e.complete()
             self.preferences.clear_quiz(finished)
@@ -415,6 +450,8 @@ class Bot:
             self.quiz_topic = None
             self.responses = {}
             nxt = e.current()
-            return self._ui(f"Completed {finished['title']}. ", f"শেষ করেছ: {finished['title']}। ") + (self._ui(f"Next: {nxt['title']}.", f"পরের টপিক: {nxt['title']}।") if nxt else (self._ui("No active topic. Use /return to pick up a topic you set aside.", "বর্তমানে কোনো টপিক চালু নেই। পরে রাখা টপিক ধরতে /return লিখো।")
+            message = self._ui(f"Completed {finished['title']}. ", f"শেষ করেছ: {finished['title']}। ") + (self._ui(f"Next: {nxt['title']}.", f"পরের টপিক: {nxt['title']}।") if nxt else (self._ui("No active topic. Use /return to pick up a topic you set aside.", "বর্তমানে কোনো টপিক চালু নেই। পরে রাখা টপিক ধরতে /return লিখো।")
                                                                      if e.deferred() else self._ui("All topics complete.", "সব টপিক শেষ।")))
+            related = related_text(self.coach, finished["topic_id"], self.lang)
+            return message + ("\n" + related if related else "") + self._ui("\nOptional review: /revision.", "\nঝালিয়ে নিতে /revision।")
         return self._ui("Unknown command. Use /help.", "কমান্ডটি চেনা যায়নি। /help লিখো।")

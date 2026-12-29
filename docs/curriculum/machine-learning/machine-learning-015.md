@@ -66,8 +66,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
-- [Tutorial 48- Naive Bayes' Classifier Indepth Intuition-  Machine Learning](<https://www.youtube.com/watch?v=jS1CKhALUBQ>) · Krish Naik · 15:54
-  - Scope: Optional general Naive Bayes intuition.
+- [How to implement Naive Bayes from scratch with Python](<https://www.youtube.com/watch?v=TLInuAorxqE>) · AssemblyAI · Runtime not confirmed
+  - Scope: NumPy implementation for understanding the algorithm; use the main text-classification exercise for applied practice.
 - [Naive Bayes, Clearly Explained!!!](<https://www.youtube.com/watch?v=O2L2Uv9pdDA>) · StatQuest with Josh Starmer · 15:12
   - Scope: Creator-index verification; playback not tested.
 

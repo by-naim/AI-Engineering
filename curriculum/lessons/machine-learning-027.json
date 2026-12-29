@@ -26,6 +26,20 @@
     },
     "alternative_videos": [
       {
+        "title": "DBSCAN Clustering Easily Explained with Implementation",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=C3r7tGRe2eI",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Density-based clustering implementation; vary eps and min_samples independently.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=C3r7tGRe2eI"
+      },
+      {
         "title": "Clustering with DBSCAN, Clearly Explained!!!",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=RDZUdRSDOok",

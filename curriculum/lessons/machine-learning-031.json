@@ -25,7 +25,22 @@
         "GridSearchCV and RandomizedSearchCV code example"
       ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "RandomizedSearchCV- Select the best hyperparameter for any Classification Model",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=c_6cJSTuUBY",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "RandomizedSearchCV practice; keep the test set untouched during tuning.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=c_6cJSTuUBY"
+      }
+    ],
     "readings": [
       {
         "title": "Tuning estimator hyperparameters",

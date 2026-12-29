@@ -51,9 +51,11 @@ delivery is off until you explicitly set a mode in your private Telegram chat:
 | `/settings scheduled HH:MM` | At most one delivery of the current lesson that local day. |
 
 Times are in Asia/Dhaka. Only the current day's 30-minute delivery window is
-eligible; there is no catch-up after sleep or downtime. No response is required
-to stop follow-ups: there are none. One runtime and a persistent disk are
-required. `/rest` silences the current local day, `/snooze 2h` silences a
+eligible; there is no catch-up after sleep or downtime. In the personal
+07:00 scheduled mode, the running poller also offers one short optional
+13:00–13:29 coding check-in. The existing separate evening hook may send a
+19:00 check-in. Neither requires a reply. One runtime and a persistent disk
+are required. `/rest` silences the current local day, `/snooze 2h` silences a
 bounded interval, `/pause` silences indefinitely, and `/resume` clears
 suppression without changing the active topic, quiz, or chosen mode.
 `/today` still works while reminders are suppressed. A queued pause, rest,
@@ -111,7 +113,18 @@ hook, it can invoke
 `python3 -m automation.evening_followup --db /data/storage/progress.sqlite3`
 instead of the old English-only hook. This preserves its existing ledger
 key and respects the existing morning, pause, rest, snooze and revision
-preferences. Do not add a second host scheduled command to replace the old one.
+preferences. The evening prompt rotates by weekday between recall, coding,
+debugging, interview, evaluation and reflection. The 13:00 optional check-in is
+handled by the poller, not a new host cron. Both use date-and-slot delivery
+ledgers and honor pause/rest/snooze; no missed reminder is backfilled.
+Do not add a second host scheduled command to replace the old one.
+
+Every Machine Learning lesson includes a separately sourced optional video
+reference in addition to its existing primary resource. StatQuest is retained
+as an optional conceptual alternative where available, never a requirement.
+The new references use publicly indexed title/channel/description evidence;
+playback, exact duration and spoken language were not independently tested.
+Current official documentation remains authoritative for APIs.
 
 ## Direct topic navigation
 

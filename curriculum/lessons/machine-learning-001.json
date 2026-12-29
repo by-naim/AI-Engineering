@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "What is Machine Learning in Data Science- Machine Learning Tutorial with Python and R-Part 1",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=EqRsD3gqeCo",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Introductory learning types and supervised learning.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=EqRsD3gqeCo"
+      },
+      {
         "title": "A Gentle Introduction to Machine Learning",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=Gv9_4yMHFhI",

@@ -65,6 +65,11 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 08:17–16:07 preprocessing/EDA; 16:07 train-test split; 22:10–25:50 model evaluation
   - Scope: Compact end-to-end classification example; skip deployment and implement the independent breast cancer benchmark.
 
+## Optional alternatives
+
+- [Machine Learning Tutorial Python - 8:  Logistic Regression (Binary Classification)](<https://www.youtube.com/watch?v=zM4VZR0px8E>) · codebasics · Runtime not confirmed
+  - Scope: Small binary classification example; extend it to the lesson's complete project, including preprocessing and evaluation.
+
 Next in this module: [ML interview review](<machine-learning-038.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-037.json)

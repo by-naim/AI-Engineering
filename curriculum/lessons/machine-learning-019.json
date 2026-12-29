@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Machine Learning Tutorial Python - 11  Random Forest",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=ok2s1vV9XW0",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Applied RandomForestClassifier on digits; evaluate independently.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=ok2s1vV9XW0"
+      },
+      {
         "title": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",

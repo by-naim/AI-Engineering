@@ -71,8 +71,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
-- [What is Feature Engineering | Day 23 | 100 Days of Machine Learning](<https://www.youtube.com/watch?v=sluoVhT0ehg>) · CampusX · 24:51
-  - Scope: Optional orientation to feature construction, selection and extraction.
+- [Feature Selection Techniques Easily Explained | Machine Learning](<https://www.youtube.com/watch?v=EqLBAmtKMnQ>) · Krish Naik · Runtime not confirmed
+  - Scope: Feature selection intuition; validate the selected features on held-out data.
 - [StatQuest: Decision Trees, Part 2 - Feature Selection and Missing Data](<https://www.youtube.com/watch?v=wpNl-JwwplA>) · StatQuest with Josh Starmer · 5:16
   - Scope: Feature-selection example is specific to trees; compare general-purpose selectors using the lesson exercise.
 

@@ -67,6 +67,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [DBSCAN Clustering Easily Explained with Implementation](<https://www.youtube.com/watch?v=C3r7tGRe2eI>) · Krish Naik · Runtime not confirmed
+  - Scope: Density-based clustering implementation; vary eps and min_samples independently.
 - [Clustering with DBSCAN, Clearly Explained!!!](<https://www.youtube.com/watch?v=RDZUdRSDOok>) · StatQuest with Josh Starmer · 9:29
   - Scope: Creator-index verification; playback not tested.
 

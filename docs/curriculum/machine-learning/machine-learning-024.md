@@ -65,6 +65,11 @@ No separate math notes listed; follow the lesson resources where applicable.
   - Stacking and blending comparison
   - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
+## Optional alternatives
+
+- [7.7 Stacking (L07: Ensemble Methods)](<https://www.youtube.com/watch?v=8T2emza6g80>) · Sebastian Raschka · Runtime not confirmed
+  - Scope: Stacked generalization with sklearn; train the meta-model using out-of-fold predictions.
+
 Next in this module: [K-means](<machine-learning-025.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-024.json)

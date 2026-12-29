@@ -67,6 +67,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Crash Course: Classification](<https://www.youtube.com/watch?v=QM0sYbEQSkM>) · Google for Developers · Runtime not confirmed
+  - Scope: Classification threshold intuition; use the official reading to tune thresholds on validation data only.
 - [ROC and AUC, Clearly Explained!](<https://www.youtube.com/watch?v=4jRBRDbJemM>) · StatQuest with Josh Starmer · 16:17
   - Scope: Explains thresholds and ROC tradeoffs, not probability calibration; use the reading for calibration.
 

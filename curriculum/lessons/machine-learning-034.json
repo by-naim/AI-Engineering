@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Machine Learning-Bias And Variance In Depth Intuition| Overfitting Underfitting",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=BqzgUnrNhFM",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Bias, variance and generalization; support conclusions with observed error analysis.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=BqzgUnrNhFM"
+      },
+      {
         "title": "Machine Learning Fundamentals: Bias and Variance",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",

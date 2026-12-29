@@ -67,6 +67,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 4: Gradient Descent and Cost Function](<https://www.youtube.com/watch?v=vsWrXfO3wWw>) · codebasics · Runtime not confirmed
+  - Scope: A plain-Python gradient descent exercise on linear regression; compare learning rates yourself.
 - [Gradient Descent, Step-by-Step](<https://www.youtube.com/watch?v=sDv4f4s2SB8>) · StatQuest with Josh Starmer · 23:54
   - Scope: Creator-index verification; playback not tested.
 

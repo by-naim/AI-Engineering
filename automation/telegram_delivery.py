@@ -131,12 +131,42 @@ _LESSON_BN = {
 }
 
 
-def evening_followup(lesson, lang="en"):
-    """Short optional check-in; the technical lesson title is unchanged."""
+def midday_followup(lesson, lang="en"):
+    """A small invitation to practice, never a new required task."""
     title = lesson["title"]
     if lang == "bn":
-        return f"আজ সময় পেলে {title} থেকে কী শিখেছ, নোট না দেখে একবার মনে করো। সময় না হলে সমস্যা নেই।"
-    return f"If you have time today, recall one thing you learned from {title} without looking at your notes. No pressure if not."
+        return (f"আজ দুপুরে সময় পেলে {title} নিয়ে ১০ মিনিট নিজের মতো code করার চেষ্টা করো। "
+                "পুরো solution না নিয়ে আটকে গেলে AI-এর কাছে ছোট hint চাও, তারপর নিজে run করে দেখো। "
+                "আজ সময় না হলে সমস্যা নেই।")
+    return (f"If you have ten minutes, try a small piece of {title} code yourself. "
+            "If stuck, ask AI for a hint rather than a full solution, then run and check your work. "
+            "No pressure if not.")
+
+
+def evening_followup(lesson, lang="en", weekday=0):
+    """Rotate recall, debugging and interview prompts deterministically by weekday."""
+    title = lesson["title"]
+    if lang == "bn":
+        prompts = (
+            f"আজ সময় পেলে {title} থেকে কী শিখেছ, নোট না দেখে একবার মনে করো।",
+            f"{title} নিয়ে ৫ মিনিট ভাবো: নতুন dataset হলে code-এর কোন অংশ বদলাতে হবে?",
+            f"{title} নিয়ে আজ coding করে থাকলে একটি error বা অপ্রত্যাশিত ফলের কারণ নিজের ভাষায় বুঝিয়ে বলো।",
+            f"Interview practice: {title} কী কাজে লাগে এবং কখন ব্যবহার না করাই ভালো? নিজের ভাষায় বলার চেষ্টা করো।",
+            f"{title} নিয়ে ছোট একটি experiment করে থাকলে ভাবো: ফলটি বিশ্বাস করার মতো কি না, কীভাবে যাচাই করবে?",
+            f"{title} বুঝতে AI-এর সাহায্য নিয়ে থাকলে নোট না দেখে একটি ছোট অংশ নিজে implement করার চেষ্টা করো।",
+            f"{title} নিয়ে কোথায় আটকে আছ ভাবো। চাইলে /today বা /revision দিয়ে পরে আবার ধরতে পারো।",
+        )
+        return prompts[weekday % len(prompts)] + " সময় না হলে সমস্যা নেই।"
+    prompts = (
+        f"If you have time today, recall one thing you learned from {title} without looking at your notes.",
+        f"For {title}, what would you change in your code if you used a different dataset?",
+        f"If you tried {title} today, explain one error or unexpected result in your own words.",
+        f"Interview practice: explain one use and one limitation of {title}.",
+        f"If you ran a {title} experiment, how would you check whether the result is reliable?",
+        f"If AI helped you with {title}, try reproducing one small part without looking at the solution.",
+        f"Think about one remaining gap in {title}. Use /today or /revision when ready.",
+    )
+    return prompts[weekday % len(prompts)] + " No pressure if not."
 
 
 def format_video(item, lang="en"):

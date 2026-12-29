@@ -23,18 +23,18 @@
     },
     "alternative_videos": [
       {
-        "title": "Logistic Regression Part 3 | Sigmoid Function | 100 Days of ML",
-        "creator": "CampusX",
-        "url": "https://www.youtube.com/watch?v=ehO0-6i9qD4",
-        "duration_seconds": 2444,
+        "title": "Logistic Regression Practical Implementation In Python|Krish Naik|Hindi",
+        "creator": "Krish Naik Hindi",
+        "url": "https://www.youtube.com/watch?v=n40hS9tQmcY",
+        "duration_seconds": null,
         "language": "hi",
-        "purpose": "Optional supplemental explanation.",
-        "coverage_note": "Optional sigmoid intuition before implementation.",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Binary classification implementation with Python; check held-out classification metrics.",
         "verified": true,
-        "verification_date": "2026-12-27",
-        "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
         "playback_verified": false,
-        "evidence_url": "https://www.youtube.com/watch?v=ehO0-6i9qD4"
+        "evidence_url": "https://www.youtube.com/watch?v=n40hS9tQmcY"
       },
       {
         "title": "StatQuest: Logistic Regression",

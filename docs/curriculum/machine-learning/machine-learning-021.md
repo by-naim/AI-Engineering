@@ -67,6 +67,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Gradient Boosting In Depth Intuition- Part 1 Machine Learning](<https://www.youtube.com/watch?v=Nol1hVtLOSg>) · Krish Naik · Runtime not confirmed
+  - Scope: Gradient boosting intuition before the controlled experiment.
 - [Gradient Boost Part 1 (of 4): Regression Main Ideas](<https://www.youtube.com/watch?v=3CC4N4z3GJc>) · StatQuest with Josh Starmer · 15:52
   - Scope: Creator-index verification; playback not tested.
 

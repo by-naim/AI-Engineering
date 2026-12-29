@@ -71,6 +71,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Xgboost Classification Indepth Maths Intuition- Machine Learning Algorithms🔥🔥🔥🔥](<https://www.youtube.com/watch?v=gPciUPwWJQQ>) · Krish Naik · Runtime not confirmed
+  - Scope: Classification-focused XGBoost intuition; follow current official docs for API usage.
 - [XGBoost Part 1 (of 4): Regression](<https://www.youtube.com/watch?v=OtD8wVaFm6E>) · StatQuest with Josh Starmer · 25:46
   - Scope: Creator-index verification; playback not tested.
 

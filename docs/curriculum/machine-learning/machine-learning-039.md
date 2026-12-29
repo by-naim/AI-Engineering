@@ -65,6 +65,11 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 04:25 time-series cross-validation; 13:15 fold-based training
   - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
+## Optional alternatives
+
+- [What is Cross Validation and its types?](<https://www.youtube.com/watch?v=7062skdX05Y>) · Krish Naik · Runtime not confirmed
+  - Scope: The time-series cross-validation portion complements chronological splitting; use TimeSeriesSplit documentation for code.
+
 Next in this module: [Hyperparameter tuning](<machine-learning-031.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-039.json)

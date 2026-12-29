@@ -68,6 +68,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Master LightGBM in Python: Microsoft’s High-Speed ML Framework (Step-by-Step Tutorial)](<https://www.youtube.com/watch?v=r500yquxBqw>) · Onur Baltaci · Runtime not confirmed
+  - Scope: LightGBM implementation, evaluation and tuning; use existing CatBoost reference for comparison.
 - [CatBoost Part 2: Building and Using Trees](<https://www.youtube.com/watch?v=3Bg2XRFOTzg>) · StatQuest with Josh Starmer · 16:16
   - Scope: Covers CatBoost, not LightGBM; use the lesson reading to compare LightGBM.
 

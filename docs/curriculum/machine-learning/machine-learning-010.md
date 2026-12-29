@@ -65,6 +65,12 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 00:10 concept; 07:25 code demo
   - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
+## Optional alternatives
+
+- [ML Series-Polynomial Regression Theory & Implementation Pipelines From Basic To Advanced#day9](<https://www.youtube.com/watch?v=efpARWCsuFo>) · Krish Naik · Runtime not confirmed
+  - 10:51–33:15 polynomial regression implementation
+  - Scope: Polynomial features and pipeline practice.
+
 Next in this module: [Regularization](<machine-learning-011.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-010.json)

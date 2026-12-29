@@ -65,6 +65,12 @@ No separate math notes listed; follow the lesson resources where applicable.
 - [Addressing Data Mismatch (C3W2L06)](<https://www.youtube.com/watch?v=sn_QSB7T1xo>) · DeepLearningAI · 10:09
   - Scope: Covers train/deployment mismatch, not an exhaustive taxonomy of dataset shift.
 
+## Optional alternatives
+
+- [What Is Machine Learning Model Monitoring?](<https://www.youtube.com/watch?v=omRqqdlg-HA>) · Evidently AI · Runtime not confirmed
+  - 01:25–01:40 data drift; 01:40 concept drift
+  - Scope: Short monitoring reference covering data drift and concept drift.
+
 Next in this module: [SHAP and LIME](<machine-learning-035.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-041.json)

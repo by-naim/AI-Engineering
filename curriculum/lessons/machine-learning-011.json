@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Tutorial 28- Ridge and Lasso Regression using Python and Sklearn",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=0yI0-r3Ly40",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Practical comparison of regularized linear estimators with sklearn.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=0yI0-r3Ly40"
+      },
+      {
         "title": "Ridge vs Lasso Regression, Visualized!!!",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=Xm2C_gTAl8c",

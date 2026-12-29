@@ -22,7 +22,22 @@
       "evidence_url": "https://www.youtube.com/watch?v=YMPMZmlH5Bo",
       "publication_date": "2019-06-27"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Handling imbalanced dataset in machine learning | Deep Learning Tutorial 21 (Tensorflow2.0 & Python)",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=JnlM4yLFNuo",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Sampling techniques and imbalance intuition; use imbalanced-learn pipelines and train-only resampling for the ML exercise.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=JnlM4yLFNuo"
+      }
+    ],
     "readings": [
       {
         "title": "Imbalanced-learn: common pitfalls and recommended practices",

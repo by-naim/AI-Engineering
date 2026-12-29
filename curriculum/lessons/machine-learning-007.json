@@ -22,7 +22,22 @@
       "evidence_url": "https://www.youtube.com/watch?v=1waHlpKiNyY",
       "publication_date": "2017-08-25"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Machine Learning Tutorial Python - 7: Training and Testing Data",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=fwY9Qv96DJY",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Hands-on train_test_split; the official reading covers validation and leakage separately.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=fwY9Qv96DJY"
+      }
+    ],
     "readings": [
       {
         "title": "Cross-validation: evaluating estimator performance",

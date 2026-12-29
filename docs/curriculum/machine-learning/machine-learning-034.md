@@ -67,6 +67,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning-Bias And Variance In Depth Intuition| Overfitting Underfitting](<https://www.youtube.com/watch?v=BqzgUnrNhFM>) · Krish Naik · Runtime not confirmed
+  - Scope: Bias, variance and generalization; support conclusions with observed error analysis.
 - [Machine Learning Fundamentals: Bias and Variance](<https://www.youtube.com/watch?v=EuBBz3bI-aA>) · StatQuest with Josh Starmer · 6:36
   - Scope: Explains bias and variance; use the exercise for hands-on error analysis.
 

@@ -64,6 +64,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 - [Tutorial 45-Handling imbalanced Dataset  using python- Part 1](<https://www.youtube.com/watch?v=YMPMZmlH5Bo>) · Krish Naik · 13:00
   - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
+## Optional alternatives
+
+- [Handling imbalanced dataset in machine learning | Deep Learning Tutorial 21 (Tensorflow2.0 & Python)](<https://www.youtube.com/watch?v=JnlM4yLFNuo>) · codebasics · Runtime not confirmed
+  - Scope: Sampling techniques and imbalance intuition; use imbalanced-learn pipelines and train-only resampling for the ML exercise.
+
 Next in this module: [Pipelines](<machine-learning-033.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-032.json)

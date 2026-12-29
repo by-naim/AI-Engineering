@@ -66,6 +66,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [What is AdaBoost (BOOSTING TECHNIQUES)](<https://www.youtube.com/watch?v=NLRO1-jp5F8>) · Krish Naik · Runtime not confirmed
+  - Scope: Conceptual boosting explanation to complement the from-scratch primary video.
 - [AdaBoost, Clearly Explained](<https://www.youtube.com/watch?v=LsK-xG1cLYA>) · StatQuest with Josh Starmer · 20:54
   - Scope: Creator-index verification; playback not tested.
 

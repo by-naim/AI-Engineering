@@ -65,6 +65,11 @@ No separate math notes listed; follow the lesson resources where applicable.
   - GridSearchCV and RandomizedSearchCV code example
   - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
+## Optional alternatives
+
+- [RandomizedSearchCV- Select the best hyperparameter for any Classification Model](<https://www.youtube.com/watch?v=c_6cJSTuUBY>) · Krish Naik · Runtime not confirmed
+  - Scope: RandomizedSearchCV practice; keep the test set untouched during tuning.
+
 Next in this module: [Class imbalance](<machine-learning-032.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-031.json)

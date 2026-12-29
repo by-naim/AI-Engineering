@@ -66,6 +66,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 10  Support Vector Machine (SVM)](<https://www.youtube.com/watch?v=FB5EdxAGxQg>) · codebasics · Runtime not confirmed
+  - Scope: Iris classification and SVM parameters; evaluate kernels in your own experiment.
 - [Support Vector Machines Part 1 (of 3): Main Ideas!!!](<https://www.youtube.com/watch?v=efR1C6CvhmE>) · StatQuest with Josh Starmer · 20:32
   - Scope: Creator-index verification; playback not tested.
 

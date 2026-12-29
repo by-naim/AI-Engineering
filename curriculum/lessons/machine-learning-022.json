@@ -26,6 +26,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Xgboost Classification Indepth Maths Intuition- Machine Learning Algorithms🔥🔥🔥🔥",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=gPciUPwWJQQ",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Classification-focused XGBoost intuition; follow current official docs for API usage.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=gPciUPwWJQQ"
+      },
+      {
         "title": "XGBoost Part 1 (of 4): Regression",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=OtD8wVaFm6E",

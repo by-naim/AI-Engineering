@@ -66,6 +66,12 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 03:50 Shapley values; 09:34 code examples; 14:30 visualization
   - Scope: SHAP focus; use the lesson reading for LIME.
 
+## Optional alternatives
+
+- [An introduction to LIME for local interpretations | Intuition and Algorithm |](<https://www.youtube.com/watch?v=dQ_jvRkzN1Q>) · A Data Odyssey · Runtime not confirmed
+  - 01:48 example; 02:32 algorithm; 04:07 algorithm choices
+  - Scope: LIME algorithm choices and local surrogate limitations; compare with the existing SHAP lesson.
+
 Next in this module: [Regression project](<machine-learning-036.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-035.json)

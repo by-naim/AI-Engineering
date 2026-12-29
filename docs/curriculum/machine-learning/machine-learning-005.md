@@ -68,6 +68,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Standardization Vs Normalization- Feature Scaling](<https://www.youtube.com/watch?v=mnKm3YP56PY>) · Krish Naik · Runtime not confirmed
+  - Scope: Compare scaling concepts; fit scalers on the training fold only.
 - [Standardized Data](<https://www.youtube.com/watch?v=A88rDEf-pfk>) · StatQuest with Josh Starmer · 0:29
   - Scope: Covers standardization; consult lesson reading for min-max and robust scaling.
 

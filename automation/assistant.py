@@ -14,7 +14,7 @@ from automation.engine import Engine
 from automation.lessons import lesson_url, load_modules
 from automation.notifications import DHAKA, Preferences
 from automation.telegram_commands import register_commands
-from automation.telegram_delivery import Telegram, TelegramError, deliver, evening_followup, format_lesson, split_text
+from automation.telegram_delivery import Telegram, TelegramError, deliver, format_lesson, midday_followup, split_text
 
 DEFAULT_DB = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "ai-engineering" / "progress.sqlite3"
 DEFAULT_REF = "main"
@@ -78,6 +78,22 @@ def automatic_delivery(client, chat, engine, prefs, db, ref, *, now):
                         revision_hint=bool(prefs.get()["revision_hint"]), lang=prefs.language())
 
 
+def automatic_midday(client, chat, engine, prefs, db, *, now):
+    """One optional 13:00 follow-up for the existing 07:00 scheduled mode."""
+    local = now.astimezone(DHAKA)
+    if local.hour != 13 or local.minute >= 30:
+        return {"status": "skipped"}
+    rules = prefs.get()
+    if rules["mode"] != "scheduled" or rules["local_time"] != "07:00" or prefs.blocked(local, rules):
+        return {"status": "skipped"}
+    topic = engine.current()
+    if topic is None:
+        return {"status": "skipped"}
+    body = midday_followup(topic, lang=prefs.language())
+    slot = f"{local.date().isoformat()}-midday"
+    return deliver(client, chat, db, slot, [topic["topic_id"]], body)
+
+
 def handle_updates(client, chat, bot, db, updates):
     for update in updates:
         if isinstance(update, dict) and type(update.get("update_id")) is int:
@@ -90,7 +106,7 @@ def handle_updates(client, chat, bot, db, updates):
                     client.send(chat, part)
 
 
-def poll_step(client, chat, bot, engine, prefs, db, ref, attempted, *, now):
+def poll_step(client, chat, bot, engine, prefs, db, ref, attempted, *, now, followup_attempted=None):
     # Read queued commands before evaluating delivery, particularly after downtime.
     # A full response may have more updates behind it (Telegram's default limit: 100).
     queued = client.updates(offset=take_update(db, None), timeout=0)
@@ -103,6 +119,13 @@ def poll_step(client, chat, bot, engine, prefs, db, ref, attempted, *, now):
         if result["status"] != "skipped":
             attempted = current_time.date()
             print("Study notification:", result["status"], flush=True)
+    if followup_attempted is not None:
+        day = current_time.astimezone(DHAKA).date()
+        if followup_attempted.get("midday") != day:
+            result = automatic_midday(client, chat, engine, prefs, db, now=current_time)
+            if result["status"] != "skipped":
+                followup_attempted["midday"] = day
+                print("Midday follow-up:", result["status"], flush=True)
     handle_updates(client, chat, bot, db, client.updates(offset=take_update(db, None), timeout=20))
     return attempted
 
@@ -111,10 +134,11 @@ def run_polling(client, chat, engine, modules, db, ref):
     prefs = Preferences(engine)
     bot = Bot(engine, modules, chat, ref, preferences=prefs)
     attempted = None
+    followup_attempted = {}
     while True:
         try:
             attempted = poll_step(client, chat, bot, engine, prefs, db, ref, attempted,
-                                  now=lambda: datetime.now(DHAKA))
+                                  now=lambda: datetime.now(DHAKA), followup_attempted=followup_attempted)
         except TelegramError as error:
             print(str(error), flush=True)
             time.sleep(10)

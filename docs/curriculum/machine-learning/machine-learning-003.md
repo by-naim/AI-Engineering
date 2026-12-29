@@ -70,6 +70,11 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 03:33 mean/median imputation; 17:15 scikit-learn imputation
   - Scope: Outlier handling is not covered.
 
+## Optional alternatives
+
+- [Handling Missing Data Easily Explained| Machine Learning](<https://www.youtube.com/watch?v=P_iMSYQnqac>) · Krish Naik · Runtime not confirmed
+  - Scope: Missing-data intuition and Python imputation; fit preprocessing on training data only.
+
 Next in this module: [Categorical encoding](<machine-learning-004.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-003.json)

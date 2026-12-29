@@ -25,7 +25,7 @@ def send_evening(db, now, client_factory=telegram_from_env):
     if topic is None:
         return "no active topic"
     client, chat = client_factory()
-    body = evening_followup(topic, lang=prefs.language())
+    body = evening_followup(topic, lang=prefs.language(), weekday=local.weekday())
     slot = f"{local.date().isoformat()}-evening"
     return deliver(client, chat, engine.path, slot, [topic["topic_id"]], body)["status"]
 

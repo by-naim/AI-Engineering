@@ -71,8 +71,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
-- [Encoding Categorical Data | Ordinal Encoding | Label Encoding](<https://www.youtube.com/watch?v=w2GglmYHfmM>) · CampusX · 19:53
-  - Scope: Optional ordinal encoding and code example.
+- [Feature Engineering-How to Perform One Hot Encoding for Multi Categorical Variables](<https://www.youtube.com/watch?v=6WDFfaYtN6s>) · Krish Naik · Runtime not confirmed
+  - Scope: One-hot encoding of multiple categorical features; use train-fitted sklearn encoders in your exercise.
 - [One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!](<https://www.youtube.com/watch?v=589nCGeWG1w>) · StatQuest with Josh Starmer · 15:23
   - Scope: Creator-index verification; playback not tested.
 

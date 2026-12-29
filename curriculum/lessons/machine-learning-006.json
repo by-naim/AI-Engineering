@@ -23,18 +23,18 @@
     },
     "alternative_videos": [
       {
-        "title": "What is Feature Engineering | Day 23 | 100 Days of Machine Learning",
-        "creator": "CampusX",
-        "url": "https://www.youtube.com/watch?v=sluoVhT0ehg",
-        "duration_seconds": 1491,
-        "language": "hi",
-        "purpose": "Optional supplemental explanation.",
-        "coverage_note": "Optional orientation to feature construction, selection and extraction.",
+        "title": "Feature Selection Techniques Easily Explained | Machine Learning",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=EqLBAmtKMnQ",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Feature selection intuition; validate the selected features on held-out data.",
         "verified": true,
-        "verification_date": "2026-12-27",
-        "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
         "playback_verified": false,
-        "evidence_url": "https://www.youtube.com/watch?v=sluoVhT0ehg"
+        "evidence_url": "https://www.youtube.com/watch?v=EqLBAmtKMnQ"
       },
       {
         "title": "StatQuest: Decision Trees, Part 2 - Feature Selection and Missing Data",

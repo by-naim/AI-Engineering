@@ -26,6 +26,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Hierarchical Clustering in python- Machine Learning Tutorial with Python -Part 14",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=UPjzOJBvgwE",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Python hierarchical clustering reference; use current estimator documentation.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=UPjzOJBvgwE"
+      },
+      {
         "title": "StatQuest: Hierarchical Clustering",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=7xHsRkOdVwo",

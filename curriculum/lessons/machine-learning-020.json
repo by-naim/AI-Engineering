@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "What is AdaBoost (BOOSTING TECHNIQUES)",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=NLRO1-jp5F8",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Conceptual boosting explanation to complement the from-scratch primary video.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=NLRO1-jp5F8"
+      },
+      {
         "title": "AdaBoost, Clearly Explained",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=LsK-xG1cLYA",

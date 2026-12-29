@@ -25,7 +25,25 @@
         "21:35 pipeline strategy; 30:00 pipeline creation"
       ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "How do I encode categorical features using scikit-learn?",
+        "creator": "Data School",
+        "url": "https://www.youtube.com/watch?v=irHhDMbw3xo",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "ColumnTransformer and Pipeline with safe cross-validation.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=irHhDMbw3xo",
+        "sections": [
+          "15:01 ColumnTransformer; watch the relevant pipeline example only"
+        ]
+      }
+    ],
     "readings": [
       {
         "title": "Pipeline: chaining estimators",

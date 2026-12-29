@@ -72,6 +72,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 11  Random Forest](<https://www.youtube.com/watch?v=ok2s1vV9XW0>) · codebasics · Runtime not confirmed
+  - Scope: Applied RandomForestClassifier on digits; evaluate independently.
 - [StatQuest: Random Forests Part 1 - Building, Using and Evaluating](<https://www.youtube.com/watch?v=J4Wdy0Wc_xQ>) · StatQuest with Josh Starmer · 9:54
   - Scope: Creator-index verification; playback not tested.
 

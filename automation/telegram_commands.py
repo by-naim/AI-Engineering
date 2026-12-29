@@ -21,6 +21,8 @@ _COMMANDS = (
     ("progress", "", "আপনার শেখার অগ্রগতি দেখুন", "View your learning progress"),
     ("report", "", "সাপ্তাহিক অগ্রগতি দেখুন", "View your weekly report"),
     ("resources", "", "বর্তমান topic-এর video ও reading দেখুন", "View videos and readings for the current topic"),
+    ("tracking", "[check|reset]", "GitHub practice tracker দেখুন বা নতুন check করুন", "View or check GitHub practice evidence"),
+    ("checklist", "[TOPIC_ID]", "টপিকের minimum practice ও পরের ধাপ দেখুন", "View minimum practice and next steps"),
     ("github", "", "GitHub-এ lesson খুলুন", "Open the lesson on GitHub"),
     ("dataset", "", "Practice-এর dataset বা data তৈরির নিয়ম দেখুন", "View practice data or data-generation instructions"),
     ("practice", "", "Practice task ও জমা দেওয়ার শর্ত দেখুন", "View practical tasks and acceptance criteria"),

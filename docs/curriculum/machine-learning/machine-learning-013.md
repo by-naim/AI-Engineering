@@ -66,6 +66,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Precision, Recall and F1-Score](<https://www.youtube.com/watch?v=sJR-1yz7mnI>) · Krish Naik · Runtime not confirmed
+  - Scope: Interpret precision, recall and F1; calculate them on your own confusion matrix.
 - [Machine Learning Fundamentals: The Confusion Matrix](<https://www.youtube.com/watch?v=Kdsp6soqA7o>) · StatQuest with Josh Starmer · 7:12
   - Scope: Start with confusion-matrix counts; other classification metrics are covered in the lesson reading.
 

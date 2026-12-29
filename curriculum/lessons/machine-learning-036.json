@@ -21,7 +21,22 @@
       "playback_verified": false,
       "evidence_url": "https://www.youtube.com/watch?v=bRl2IXIjuqE"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Machine Learning & Data Science Project - 5 : Model Building (Real Estate Price Prediction Project)",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=oCiRv94GMEc",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Regression model-building chapter; build your own baseline, splits and evaluation rather than copying the project.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=oCiRv94GMEc"
+      }
+    ],
     "readings": [
       {
         "title": "Gradient boosting regression example",

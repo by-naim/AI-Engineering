@@ -22,7 +22,25 @@
       "evidence_url": "https://www.youtube.com/watch?v=sn_QSB7T1xo",
       "publication_date": "2017-08-25"
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "What Is Machine Learning Model Monitoring?",
+        "creator": "Evidently AI",
+        "url": "https://www.youtube.com/watch?v=omRqqdlg-HA",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Short monitoring reference covering data drift and concept drift.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=omRqqdlg-HA",
+        "sections": [
+          "01:25–01:40 data drift; 01:40 concept drift"
+        ]
+      }
+    ],
     "readings": [
       {
         "title": "Training-serving skew",

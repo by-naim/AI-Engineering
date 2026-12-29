@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Precision, Recall and F1-Score",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=sJR-1yz7mnI",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Interpret precision, recall and F1; calculate them on your own confusion matrix.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=sJR-1yz7mnI"
+      },
+      {
         "title": "Machine Learning Fundamentals: The Confusion Matrix",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",

@@ -66,6 +66,9 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 2: Linear Regression Single Variable](<https://www.youtube.com/watch?v=8jazNUpO3lQ>) · codebasics · Runtime not confirmed
+  - 02:22–13:35 data, sklearn model, and prediction
+  - Scope: A small sklearn example for fit and predict; use the lesson task for multivariate data and held-out MAE.
 - [Linear Regression, Clearly Explained!!!](<https://www.youtube.com/watch?v=7ArmBVF2dCs>) · StatQuest with Josh Starmer · 27:26
   - Scope: Creator-index verification; playback not tested.
 

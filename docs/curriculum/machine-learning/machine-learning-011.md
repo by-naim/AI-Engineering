@@ -67,6 +67,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Tutorial 28- Ridge and Lasso Regression using Python and Sklearn](<https://www.youtube.com/watch?v=0yI0-r3Ly40>) · Krish Naik · Runtime not confirmed
+  - Scope: Practical comparison of regularized linear estimators with sklearn.
 - [Ridge vs Lasso Regression, Visualized!!!](<https://www.youtube.com/watch?v=Xm2C_gTAl8c>) · StatQuest with Josh Starmer · 9:05
   - Scope: Creator-index verification; playback not tested.
 

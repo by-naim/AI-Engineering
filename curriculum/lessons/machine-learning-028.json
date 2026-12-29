@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Machine Learning Tutorial Python - 19: Principal Component Analysis (PCA) with Python Code",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=8klqIM9UvAc",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "PCA on digits and model comparison; fit PCA on training samples only.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=8klqIM9UvAc"
+      },
+      {
         "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=FgakZw6K1QQ",

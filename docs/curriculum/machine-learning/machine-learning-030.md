@@ -70,6 +70,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python 12 - K Fold Cross Validation](<https://www.youtube.com/watch?v=gJo0uNL-5Qw>) · codebasics · Runtime not confirmed
+  - Scope: KFold and cross_val_score practice; use group-aware folds when needed.
 - [Machine Learning Fundamentals: Cross Validation](<https://www.youtube.com/watch?v=fSytzGwwBVw>) · StatQuest with Josh Starmer · 6:04
   - Start with the illustration of k-fold splits and model comparison; apply it to a fit-on-training-only Pipeline.
   - Scope: Creator-index verification; playback not tested.

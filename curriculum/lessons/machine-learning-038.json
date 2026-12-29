@@ -25,7 +25,22 @@
         "Use as interview practice; pause before each relevant solution"
       ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Machine Learning Interview Series#1-Asked in Interview",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=shM3vXk8Jh4",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Short interview reference on choosing MAE versus MSE; answer before watching.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=shM3vXk8Jh4"
+      }
+    ],
     "readings": [
       {
         "title": "CampusX: Machine learning interview questions with answers",

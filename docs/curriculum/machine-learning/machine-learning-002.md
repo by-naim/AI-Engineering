@@ -67,6 +67,9 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Exploratory Data Analysis with Pandas Python](<https://www.youtube.com/watch?v=xi0vhXFPegw>) · Rob Mulla · Runtime not confirmed
+  - 03:35–20:57 data understanding and preparation; 20:57–35:30 feature understanding and relationships
+  - Scope: Practice inspecting a real table with pandas.
 - [Boxplots are Awesome!!!](<https://www.youtube.com/watch?v=fHLhBnmwUM0>) · StatQuest with Josh Starmer · 2:33
   - Scope: Covers exploratory box plots, not the entire EDA workflow.
 

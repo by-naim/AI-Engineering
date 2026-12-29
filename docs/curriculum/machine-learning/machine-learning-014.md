@@ -66,6 +66,9 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 18: K nearest neighbors classification with python code](<https://www.youtube.com/watch?v=CQveSaMyEwM>) · codebasics · Runtime not confirmed
+  - 03:51–14:09 coding
+  - Scope: Use sklearn KNN; compare scaled features and several k values.
 - [StatQuest: K-nearest neighbors, Clearly Explained](<https://www.youtube.com/watch?v=HVXime0nQeI>) · StatQuest with Josh Starmer · 5:30
   - Scope: Creator-index verification; playback not tested.
 

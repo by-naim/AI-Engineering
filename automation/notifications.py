@@ -38,6 +38,11 @@ class Preferences:
                     language TEXT NOT NULL DEFAULT 'bn' CHECK(language IN ('bn','en'))
                 );
                 INSERT OR IGNORE INTO interface_preferences (id) VALUES (1);
+                CREATE TABLE IF NOT EXISTS coach_preferences (
+                    id INTEGER PRIMARY KEY CHECK(id=1),
+                    enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1))
+                );
+                INSERT OR IGNORE INTO coach_preferences(id) VALUES (1);
                 CREATE TABLE IF NOT EXISTS quiz_sessions (
                     topic_id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL,
                     next_index INTEGER NOT NULL, selected TEXT NOT NULL
@@ -78,6 +83,14 @@ class Preferences:
             raise ValueError("Choose an Asia/Dhaka time in HH:MM format.")
         with self._db() as c:
             c.execute("UPDATE notification_preferences SET mode=?,local_time=? WHERE id=1", (mode, local_time))
+
+    def coach_enabled(self):
+        with self._db() as c:
+            return bool(c.execute("SELECT enabled FROM coach_preferences WHERE id=1").fetchone()[0])
+
+    def set_coach(self, enabled):
+        with self._db() as c:
+            c.execute("UPDATE coach_preferences SET enabled=? WHERE id=1", (bool(enabled),))
 
     def revision_hints(self, enabled):
         with self._db() as c:

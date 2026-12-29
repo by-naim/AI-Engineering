@@ -25,7 +25,25 @@
         "00:10 concept; 07:25 code demo"
       ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "ML Series-Polynomial Regression Theory & Implementation Pipelines From Basic To Advanced#day9",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=efpARWCsuFo",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Polynomial features and pipeline practice.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=efpARWCsuFo",
+        "sections": [
+          "10:51–33:15 polynomial regression implementation"
+        ]
+      }
+    ],
     "readings": [
       {
         "title": "Polynomial regression: extending linear models with basis functions",

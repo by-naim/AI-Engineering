@@ -66,6 +66,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 19: Principal Component Analysis (PCA) with Python Code](<https://www.youtube.com/watch?v=8klqIM9UvAc>) · codebasics · Runtime not confirmed
+  - Scope: PCA on digits and model comparison; fit PCA on training samples only.
 - [StatQuest: Principal Component Analysis (PCA), Step-by-Step](<https://www.youtube.com/watch?v=FgakZw6K1QQ>) · StatQuest with Josh Starmer · 21:57
   - Scope: Creator-index verification; playback not tested.
 

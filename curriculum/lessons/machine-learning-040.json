@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Machine Learning Crash Course: Classification",
+        "creator": "Google for Developers",
+        "url": "https://www.youtube.com/watch?v=QM0sYbEQSkM",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Classification threshold intuition; use the official reading to tune thresholds on validation data only.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=QM0sYbEQSkM"
+      },
+      {
         "title": "ROC and AUC, Clearly Explained!",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=4jRBRDbJemM",

@@ -70,6 +70,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 9  Decision Tree](<https://www.youtube.com/watch?v=PHxYNGo8NcI>) · codebasics · Runtime not confirmed
+  - Scope: A classification tree coding example; compare depth and generalization in the lesson task.
 - [Decision and Classification Trees, Clearly Explained!!!](<https://www.youtube.com/watch?v=_L39rN6gz7Y>) · StatQuest with Josh Starmer · 18:08
   - Scope: Creator-index verification; playback not tested.
 

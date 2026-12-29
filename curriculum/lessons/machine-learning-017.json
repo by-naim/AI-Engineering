@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Machine Learning Tutorial Python - 9  Decision Tree",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=PHxYNGo8NcI",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "A classification tree coding example; compare depth and generalization in the lesson task.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=PHxYNGo8NcI"
+      },
+      {
         "title": "Decision and Classification Trees, Clearly Explained!!!",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=_L39rN6gz7Y",

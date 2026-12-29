@@ -65,6 +65,12 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 02:33 train the Isolation Forest model
   - Scope: Focuses on Isolation Forest.
 
+## Optional alternatives
+
+- [Complete Anomaly Detection Tutorials Machine Learning And Its Types With Implementation | Krish Naik](<https://www.youtube.com/watch?v=OS9xRGKfx4E>) · Krish Naik · Runtime not confirmed
+  - 16:35–22:05 practical Isolation Forest implementation
+  - Scope: Selected Isolation Forest chapter rather than the full tutorial.
+
 Next in this module: [Cross-validation](<machine-learning-030.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-029.json)

@@ -25,7 +25,22 @@
         "Stacking and blending comparison"
       ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "7.7 Stacking (L07: Ensemble Methods)",
+        "creator": "Sebastian Raschka",
+        "url": "https://www.youtube.com/watch?v=8T2emza6g80",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Stacked generalization with sklearn; train the meta-model using out-of-fold predictions.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=8T2emza6g80"
+      }
+    ],
     "readings": [
       {
         "title": "Stacked generalization",

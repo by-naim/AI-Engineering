@@ -66,6 +66,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Machine Learning Tutorial Python - 13:  K Means Clustering Algorithm](<https://www.youtube.com/watch?v=EItlUEPCIzM>) · codebasics · Runtime not confirmed
+  - Scope: Hands-on sklearn clustering; compare scaling and validation in the lesson task.
 - [StatQuest: K-means clustering](<https://www.youtube.com/watch?v=4b5d3muPQmA>) · StatQuest with Josh Starmer · 8:30
   - Scope: Creator-index verification; playback not tested.
 

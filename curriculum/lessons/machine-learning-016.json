@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Machine Learning Tutorial Python - 10  Support Vector Machine (SVM)",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=FB5EdxAGxQg",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Iris classification and SVM parameters; evaluate kernels in your own experiment.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=FB5EdxAGxQg"
+      },
+      {
         "title": "Support Vector Machines Part 1 (of 3): Main Ideas!!!",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=efR1C6CvhmE",

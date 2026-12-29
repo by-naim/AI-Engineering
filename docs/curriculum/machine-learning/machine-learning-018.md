@@ -66,6 +66,11 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 01:50 concept; 14:32 code demo
   - Scope: Pure voting ensembles are not the focus.
 
+## Optional alternatives
+
+- [Tutorial 42 - Ensemble: What is Bagging (Bootstrap Aggregation)?](<https://www.youtube.com/watch?v=KIOeZ5cFZ50>) · Krish Naik · Runtime not confirmed
+  - Scope: Bagging intuition; see the official documentation for the separate voting estimator.
+
 Next in this module: [Random forests](<machine-learning-019.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-018.json)

@@ -70,6 +70,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [What is Machine Learning in Data Science- Machine Learning Tutorial with Python and R-Part 1](<https://www.youtube.com/watch?v=EqRsD3gqeCo>) · Krish Naik · Runtime not confirmed
+  - Scope: Introductory learning types and supervised learning.
 - [A Gentle Introduction to Machine Learning](<https://www.youtube.com/watch?v=Gv9_4yMHFhI>) · StatQuest with Josh Starmer · 12:45
   - Scope: Creator-index verification; playback not tested.
 

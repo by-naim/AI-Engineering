@@ -65,4 +65,9 @@ No separate math notes listed; follow the lesson resources where applicable.
   - Use as interview practice; pause before each relevant solution
   - Scope: Exact chapter timestamps not confirmed.
 
+## Optional alternatives
+
+- [Machine Learning Interview Series#1-Asked in Interview](<https://www.youtube.com/watch?v=shM3vXk8Jh4>) · Krish Naik · Runtime not confirmed
+  - Scope: Short interview reference on choosing MAE versus MSE; answer before watching.
+
 [Source JSON](../../../curriculum/lessons/machine-learning-038.json)

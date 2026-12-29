@@ -64,6 +64,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 - [Linear Regression Practical Implementation In Hindi](<https://www.youtube.com/watch?v=bRl2IXIjuqE>) · Krish Naik Hindi · 23:29
   - Scope: Shorter practical regression workflow. Use the local diabetes benchmark and the official gradient-boosting example to compare models and errors.
 
+## Optional alternatives
+
+- [Machine Learning & Data Science Project - 5 : Model Building (Real Estate Price Prediction Project)](<https://www.youtube.com/watch?v=oCiRv94GMEc>) · codebasics · Runtime not confirmed
+  - Scope: Regression model-building chapter; build your own baseline, splits and evaluation rather than copying the project.
+
 Next in this module: [Classification project](<machine-learning-037.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-036.json)

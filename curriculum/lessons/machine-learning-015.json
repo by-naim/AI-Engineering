@@ -23,18 +23,18 @@
     },
     "alternative_videos": [
       {
-        "title": "Tutorial 48- Naive Bayes' Classifier Indepth Intuition-  Machine Learning",
-        "creator": "Krish Naik",
-        "url": "https://www.youtube.com/watch?v=jS1CKhALUBQ",
-        "duration_seconds": 954,
+        "title": "How to implement Naive Bayes from scratch with Python",
+        "creator": "AssemblyAI",
+        "url": "https://www.youtube.com/watch?v=TLInuAorxqE",
+        "duration_seconds": null,
         "language": "en",
-        "purpose": "Optional supplemental explanation.",
-        "coverage_note": "Optional general Naive Bayes intuition.",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "NumPy implementation for understanding the algorithm; use the main text-classification exercise for applied practice.",
         "verified": true,
-        "verification_date": "2026-12-27",
-        "verification_scope": "Live YouTube oEmbed title and channel, watch-page duration metadata, and published title/description checked for topical fit. Playback not tested.",
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
         "playback_verified": false,
-        "evidence_url": "https://www.youtube.com/watch?v=jS1CKhALUBQ"
+        "evidence_url": "https://www.youtube.com/watch?v=TLInuAorxqE"
       },
       {
         "title": "Naive Bayes, Clearly Explained!!!",

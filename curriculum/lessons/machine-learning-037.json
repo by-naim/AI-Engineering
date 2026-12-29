@@ -24,7 +24,22 @@
         "08:17–16:07 preprocessing/EDA; 16:07 train-test split; 22:10–25:50 model evaluation"
       ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Machine Learning Tutorial Python - 8:  Logistic Regression (Binary Classification)",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=zM4VZR0px8E",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Small binary classification example; extend it to the lesson's complete project, including preprocessing and evaluation.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=zM4VZR0px8E"
+      }
+    ],
     "readings": [
       {
         "title": "Column Transformer with Mixed Types (Titanic classification)",

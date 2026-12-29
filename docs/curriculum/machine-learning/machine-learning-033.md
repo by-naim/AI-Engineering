@@ -69,6 +69,12 @@ No separate math notes listed; follow the lesson resources where applicable.
   - 21:35 pipeline strategy; 30:00 pipeline creation
   - Scope: YouTube creator metadata verified; playback and exact runtime not tested.
 
+## Optional alternatives
+
+- [How do I encode categorical features using scikit-learn?](<https://www.youtube.com/watch?v=irHhDMbw3xo>) · Data School · Runtime not confirmed
+  - 15:01 ColumnTransformer; watch the relevant pipeline example only
+  - Scope: ColumnTransformer and Pipeline with safe cross-validation.
+
 Next in this module: [Calibration and threshold selection](<machine-learning-040.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-033.json)

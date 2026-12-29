@@ -23,6 +23,20 @@
     },
     "alternative_videos": [
       {
+        "title": "Machine Learning Tutorial Python - 13:  K Means Clustering Algorithm",
+        "creator": "codebasics",
+        "url": "https://www.youtube.com/watch?v=EItlUEPCIzM",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Hands-on sklearn clustering; compare scaling and validation in the lesson task.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=EItlUEPCIzM"
+      },
+      {
         "title": "StatQuest: K-means clustering",
         "creator": "StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=4b5d3muPQmA",

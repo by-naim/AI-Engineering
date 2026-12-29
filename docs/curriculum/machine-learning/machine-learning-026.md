@@ -67,6 +67,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
+- [Hierarchical Clustering in python- Machine Learning Tutorial with Python -Part 14](<https://www.youtube.com/watch?v=UPjzOJBvgwE>) · Krish Naik · Runtime not confirmed
+  - Scope: Python hierarchical clustering reference; use current estimator documentation.
 - [StatQuest: Hierarchical Clustering](<https://www.youtube.com/watch?v=7xHsRkOdVwo>) · StatQuest with Josh Starmer · 11:19
   - Scope: Creator-index verification; playback not tested.
 

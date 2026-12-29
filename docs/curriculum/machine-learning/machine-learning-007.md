@@ -71,6 +71,11 @@ No separate math notes listed; follow the lesson resources where applicable.
 - [Train/Dev/Test Sets (C2W1L01)](<https://www.youtube.com/watch?v=1waHlpKiNyY>) · DeepLearningAI · 12:05
   - Scope: Covers split purpose, not every leakage pattern.
 
+## Optional alternatives
+
+- [Machine Learning Tutorial Python - 7: Training and Testing Data](<https://www.youtube.com/watch?v=fwY9Qv96DJY>) · codebasics · Runtime not confirmed
+  - Scope: Hands-on train_test_split; the official reading covers validation and leakage separately.
+
 Next in this module: [Missing values and outliers](<machine-learning-003.md>)
 
 [Source JSON](../../../curriculum/lessons/machine-learning-007.json)

@@ -25,7 +25,22 @@
         "03:33 mean/median imputation; 17:15 scikit-learn imputation"
       ]
     },
-    "alternative_videos": [],
+    "alternative_videos": [
+      {
+        "title": "Handling Missing Data Easily Explained| Machine Learning",
+        "creator": "Krish Naik",
+        "url": "https://www.youtube.com/watch?v=P_iMSYQnqac",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional alternate explanation or practical reference; not required for completion.",
+        "coverage_note": "Missing-data intuition and Python imputation; fit preprocessing on training data only.",
+        "verified": true,
+        "verification_date": "2026-12-29",
+        "verification_scope": "Public YouTube search index title, channel and topic description verified. Exact spoken language, duration and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=P_iMSYQnqac"
+      }
+    ],
     "readings": [
       {
         "title": "Imputation of missing values",

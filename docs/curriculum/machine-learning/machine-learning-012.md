@@ -66,8 +66,8 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 ## Optional alternatives
 
-- [Logistic Regression Part 3 | Sigmoid Function | 100 Days of ML](<https://www.youtube.com/watch?v=ehO0-6i9qD4>) · CampusX · 40:44
-  - Scope: Optional sigmoid intuition before implementation.
+- [Logistic Regression Practical Implementation In Python|Krish Naik|Hindi](<https://www.youtube.com/watch?v=n40hS9tQmcY>) · Krish Naik Hindi · Runtime not confirmed
+  - Scope: Binary classification implementation with Python; check held-out classification metrics.
 - [StatQuest: Logistic Regression](<https://www.youtube.com/watch?v=yIYKR4sgzI8>) · StatQuest with Josh Starmer · 8:47
   - Scope: Creator-index verification; playback not tested.
 

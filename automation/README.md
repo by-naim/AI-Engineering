@@ -37,7 +37,7 @@ updates from this Telegram bot at the same time (polling and webhooks conflict).
 # Explicit one-off send of the current lesson to your configured private DM
 python -m automation.assistant deliver
 
-# Interactive commands only; does not schedule outbound delivery
+# Interactive commands and explicitly enabled scheduled learning
 python -m automation.assistant poll
 ```
 
@@ -48,12 +48,20 @@ delivery is off until you explicitly set a mode in your private Telegram chat:
 | --- | --- |
 | `/settings demand` | No automatic notifications. Use `/today` whenever you want. |
 | `/settings gentle HH:MM` | At most one short reminder about your current topic that local day. |
-| `/settings scheduled HH:MM` | At most one delivery of the current lesson that local day. |
+| `/settings scheduled HH:MM` | One full lesson per day; the personal 07:00 setting can include the coach below. |
+| `/settings coach on\|off` | Toggle the extra learning check-ins and automatic public GitHub practice inspection. |
 
-Times are in Asia/Dhaka. Only the current day's 30-minute delivery window is
-eligible; there is no catch-up after sleep or downtime. No response is required
-to stop follow-ups: there are none. One runtime and a persistent disk are
-required. `/rest` silences the current local day, `/snooze 2h` silences a
+Times are in Asia/Dhaka. In this learner's existing `/settings scheduled 07:00`
+mode, the enabled coach uses four **logical notification windows**:
+07:00 (full lesson), 12:00 (small coding prompt), 17:00 (minimum checklist),
+21:00 (reflection, relevant gaps and optional revision). This is a 5/5/4-hour
+daytime cadence with an overnight break. A long message may be split by
+Telegram's size limit. Each window lasts 30 minutes; missed reminders are never
+backfilled. An already-delivered morning lesson or follow-up is not resent.
+The 19:00 legacy hook is suppressed when the coach is on; disabling the coach
+restores the previous 07:00 lesson and optional legacy 19:00 hook. Other
+notification modes and times do not start GitHub checks.
+One runtime with a private persistent disk is required. `/rest` silences the current local day, `/snooze 2h` silences a
 bounded interval, `/pause` silences indefinitely, and `/resume` clears
 suppression without changing the active topic, quiz, or chosen mode.
 `/today` still works while reminders are suppressed. A queued pause, rest,
@@ -107,11 +115,84 @@ learner's in-bot language. Telegram clients choose their native command menu
 using their own interface locale.
 
 For a deployment that already has the optional 19:00 Asia/Dhaka follow-up
-hook, it can invoke
-`python3 -m automation.evening_followup --db /data/storage/progress.sqlite3`
-instead of the old English-only hook. This preserves its existing ledger
-key and respects the existing morning, pause, rest, snooze and revision
-preferences. Do not add a second host scheduled command to replace the old one.
+hook, it may continue invoking
+`python3 -m automation.evening_followup --db /data/storage/progress.sqlite3`.
+When the coach is enabled, that invocation is a safe no-op; otherwise it
+preserves the existing date-and-slot ledger and low-pressure rotating prompts.
+The new 12:00, 17:00 and 21:00 check-ins are handled by the existing polling
+worker, not new cron jobs. Do not start a second worker. After merging, update
+the deployed checkout and restart the **same** worker with the existing secret
+environment and SQLite path. Verify its scheduled 07:00 mode and coach setting
+through /settings.
+
+## GitHub practice evidence and topic coaching
+
+The tracker only reads the public default-branch history of
+`by-naim/AI-Engineering` (`main`). The initial cursor is the verified repository
+head at the time of the learner's request (commit `570852023c2aad53aadd0f23d494a523d15e1010`).
+Subsequent learner-account-linked, non-merge commits are inspected in order;
+repository metadata, README, automation, tests and curriculum edits do not
+count as practice. The bot cannot establish who typed code or prove mastery,
+and it does not execute any committed code, inspect credentials, or access
+other repositories. It only reads bounded Python source and notebook code cells,
+ignoring markdown, cell outputs and comments. Subsequent output-only notebook edits are deduplicated using a source fingerprint. It saves recognized static
+indicators, paths, commit IDs review-observation dates and status in the private SQLite database.
+
+For reliable topic matching, save code under
+`practice/MODULE/TOPIC_ID/`, for example
+`practice/machine-learning/machine-learning-008/linear.py` or an `.ipynb`.
+Known existing named practice folders (including linear-regression, logistic-regression
+and knn) are supported; ambiguous paths are reported as unmapped rather than
+attributed to the active topic. Notebook source over 3 MiB or unsupported,
+invalid and unparseable source cannot establish indicators; clearing large
+notebook outputs or committing a small Python script helps. The tracker
+reports observed indicators and **not-yet-observed** indicators, not verified
+correctness, execution results, or a score. Each of the 41 ML lessons has an
+authored minimum static checklist and related-topic recommendations; selected
+foundation, DL and CV lessons also have specialized checklists. Other topics
+use existing curriculum tasks and acceptance criteria, not invented checks.
+
+Each scheduled window checks for new commits, then combines new practice
+evidence into the existing reminder. Between regular reminders, the same worker
+checks at most once per 30-minute window from 07:30 until 21:00. Idle checks
+only read the branch head and are silent; actual practice changes may yield a
+separate grouped evidence update (maximum three standalone updates per local
+day; overflow remains queued for regular reminders). No overnight polling,
+catch-up notifications or one-message-per-commit spam.
+Commits on other branches or not linked to the learner's GitHub login are not
+automatically counted. The tracker reads at most 100 recent commits and
+processes at most four commits per check, with up to 12 source files per check
+(larger source batches resume during the next check). If history was
+rewritten or the cursor is not within 100 commits, or an individual commit
+contains 300 or more changed files, the tracker explicitly reports an incomplete
+review instead of silently advancing. A temporary API error in an idle check remains silent and leaves the cursor
+and previously inspected evidence available for a future retry. No external AI
+service, API token or paid infrastructure is required.
+
+- `/tracking` shows the status and queued evidence; `/tracking check` explicitly
+  requests an immediate read-only scan. `/tracking reset` explicitly initializes
+  a new cursor on the next scan and skips the intervening unreviewed history;
+  existing static evidence and learner progress remain.
+- `/progress` and `/report` distinguish observed GitHub practice files and the last seven days of observed practice commits from learner-confirmed completion.
+- `/checklist [TOPIC_ID]` shows the evidence, minimum practice, lesson task,
+  acceptance criterion, related lessons and actual gate status.
+- When switching via /goto, /back, /return or /defer, the previous incomplete
+  lesson's minimum checks and related topics are shown; on Tuesday and Friday
+  evenings the latest unfinished previous topic can be recalled again.
+- At least practice confirmation and the existing assessment gate are required
+  before the bot suggests /next. Completion remains learner-confirmed; it is
+  never inferred from commits or an AI-generated score, and switching topics
+  never automatically completes prior work.
+- Pause/rest/snooze or coach off suppresses automated GitHub checks and follow-ups.
+  Explicit /tracking check is available on demand. Persisted slot snapshots and
+  the existing Telegram delivery ledger deduplicate messages across restarts.
+
+Every Machine Learning lesson includes a separately sourced optional video
+reference in addition to its existing primary resource. StatQuest is retained
+as an optional conceptual alternative where available, never a requirement.
+The new references use publicly indexed title/channel/description evidence;
+playback, exact duration and spoken language were not independently tested.
+Current official documentation remains authoritative for APIs.
 
 ## Direct topic navigation
 

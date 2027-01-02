@@ -38,6 +38,9 @@ class Bot:
         self.quiz_index = 0
         self.responses = {}
         self.quiz_topic = None
+        # Plain text is an answer only after this process explicitly showed a
+        # pending question. Saved attempts survive worker restarts; /quiz rearms.
+        self.quiz_reply_context = None
 
     def handle_update(self, update):
         message = update.get("message") or {}
@@ -47,14 +50,38 @@ class Bot:
                 or sender.get("id") != self.chat_id or sender.get("is_bot")):
             return None
         text = message.get("text")
-        if not isinstance(text, str) or not text.startswith("/"):
+        if not isinstance(text, str) or not text.strip():
             return None
-        command, _, args = text.strip().partition(" ")
-        if "@" in command:
-            return None
+        text = text.strip()
+        if not text.startswith("/"):
+            current = self.engine.current()
+            # Do not turn unrelated chat text into a quiz attempt. Only the
+            # current, explicitly displayed pending question may consume it.
+            if not current or not self._load_quiz(current) or self.quiz_index >= len(self.quiz):
+                return None
+            context = (current["topic_id"], self.quiz_index)
+            if self.quiz_reply_context != context:
+                return self._ui(
+                    "Your quiz is saved. Use /quiz to resume, or /answer YOUR ANSWER. This message was not recorded as an answer.",
+                    "তোমার কুইজ সেভ আছে। /quiz লিখে আবার প্রশ্ন খোলো, অথবা /answer দিয়ে উত্তর দাও। এই মেসেজটি উত্তর হিসেবে সেভ হয়নি।")
+            if text.casefold() in {"next", "skip", "পরেরটা", "পরের প্রশ্ন"}:
+                return self._ui(
+                    "Answer the current question to receive the next one. Use /hint for help or /quiz pause to continue later.",
+                    "বর্তমান প্রশ্নের উত্তর দিলেই পরের প্রশ্ন আসবে। সাহায্যের জন্য /hint, পরে করতে /quiz pause লিখো।") + "\n\n" + self._show_quiz_item()
+            command, args = "/answer", text
+        else:
+            # Split on arbitrary whitespace so /answer on its own line followed
+            # by a multi-line response works as an ordinary answer.
+            parts = text.split(maxsplit=1)
+            command = parts[0].lower()
+            args = parts[1].strip() if len(parts) > 1 else ""
+            if "@" in command:
+                return None
         try:
-            return self.command(command.lower(), args.strip())
+            return self.command(command, args)
         except ValueError as error:
+            if command in {"/next", "/done"} and str(error) == "Confirm both practice and assessment before completing the lesson.":
+                return self._next_requirements()
             return error_bn(str(error)) if self.lang == "bn" else str(error)
 
     @property
@@ -150,13 +177,54 @@ class Bot:
 
     def _show_quiz_item(self):
         if self.quiz_index >= len(self.quiz):
+            self.quiz_reply_context = None
             return self._ui(
                 "Assessment review complete. Check your own answers and implementation against the "
-                "lesson. If satisfied, use /assessed yes. Objective answers are checked separately.",
+                "lesson. If satisfied, use /assessed yes. Objective answers are checked separately. "
+                "Confirm actual practice with /practiced, then /next.",
                 "কুইজ শেষ। লেসনের সঙ্গে নিজের উত্তর ও কোড মিলিয়ে নাও। ঠিক থাকলে /assessed yes লিখো। "
-                "বিকল্পভিত্তিক প্রশ্নের উত্তর আলাদাভাবে যাচাই হয়।")
+                "বিকল্পভিত্তিক প্রশ্নের উত্তর আলাদাভাবে যাচাই হয়। "
+                "কোডিং অনুশীলন সত্যিই শেষ হলে /practiced লিখে /next দাও।")
+        self.quiz_reply_context = (self.quiz_topic, self.quiz_index)
         header = self._ui("Question", "প্রশ্ন")
-        return f"{header} {self.quiz_index + 1}/{len(self.quiz)}\n{format_question(self.quiz[self.quiz_index])}"
+        q = self.quiz[self.quiz_index]
+        how = (self._ui("Reply with a choice letter (A/B/…) or /answer A.",
+                        "সরাসরি অপশনের অক্ষর (A/B/…) পাঠাও, অথবা /answer A লিখো।") if q.objective else
+               self._ui("Reply in your own words (or use /answer YOUR ANSWER).",
+                        "নিজের ভাষায় সরাসরি উত্তর পাঠাও, অথবা /answer দিয়ে উত্তর লিখো।"))
+        footer = self._ui("The next question appears automatically. /hint · /quiz pause",
+                          "উত্তর দিলেই পরের প্রশ্ন আসবে। /hint · /quiz pause")
+        return f"{header} {self.quiz_index + 1}/{len(self.quiz)}\n{format_question(q)}\n\n{how}\n{footer}"
+
+    def _next_requirements(self):
+        """Explain the actual unmet gates; never mark a topic complete here."""
+        status = self.engine.status()
+        current = status["current"]
+        lines = [self._ui("Confirm both practice and assessment before completing the lesson.",
+                          "পরের টপিকে যাওয়ার আগে যা বাকি:")]
+        lines.append(self._ui("Practice: confirmed." if status["practice_confirmed"] else
+                              "Practice: run and check your work, then use /practiced.",
+                              "অনুশীলন: নিশ্চিত হয়েছে।" if status["practice_confirmed"] else
+                              "অনুশীলন: কোড চালিয়ে যাচাই করলে /practiced লিখো।"))
+        pending = False
+        if status["assessment_confirmed"]:
+            lines.append(self._ui("Assessment: confirmed.", "কুইজ ও যাচাই: নিশ্চিত হয়েছে।"))
+        elif current and self._load_quiz(current):
+            count = len(self.quiz)
+            pending = self.quiz_index < count
+            lines.append(self._ui(
+                f"Quiz: {self.quiz_index}/{count} answered. Finish the questions." if pending else
+                "Quiz answered. Review your work and use /assessed yes (or /quiz reset to retry a failed objective quiz).",
+                f"কুইজ: {self.quiz_index}/{count} উত্তর দেওয়া হয়েছে। বাকি প্রশ্ন শেষ করো।" if pending else
+                "কুইজের উত্তর দেওয়া হয়েছে। নিজের কাজ যাচাই করে /assessed yes লিখো (স্কোর কম হলে /quiz reset)।"))
+        else:
+            lines.append(self._ui("Assessment: use /quiz, answer the questions, then /assessed yes.",
+                                  "কুইজ: /quiz দিয়ে শুরু করো, প্রশ্নের উত্তর দিয়ে /assessed yes লিখো।"))
+        lines.append(self._ui("Not ready? /defer sets this topic aside without completing it.",
+                              "এখন প্রস্তুত না হলে /defer দিয়ে টপিকটি অসম্পূর্ণ অবস্থায় পরে রাখো।"))
+        if pending:
+            lines.extend(("", self._show_quiz_item()))
+        return "\n".join(lines)
 
     def _topic_line(self, row):
         if row["completed"]:
@@ -203,6 +271,7 @@ class Bot:
     def _navigation_result(self, lesson):
         # Discard only process-local quiz variables; stored per-topic attempts remain intact.
         self.quiz, self.quiz_index, self.responses, self.quiz_topic = None, 0, {}, None
+        self.quiz_reply_context = None
         name = f"{lesson['topic_id']} · {lesson['title']}"
         if self.engine.is_completed(lesson["topic_id"]):
             return self._ui(f"Active review: {name}. Already completed; progress is unchanged. Use /today or /back.",
@@ -211,6 +280,10 @@ class Bot:
                         f"বর্তমান টপিক: {name}। আগের টপিকের অগ্রগতি বদলায়নি। পড়তে /today, ফিরতে /back লিখো।")
 
     def command(self, cmd, arg=""):
+        # Other commands leave the saved quiz intact but end conversational
+        # answer capture, avoiding accidental submissions on topic switches.
+        if cmd not in {"/quiz", "/answer", "/hint", "/next", "/done"}:
+            self.quiz_reply_context = None
         e = self.engine
         current = e.current()
         if cmd == "/language":
@@ -409,17 +482,27 @@ class Bot:
         if cmd == "/interview":
             return self._bullets(current["assessment"]["interview"])
         if cmd == "/quiz":
-            self._load_quiz(current, start=True, reset=arg == "reset")
+            choice = arg.casefold()
+            if choice == "pause":
+                self.quiz_reply_context = None
+                return self._ui("Quiz paused. Your answers are saved. Use /quiz to resume.",
+                                "কুইজে বিরতি দেওয়া হয়েছে। আগের উত্তর সেভ আছে। /quiz লিখে আবার শুরু করো।")
+            if choice not in {"", "reset"}:
+                return self._ui("Use /quiz, /quiz pause or /quiz reset.", "/quiz, /quiz pause বা /quiz reset লিখো।")
+            self._load_quiz(current, start=True, reset=choice == "reset")
             return self._show_quiz_item()
         if cmd in {"/hint", "/answer"}:
-            if not self._load_quiz(current) or not self.quiz or self.quiz_index >= len(self.quiz):
+            if not self._load_quiz(current):
                 return self._ui("Start the current lesson assessment with /quiz.", "বর্তমান লেসনের কুইজ শুরু করতে /quiz লিখো।")
+            if self.quiz_index >= len(self.quiz):
+                return self._show_quiz_item()
             q = self.quiz[self.quiz_index]
             if cmd == "/hint":
-                return hint(q, lang=self.lang)
+                return hint(q, lang=self.lang) + "\n\n" + self._show_quiz_item()
             result = grade(q, arg)
             if not result.submitted:
-                return self._ui("No valid answer recorded. Enter an option or your own answer.", "উত্তর সেভ হয়নি। অপশন বেছে নাও বা নিজের উত্তর লিখো।")
+                return self._ui("No valid answer recorded. Enter an option or your own answer.",
+                                "উত্তর সেভ হয়নি। অপশন বেছে নাও বা নিজের উত্তর লিখো।") + "\n\n" + self._show_quiz_item()
             # Raw free text is never stored; only objective selections are retained for scoring.
             if result.correct is not None:
                 self.responses[str(self.quiz_index + 1)] = result.selected
@@ -448,6 +531,7 @@ class Bot:
             self.preferences.clear_quiz(finished)
             self.quiz = None
             self.quiz_topic = None
+            self.quiz_reply_context = None
             self.responses = {}
             nxt = e.current()
             message = self._ui(f"Completed {finished['title']}. ", f"শেষ করেছ: {finished['title']}। ") + (self._ui(f"Next: {nxt['title']}.", f"পরের টপিক: {nxt['title']}।") if nxt else (self._ui("No active topic. Use /return to pick up a topic you set aside.", "বর্তমানে কোনো টপিক চালু নেই। পরে রাখা টপিক ধরতে /return লিখো।")

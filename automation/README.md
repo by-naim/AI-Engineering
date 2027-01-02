@@ -235,13 +235,22 @@ artifacts, and Python indicators never establish deployment or mastery.
 ## Study workflow
 
 1. Use /today, choose /mode quick, standard, or deep, and do the exercise.
-2. Use /quiz, /hint, and /answer. Objective questions are graded only after
-   submission. Free text and code are self-assessed, never scored by a model.
+2. Use /quiz, then reply directly with your answer (e.g. B for multiple choice,
+   or your own explanation for open questions). /answer ANSWER still works,
+   including multi-line answers. The next question appears automatically.
+   /hint shows guidance and the current question; invalid answers do not advance.
+   /quiz pause leaves the attempt saved, and /quiz resumes without resetting.
+   A worker restart or an unrelated command disarms plain replies; use /quiz
+   or /answer to safely resume the saved question. Objective questions are
+   graded only after submission. Free text is not stored and is self-assessed,
+   never scored by a model.
 3. After reviewing your answers and running your work, use /assessed yes and
    /practiced. Optionally add a real GitHub commit URL to /practiced; the
    assistant validates its format but doesn't claim to have verified its content.
 4. /next (or /done) advances only with both confirmations and at least 80% on lessons
-   with objective questions. Most existing lessons have qualitative questions,
+   with objective questions. If blocked, /next lists the exact unmet gates and shows
+   the pending question when available. Use /defer to set a topic aside without
+   marking it complete. Most existing lessons have qualitative questions,
    so they use self-assessment; the first lesson has a real scored example.
 5. /defer sets the current topic aside without a deadline. /return or
    /return TOPIC picks it up where you left off; /return list shows the choices.

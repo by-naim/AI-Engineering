@@ -1,0 +1,93 @@
+{
+  "topic_id": "llm-016",
+  "title": "LLM API integration and reliable clients",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-013",
+    "llm-002",
+    "llm-004"
+  ],
+  "related_topics": [
+    "llm-004",
+    "llm-008",
+    "modern-ai-013"
+  ],
+  "objectives": [
+    "Distinguish provider API calls from local inference; handle structured results and token usage.",
+    "Implement a bounded client with timeout, limited retries, failure handling and credential isolation."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Build Hour: Responses API",
+      "creator": "OpenAI",
+      "url": "https://www.youtube.com/watch?v=hNr5EebepYs",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Provider-specific advanced demonstration; focus on request/response and tool interface. Use a mock and current quickstart for core practice.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=hNr5EebepYs",
+      "publication_date": "2025-10-14",
+      "sections": [
+        "Request/response integration and multiple tool calls."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "OpenAI API developer quickstart",
+        "url": "https://developers.openai.com/resources/guides",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "OpenAI API error codes",
+        "url": "https://developers.openai.com/api/docs/guides/error-codes?trk=public_post_comment-text",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Create a deterministic provider stub with text, structured output, usage counts, refused output, timeout and rate-limited response fixtures. Use no real API key."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create an adapter with a configurable model ID, explicit timeout and parsed result; isolate the provider behind an injectable interface.",
+      "Simulate 429 and timeout with bounded retries/backoff and test non-retryable errors. Record usage and estimated cost from configurable rates, without hard-coding current prices."
+    ],
+    "repository_path": "practice/llm/llm-016/",
+    "acceptance_criteria": [
+      "Save a local runnable mock demo and tests for malformed output, failure and successful response. Never log API keys or sensitive prompts.",
+      "Optional: use an authorized free/local model or a real provider only after checking cost, but no paid call is required.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "What is the difference between a model's tokens and HTTP response size?",
+      "Which errors should not be retried blindly?"
+    ],
+    "interview": [
+      "How would you switch LLM providers without changing business logic?"
+    ],
+    "coding": [
+      "Test a stub that fails twice then succeeds; verify the attempt limit."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

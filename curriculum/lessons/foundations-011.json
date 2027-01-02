@@ -1,0 +1,91 @@
+{
+  "topic_id": "foundations-011",
+  "title": "Git and GitHub engineering workflow",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-002"
+  ],
+  "related_topics": [
+    "foundations-012",
+    "foundations-015",
+    "applied-ai-012"
+  ],
+  "objectives": [
+    "Use commits, diffs, branches and safe merges to track experiments.",
+    "Separate source, data, credentials and generated artifacts; document a reproducible change."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Git Tutorial for Beginners: Command-Line Fundamentals",
+      "creator": "Corey Schafer",
+      "url": "https://www.youtube.com/watch?v=HVsySz-h9r4",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Use command-line basics; practise modern git switch and safe conflict resolution using current docs.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=HVsySz-h9r4",
+      "publication_date": "2015-08-03",
+      "sections": [
+        "Record changes, examine history and work with branches."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Pro Git: recording changes",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository.html",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "Pro Git: branching and merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Create a disposable local repository with two small Python files, a README and a fake .env.example containing no real keys."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create a baseline commit, make a focused branch, inspect the diff, resolve a deliberately created merge conflict and merge locally.",
+      "Write a .gitignore excluding environments, .env and generated artifacts. Inspect git status before staging; document a PR-style change summary."
+    ],
+    "repository_path": "practice/foundations/foundations-011/",
+    "acceptance_criteria": [
+      "Show a git log and diff from the disposable repo, one resolved conflict and evidence that an ignored dummy .env was not tracked.",
+      "Keep the real learning repository's history untouched; save the workflow record and small Python practice file.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "What is the difference between the working tree, staging area and commit?",
+      "When would you revert rather than rewrite shared history?"
+    ],
+    "interview": [
+      "Describe a safe way to review and roll back a failed model experiment."
+    ],
+    "coding": [
+      "Repeat the branch and merge steps from memory in a new disposable repository."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -62,4 +62,6 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Plot loss and verify convergence for a suitable step size.
 
+Next in this module: [Git and GitHub engineering workflow](<foundations-011.md>)
+
 [Source JSON](../../../curriculum/lessons/foundations-008.json)

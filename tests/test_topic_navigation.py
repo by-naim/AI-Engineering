@@ -69,7 +69,7 @@ class NavigationTests(TestCase):
                 self.assertIn(lesson["topic_id"], response)
             self.assertIn("সম্পন্ন হয়নি", response)
             self.assertNotIn("foundations-001", response)
-        self.assertEqual(len(self.engine.topic_catalog()), 175)
+        self.assertEqual(len(self.engine.topic_catalog()), 186)
         self.assertRegex(self.send("/topics invalid"), "মডিউল")
         self.assertEqual(self.active(), "foundations-001")
 

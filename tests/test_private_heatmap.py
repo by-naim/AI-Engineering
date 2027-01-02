@@ -80,7 +80,7 @@ class PrivateHeatmapTests(TestCase):
         self.assertEqual(self.current_count(), 1)
         self.reopen()
         heatmap = self.message("/heatmap")
-        self.assertIn("Topics completed: 1/175", heatmap)
+        self.assertIn("Topics completed: 1/186", heatmap)
         self.assertIn("Days with recorded activity: 2", heatmap)
         self.assertNotIn("https://", heatmap)
         self.assertEqual(len(split_text(heatmap)), 1)

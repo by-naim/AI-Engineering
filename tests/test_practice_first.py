@@ -20,7 +20,7 @@ class PracticeFirstTests(unittest.TestCase):
         cls.ml = dict(cls.modules)["machine-learning"]
 
     def test_resource_policy(self):
-        self.assertEqual(len(self.lessons), 175)
+        self.assertEqual(len(self.lessons), 186)
         self.assertEqual(len(self.ml), 41)
         preferred = 0
         for lesson in self.lessons:

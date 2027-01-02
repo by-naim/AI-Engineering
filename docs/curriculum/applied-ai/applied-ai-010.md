@@ -63,4 +63,6 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Write a reproducible incident analysis for a simulated model failure without copying a tutorial.
 
+Next in this module: [Docker and local AI service deployment](<applied-ai-011.md>)
+
 [Source JSON](../../../curriculum/lessons/applied-ai-010.json)

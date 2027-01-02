@@ -1,0 +1,93 @@
+{
+  "topic_id": "modern-ai-013",
+  "title": "LangChain tool-using agent integration",
+  "status": "ready",
+  "prerequisites": [
+    "llm-016",
+    "modern-ai-008",
+    "modern-ai-011"
+  ],
+  "related_topics": [
+    "modern-ai-008",
+    "modern-ai-011",
+    "modern-ai-014"
+  ],
+  "objectives": [
+    "Contrast a deterministic workflow with a tool-calling agent.",
+    "Create an agent using LangChain and a restricted tool registry; test bounded execution and invalid tool calls."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Create your first AI agent with LangChain: Complete course for beginners",
+      "creator": "Pentiminax",
+      "url": "https://www.youtube.com/watch?v=p9uBCprzYUU",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "The video uses OpenRouter; avoid real keys and provider billing. Follow the current LangChain agents docs and use a deterministic model stub.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=p9uBCprzYUU",
+      "publication_date": "2026-06-11",
+      "sections": [
+        "Connect a model, define tools, invoke an agent and read the output."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "LangChain agents",
+        "url": "https://docs.langchain.com/oss/python/langchain/agents",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "LangGraph Graph API",
+        "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "A local catalog of six fictitious dataset records and scripted model responses requesting allowed and disallowed tools. No internet or paid API."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Build a read-only lookup tool with validated input and a LangChain agent using an injectable local/fake model.",
+      "Set a maximum step/recursion budget, test a failing tool and an unknown tool; require explicit human approval before any future side effects."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-013/",
+    "acceptance_criteria": [
+      "Save a trace of the correct tool call and a blocked or failed call, plus tests proving termination and no unapproved actions.",
+      "Record the framework version; separate model decisions from deterministic tool validation.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "When is a deterministic workflow preferable to an agent?",
+      "Why are model-generated tool arguments untrusted?"
+    ],
+    "interview": [
+      "Explain how to constrain an agent that has access to third-party tools."
+    ],
+    "coding": [
+      "Add a second read-only tool and verify that a malicious or invalid argument is rejected."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

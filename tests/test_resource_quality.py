@@ -27,7 +27,7 @@ class ResourceQualityTests(unittest.TestCase):
     def test_scope_and_index(self):
         plan = json.loads((ROOT / 'curriculum/roadmap.json').read_text())
         self.assertEqual(len(plan['modules']), 10)
-        self.assertEqual(sum(len(m['topics']) for m in plan['modules']), 175)
+        self.assertEqual(sum(len(m['topics']) for m in plan['modules']), 186)
         self.assertEqual((ROOT / 'RESOURCE_INDEX.md').read_text(encoding='utf-8'), render())
 
     def test_resources_and_readiness(self):
@@ -67,7 +67,7 @@ class ResourceQualityTests(unittest.TestCase):
 
     def test_completed_resource_library_has_no_pending_lessons(self):
         paths = sorted((ROOT / 'curriculum/lessons').glob('*.json'))
-        self.assertEqual(len(paths), 175)
+        self.assertEqual(len(paths), 186)
         for path in paths:
             with self.subTest(lesson=path.stem):
                 d = json.loads(path.read_text(encoding='utf-8'))

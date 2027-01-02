@@ -14,6 +14,13 @@ from automation.assessment import grade, questions, score
 MODES = ("quick", "standard", "deep")
 REVISION_INTERVALS = (1, 3, 7, 14, 30)
 REVIEW_LIMIT = 3
+# New topic IDs in the 2027 roadmap expansion. Preserve the implicit active
+# lesson only when an existing DB is upgraded from the preceding curriculum.
+ENGINEERING_2027_ADDITIONS = frozenset({
+    "foundations-011", "foundations-012", "foundations-013", "foundations-014",
+    "foundations-015", "llm-016", "modern-ai-013", "modern-ai-014",
+    "applied-ai-011", "applied-ai-012", "applied-ai-013",
+})
 
 
 def _local_today():
@@ -73,6 +80,7 @@ class Engine:
                 self._lessons[topic_id] = lesson
                 self._topic_modules[topic_id] = module
         with self._db() as conn:
+            had_sequence = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='learning_sequence'").fetchone() is not None
             conn.executescript("""
                 CREATE TABLE IF NOT EXISTS settings (
                     id INTEGER PRIMARY KEY CHECK(id = 1),
@@ -142,6 +150,30 @@ class Engine:
                 INSERT OR IGNORE INTO learning_activity (day, topic_id, kind)
                 SELECT day, topic_id, 'revision' FROM revision_log
             """)
+            self._preserve_curriculum_selection(conn, had_sequence)
+
+    def _preserve_curriculum_selection(self, conn, had_sequence):
+        """One-time additive migration; never creates completion or study activity."""
+        if not ENGINEERING_2027_ADDITIONS.issubset(self._lessons):
+            return
+        conn.execute("CREATE TABLE IF NOT EXISTS curriculum_upgrades (name TEXT PRIMARY KEY)")
+        if conn.execute("SELECT 1 FROM curriculum_upgrades WHERE name='engineering-2027'").fetchone():
+            return
+        if had_sequence:
+            selected = self._selection(conn)["selected_topic"]
+            unavailable = self._done_ids(conn) | self._deferred_ids(conn)
+            valid_selection = selected in self._lessons and (
+                selected not in unavailable or (self._is_direct(conn) and selected in self._done_ids(conn)))
+            if not valid_selection:
+                previous = next((tid for tid in self._lessons if tid not in unavailable
+                                 and tid not in ENGINEERING_2027_ADDITIONS), None)
+                current = self._current(conn)
+                if previous and current and current["topic_id"] != previous:
+                    conn.execute("UPDATE learning_sequence SET selected_topic=? WHERE id=1", (previous,))
+                    # Continue forward from the previous active lesson instead of
+                    # forcing new foundation work in the middle of an active track.
+                    self._set_direct(conn, True)
+        conn.execute("INSERT INTO curriculum_upgrades VALUES ('engineering-2027')")
 
     @contextmanager
     def _db(self, write=False):

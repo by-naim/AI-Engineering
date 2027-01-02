@@ -16,7 +16,7 @@ python -m automation.assistant preview
 python -m automation.assistant report
 ```
 
-Regenerate the 175 lesson pages and 11 indexes with
+Regenerate the 186 lesson pages and 11 indexes with
 `python -m automation.lessons`. The generated tree can be used by MkDocs later.
 The generator preserves practice notebooks. A missing formal prerequisite or
 math note is shown as missing, not filled in by invention.
@@ -194,6 +194,23 @@ The new references use publicly indexed title/channel/description evidence;
 playback, exact duration and spoken language were not independently tested.
 Current official documentation remains authoritative for APIs.
 
+## 2027 application engineering additions
+
+The existing 175 lesson IDs, relative order, learning resources and assessments
+are unchanged. The eleven additions cover Git, Linux/venv, HTTP, FastAPI,
+pytest, LLM APIs, LangChain agents, MCP, Docker, CI/CD and LLM observability.
+See [the 2027 skill map](../docs/engineering-roadmap-2027.md) for the recommended
+optional bridge sequence and exact topic IDs.
+
+Use `/search FastAPI`, `/goto foundations-014`, and `/checklist foundations-014`.
+A one-time SQLite migration preserves the old implicit active topic if a newly
+added lesson would otherwise displace it; explicitly selected topics, progress,
+assessments, revisions, history and settings are unchanged. A fresh database
+uses the full updated order. The tracker recognizes canonical Python/notebook
+paths for the new lessons and authored related topics. Git, shell, Docker and
+CI YAML are manual evidence; the tracker does not execute or inspect those
+artifacts, and Python indicators never establish deployment or mastery.
+
 ## Direct topic navigation
 
 - `/topics` lists all ten modules with completed/total counts and the module command.
@@ -218,13 +235,22 @@ Current official documentation remains authoritative for APIs.
 ## Study workflow
 
 1. Use /today, choose /mode quick, standard, or deep, and do the exercise.
-2. Use /quiz, /hint, and /answer. Objective questions are graded only after
-   submission. Free text and code are self-assessed, never scored by a model.
+2. Use /quiz, then reply directly with your answer (e.g. B for multiple choice,
+   or your own explanation for open questions). /answer ANSWER still works,
+   including multi-line answers. The next question appears automatically.
+   /hint shows guidance and the current question; invalid answers do not advance.
+   /quiz pause leaves the attempt saved, and /quiz resumes without resetting.
+   A worker restart or an unrelated command disarms plain replies; use /quiz
+   or /answer to safely resume the saved question. Objective questions are
+   graded only after submission. Free text is not stored and is self-assessed,
+   never scored by a model.
 3. After reviewing your answers and running your work, use /assessed yes and
    /practiced. Optionally add a real GitHub commit URL to /practiced; the
    assistant validates its format but doesn't claim to have verified its content.
 4. /next (or /done) advances only with both confirmations and at least 80% on lessons
-   with objective questions. Most existing lessons have qualitative questions,
+   with objective questions. If blocked, /next lists the exact unmet gates and shows
+   the pending question when available. Use /defer to set a topic aside without
+   marking it complete. Most existing lessons have qualitative questions,
    so they use self-assessment; the first lesson has a real scored example.
 5. /defer sets the current topic aside without a deadline. /return or
    /return TOPIC picks it up where you left off; /return list shows the choices.

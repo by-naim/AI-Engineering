@@ -64,4 +64,6 @@ No separate math notes listed; follow the lesson resources where applicable.
 
 - Measure forgetting after sequential toy tasks without copying a tutorial.
 
+Next in this module: [LangChain tool-using agent integration](<modern-ai-013.md>)
+
 [Source JSON](../../../curriculum/lessons/modern-ai-012.json)

@@ -421,6 +421,9 @@ class GitHubCoach:
             conn.executemany("UPDATE github_coach_event SET reported=1 WHERE id=?", [(event,) for event in events])
 
     def related(self, topic_id):
+        authored = self.lessons.get(topic_id, {}).get("related_topics")
+        if authored is not None:
+            return [self.lessons[tid] for tid in authored if tid != topic_id and tid in self.lessons]
         if topic_id.startswith("machine-learning-"):
             return [self.lessons["machine-learning-" + key] for key in RELATED_ML.get(topic_id.rsplit("-", 1)[1], ()) if "machine-learning-" + key in self.lessons]
         for _, lessons in self.modules:

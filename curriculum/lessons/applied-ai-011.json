@@ -1,0 +1,93 @@
+{
+  "topic_id": "applied-ai-011",
+  "title": "Docker and local AI service deployment",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-012",
+    "foundations-014",
+    "foundations-015"
+  ],
+  "related_topics": [
+    "applied-ai-004",
+    "applied-ai-012",
+    "applied-ai-010"
+  ],
+  "objectives": [
+    "Explain container images, processes, ports, build context, and configuration.",
+    "Package a lightweight CPU-only API with a reproducible image and a health check."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
+      "creator": "TechWorld with Nana",
+      "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Older broad Docker course. Watch only container/image and Dockerfile chapters; use current FastAPI container docs. Do not follow the paid registry/cloud segment.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "publication_date": "2020-10-21",
+      "sections": [
+        "01:58–19:40 container concepts; 42:02–57:15 local commands; 1:42:02 Dockerfile."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "FastAPI in containers: Docker",
+        "url": "https://fastapi.tiangolo.com//deployment/docker/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "FastAPI TestClient reference",
+        "url": "https://fastapi.tiangolo.com/reference/testclient/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Use the tiny FastAPI predictor and local requests. No GPU or cloud account. If Docker is unavailable, save the Dockerfile and clearly record that the image has not been built."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Create a small Dockerfile, .dockerignore and pinned dependencies; avoid baking secrets into images and run as a non-root user.",
+      "Build and run the container bound to localhost, verify /health and /predict and stop it. Try an invalid request or misconfiguration and document rollback."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-011/",
+    "acceptance_criteria": [
+      "Save Dockerfile and measured build/start result with successful health check and one failure. If Docker is not available, record the blocker and do not claim completion until the container has been tested.",
+      "Include an offline smoke-test script and explain image versioning.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does an image differ from a running container?",
+      "Why use a health check and reproducible dependencies?"
+    ],
+    "interview": [
+      "Explain your deployment and rollback plan for a small AI API."
+    ],
+    "coding": [
+      "Rebuild from a clean checkout and run the same smoke tests."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

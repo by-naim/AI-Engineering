@@ -14,3 +14,8 @@
 - [Linear algebra](foundations-006.md)
 - [Probability and statistics](foundations-007.md)
 - [Calculus and optimization](foundations-008.md)
+- [Git and GitHub engineering workflow](foundations-011.md)
+- [Linux shell and reproducible Python environments](foundations-012.md)
+- [HTTP REST and JSON API clients](foundations-013.md)
+- [FastAPI model-serving fundamentals](foundations-014.md)
+- [Automated Python and API testing](foundations-015.md)

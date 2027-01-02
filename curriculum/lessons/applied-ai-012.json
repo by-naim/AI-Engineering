@@ -1,0 +1,93 @@
+{
+  "topic_id": "applied-ai-012",
+  "title": "CI/CD and safe releases for AI services",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-011",
+    "foundations-015",
+    "applied-ai-011"
+  ],
+  "related_topics": [
+    "applied-ai-008",
+    "applied-ai-011",
+    "applied-ai-013"
+  ],
+  "objectives": [
+    "Explain continuous integration versus delivery and deployment.",
+    "Create a minimal CI pipeline for tests, artifact validation and an approval-controlled release."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Automated Testing in Python with pytest, tox, and GitHub Actions",
+      "creator": "mCoding",
+      "url": "https://www.youtube.com/watch?v=DhUpxWjOhME",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Focus on the test workflow; current action versions and permissions must come from GitHub documentation, not the older video.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=DhUpxWjOhME",
+      "publication_date": "2021-09-11",
+      "sections": [
+        "21:18 test on commit with GitHub Actions; use the modern Python workflow guide."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "GitHub Actions: building and testing Python",
+        "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/python?learn=continuous_integration&learnProduct=actions",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "pytest getting started",
+        "url": "https://docs.pytest.org/en/stable/getting-started.html",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Use a disposable local sample or learner-owned test branch with a tiny predictor, test suite and versioned artifact. Do not deploy to the live Telegram bot."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Prepare a GitHub Actions pull-request test workflow with read-only permissions, pinned/maintained action versions and explicit dependency setup.",
+      "Demonstrate a failing and passing check in an authorized test repository/branch or document local equivalents and any unavailable remote CI. Write a release checklist requiring approval and a rollback command."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-012/",
+    "acceptance_criteria": [
+      "Save workflow YAML, a runnable local test script, actual logs clearly marked local or CI, and a release/rollback checklist.",
+      "Never expose secrets to untrusted PRs, auto-deploy to production or publish packages during practice.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why gate release on reproducible tests rather than a successful build alone?",
+      "What makes a rollback reliable?"
+    ],
+    "interview": [
+      "Design a CI/CD pipeline for a model and API with separate tests and manual promotion."
+    ],
+    "coding": [
+      "Simulate a failing regression, verify the release gate blocks it, and document recovery."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

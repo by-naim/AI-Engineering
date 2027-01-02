@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "status": "draft expanded roadmap; individual lessons and links pending verification",
+  "version": 4,
+  "status": "Expanded learning roadmap; lesson JSON is authoritative for resource readiness.",
   "modes": {
     "quick": {
       "minutes": [
@@ -85,6 +85,31 @@
         {
           "id": "foundations-008",
           "title": "Calculus and optimization",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-011",
+          "title": "Git and GitHub engineering workflow",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-012",
+          "title": "Linux shell and reproducible Python environments",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-013",
+          "title": "HTTP REST and JSON API clients",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-014",
+          "title": "FastAPI model-serving fundamentals",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "foundations-015",
+          "title": "Automated Python and API testing",
           "lesson_status": "pending"
         }
       ]
@@ -716,6 +741,11 @@
           "id": "llm-015",
           "title": "LLM serving and latency measurement",
           "lesson_status": "pending"
+        },
+        {
+          "id": "llm-016",
+          "title": "LLM API integration and reliable clients",
+          "lesson_status": "pending"
         }
       ]
     },
@@ -846,6 +876,16 @@
           "id": "modern-ai-012",
           "title": "Model adaptation and continual learning",
           "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-013",
+          "title": "LangChain tool-using agent integration",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "modern-ai-014",
+          "title": "Model Context Protocol (MCP) client and server",
+          "lesson_status": "pending"
         }
       ]
     },
@@ -900,6 +940,21 @@
         {
           "id": "applied-ai-010",
           "title": "Production failure analysis",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-011",
+          "title": "Docker and local AI service deployment",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-012",
+          "title": "CI/CD and safe releases for AI services",
+          "lesson_status": "pending"
+        },
+        {
+          "id": "applied-ai-013",
+          "title": "Production LLM observability and cost-aware evaluation",
           "lesson_status": "pending"
         }
       ]

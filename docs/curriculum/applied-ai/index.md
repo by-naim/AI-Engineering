@@ -14,3 +14,6 @@
 - [Model artifact testing](applied-ai-008.md)
 - [Compute budgeting and experiment planning](applied-ai-009.md)
 - [Production failure analysis](applied-ai-010.md)
+- [Docker and local AI service deployment](applied-ai-011.md)
+- [CI/CD and safe releases for AI services](applied-ai-012.md)
+- [Production LLM observability and cost-aware evaluation](applied-ai-013.md)

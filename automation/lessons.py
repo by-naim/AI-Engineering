@@ -78,7 +78,7 @@ def render_lesson(module_id, lesson, previous=None, following=None):
     def readings():
         section("Official documentation", [link(r["title"], r["url"]) for r in res["readings"]])
 
-    practice_first = module_id == "machine-learning"
+    practice_first = module_id == "machine-learning" or lesson.get("practice_first", False)
     if practice_first:
         out.extend(["**Practice first.** Attempt the concept questions and the core implementation without a tutorial. "
                     "Use official documentation to unblock yourself; watch the primary video only if needed. "

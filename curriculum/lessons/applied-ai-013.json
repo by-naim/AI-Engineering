@@ -1,0 +1,94 @@
+{
+  "topic_id": "applied-ai-013",
+  "title": "Production LLM observability and cost-aware evaluation",
+  "status": "ready",
+  "prerequisites": [
+    "llm-008",
+    "rag-012",
+    "llm-016",
+    "applied-ai-010"
+  ],
+  "related_topics": [
+    "rag-012",
+    "applied-ai-005",
+    "modern-ai-011"
+  ],
+  "objectives": [
+    "Track request ID, step latency, token counts, errors and evaluation outcomes while protecting private input.",
+    "Evaluate on a fixed held-out regression set; use latency, quality, failure rate and budget together."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Getting Started with LangSmith (1/8): Tracing",
+      "creator": "LangChain",
+      "url": "https://www.youtube.com/watch?v=fA9b4D8IsPQ",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Tracing concepts only. Use local JSONL or logs; no LangSmith account or hosted telemetry is required.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=fA9b4D8IsPQ",
+      "publication_date": "2025-06-24",
+      "sections": [
+        "Trace individual application steps and inspect failure locations."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "LangGraph observability concepts",
+        "url": "https://docs.langchain.com/oss/python/langgraph/observability",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "OpenAI API error codes",
+        "url": "https://developers.openai.com/api/docs/guides/error-codes?trk=public_post_comment-text",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Use 12 fixed synthetic requests with expected answers and failure labels; include refusal, timeout and an unsupported query. Fake model usage and timestamps."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Instrument a small local LLM/RAG/agent service with request IDs, total/step latency, token counts and redacted errors. Do not record sensitive prompts or credentials.",
+      "Create a regression set separate from tuning, measure pass rate and median/p95 latency with sample count; compare against an explicit budget and simulate a regression alert."
+    ],
+    "repository_path": "practice/applied-ai/applied-ai-013/",
+    "acceptance_criteria": [
+      "Save redacted traces, expected-versus-observed evaluation results, sample count and one failure/root-cause explanation.",
+      "Distinguish synthetic cost estimates and latency from real production measurements; show regression detection with no paid service.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do traces differ from aggregate metrics?",
+      "Why is a small golden dataset insufficient proof of production quality?"
+    ],
+    "interview": [
+      "Describe how you would detect a regression while controlling model cost and privacy."
+    ],
+    "coding": [
+      "Change your simulated model behavior and prove a held-out regression test detects the change."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

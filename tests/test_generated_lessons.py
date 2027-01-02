@@ -7,7 +7,7 @@ class GeneratedLessonsTests(unittest.TestCase):
     def test_committed_output_is_deterministic_and_current(self):
         pages = generated_files()
         self.assertEqual(pages, generated_files())
-        self.assertEqual(len(pages), 186)
+        self.assertEqual(len(pages), 197)
         self.assertEqual(set(pages), {p.relative_to(ROOT).as_posix()
                                      for p in (ROOT / "docs/curriculum").rglob("*.md")})
         for path, body in pages.items():

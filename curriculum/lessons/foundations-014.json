@@ -1,0 +1,112 @@
+{
+  "topic_id": "foundations-014",
+  "title": "FastAPI model-serving fundamentals",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-002",
+    "foundations-009",
+    "foundations-013"
+  ],
+  "related_topics": [
+    "foundations-015",
+    "applied-ai-004",
+    "applied-ai-011"
+  ],
+  "objectives": [
+    "Build an API from scratch with Python type hints, Pydantic models and validation.",
+    "Expose a small predictor through GET /health and POST /predict; understand automatic OpenAPI docs."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Python FastAPI Tutorial (Part 1): Getting Started - Web App + REST API",
+      "creator": "Corey Schafer",
+      "url": "https://www.youtube.com/watch?v=7AMjmCTumuo",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Beginner setup and JSON routes; use current request-body docs and the local exercise for validation.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=7AMjmCTumuo",
+      "publication_date": "2026-01-12",
+      "sections": [
+        "Installation, basic API routes and automatic documentation."
+      ]
+    },
+    "alternative_videos": [
+      {
+        "title": "FastAPI Course for Beginners",
+        "creator": "freeCodeCamp.org",
+        "url": "https://www.youtube.com/watch?v=tLKKmouUams",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional explanation and demonstration.",
+        "coverage_note": "Older API tutorial. Check modern Pydantic syntax against current docs.",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=tLKKmouUams",
+        "publication_date": "2021-08-12",
+        "sections": [
+          "01:10 installation; 15:35 path parameters; 39:50 request body and POST."
+        ]
+      }
+    ],
+    "readings": [
+      {
+        "title": "FastAPI request body and Pydantic",
+        "url": "https://fastapi.tiangolo.com//tutorial/body/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "FastAPI TestClient reference",
+        "url": "https://fastapi.tiangolo.com/reference/testclient/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Use a tiny deterministic CPU-only prediction function (e.g., y=2x+1) and six synthetic inputs, including missing or invalid x."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Start a local FastAPI app with /health and /predict; define typed Pydantic request and response models.",
+      "Run localhost only, inspect /docs and test with TestClient or a local HTTP client. Validate numeric bounds and return predictable errors."
+    ],
+    "repository_path": "practice/foundations/foundations-014/",
+    "acceptance_criteria": [
+      "Demonstrate a valid prediction with expected JSON, a successful health check, and a 422 validation response.",
+      "Keep prediction logic separate from the route; document how to install dependencies and run locally.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How are path, query and request-body parameters distinguished?",
+      "Why separate the model from the HTTP handler?"
+    ],
+    "interview": [
+      "Explain validation and health checks for an AI inference service."
+    ],
+    "coding": [
+      "Add an input constraint and prove that the invalid request is rejected."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

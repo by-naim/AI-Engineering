@@ -1,0 +1,92 @@
+{
+  "topic_id": "foundations-015",
+  "title": "Automated Python and API testing",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-002",
+    "foundations-014"
+  ],
+  "related_topics": [
+    "foundations-014",
+    "applied-ai-008",
+    "applied-ai-012"
+  ],
+  "objectives": [
+    "Distinguish unit, integration and regression tests.",
+    "Use pytest fixtures, parametrization and FastAPI TestClient for deterministic checks."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Pytest Tutorial - How to Test Python Code",
+      "creator": "freeCodeCamp.org",
+      "url": "https://www.youtube.com/watch?v=cHYq1MRoyI0",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Concentrate on assertions, parametrization and fixtures; do not copy AI-generated tests without checking expectations.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=cHYq1MRoyI0",
+      "publication_date": "2023-10-23",
+      "sections": [
+        "Basic tests and fixtures (29:49)."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "pytest getting started",
+        "url": "https://docs.pytest.org/en/stable/getting-started.html",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "FastAPI TestClient reference",
+        "url": "https://fastapi.tiangolo.com/reference/testclient/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Reuse the local predictor, with 8 fixed inputs and expected outputs; include invalid payload and simulated downstream failure."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Write parametrized tests for the prediction logic, tests for /health and /predict, and one failure-mode test.",
+      "Intentionally break the predictor in a temporary copy, observe a failing test, revert the break and rerun."
+    ],
+    "repository_path": "practice/foundations/foundations-015/",
+    "acceptance_criteria": [
+      "Save tests and actual test output showing failure then recovery; preserve deterministic expected values.",
+      "Mock network calls instead of depending on external APIs.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "What distinguishes a unit test from an integration test?",
+      "When can a passing test suite give false confidence?"
+    ],
+    "interview": [
+      "Explain how you choose test cases for a model endpoint with edge inputs."
+    ],
+    "coding": [
+      "Add a fixture and an independent negative test that catches a real regression."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "topic_id": "foundations-013",
+  "title": "HTTP REST and JSON API clients",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-002",
+    "foundations-012"
+  ],
+  "related_topics": [
+    "foundations-014",
+    "llm-016",
+    "foundations-015"
+  ],
+  "objectives": [
+    "Explain request methods, paths, query parameters, headers, JSON and status codes.",
+    "Write a client with explicit timeout, status handling and JSON validation."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Python Requests Tutorial: Request Web Pages, Download Images, POST Data, Read JSON, and More",
+      "creator": "Corey Schafer",
+      "url": "https://www.youtube.com/watch?v=tb8gHvYlCFs",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "Focus on GET, POST, response status and JSON; use a loopback mock rather than sending private data.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=tb8gHvYlCFs",
+      "publication_date": "2019-02-26",
+      "sections": [
+        "Request parameters, POST data and reading JSON."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Requests quickstart",
+        "url": "https://requests.readthedocs.io/en/latest/user/quickstart/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "FastAPI request bodies",
+        "url": "https://fastapi.tiangolo.com//tutorial/body/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Run a tiny mock HTTP server bound to 127.0.0.1 or a mocked transport returning JSON, 400, 429, timeout and invalid JSON. No external service is required."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Implement GET with query parameters and POST with JSON; validate status before parsing.",
+      "Add explicit timeouts and test 400, malformed JSON and a timeout. Do not retry a non-idempotent operation blindly."
+    ],
+    "repository_path": "practice/foundations/foundations-013/",
+    "acceptance_criteria": [
+      "Save a runnable client and local fixture; demonstrate one 2xx, one 4xx and a timeout or parsing failure.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How do GET and POST differ?",
+      "Why must a client handle timeouts and unexpected response shapes?"
+    ],
+    "interview": [
+      "Explain how a model-serving client should deal with rate limits and retries."
+    ],
+    "coding": [
+      "Replace the real HTTP transport with a deterministic mock and reproduce all failures."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

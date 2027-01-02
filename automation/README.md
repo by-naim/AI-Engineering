@@ -16,7 +16,7 @@ python -m automation.assistant preview
 python -m automation.assistant report
 ```
 
-Regenerate the 175 lesson pages and 11 indexes with
+Regenerate the 186 lesson pages and 11 indexes with
 `python -m automation.lessons`. The generated tree can be used by MkDocs later.
 The generator preserves practice notebooks. A missing formal prerequisite or
 math note is shown as missing, not filled in by invention.
@@ -193,6 +193,23 @@ as an optional conceptual alternative where available, never a requirement.
 The new references use publicly indexed title/channel/description evidence;
 playback, exact duration and spoken language were not independently tested.
 Current official documentation remains authoritative for APIs.
+
+## 2027 application engineering additions
+
+The existing 175 lesson IDs, relative order, learning resources and assessments
+are unchanged. The eleven additions cover Git, Linux/venv, HTTP, FastAPI,
+pytest, LLM APIs, LangChain agents, MCP, Docker, CI/CD and LLM observability.
+See [the 2027 skill map](../docs/engineering-roadmap-2027.md) for the recommended
+optional bridge sequence and exact topic IDs.
+
+Use `/search FastAPI`, `/goto foundations-014`, and `/checklist foundations-014`.
+A one-time SQLite migration preserves the old implicit active topic if a newly
+added lesson would otherwise displace it; explicitly selected topics, progress,
+assessments, revisions, history and settings are unchanged. A fresh database
+uses the full updated order. The tracker recognizes canonical Python/notebook
+paths for the new lessons and authored related topics. Git, shell, Docker and
+CI YAML are manual evidence; the tracker does not execute or inspect those
+artifacts, and Python indicators never establish deployment or mastery.
 
 ## Direct topic navigation
 

@@ -77,6 +77,13 @@ RELATED_ML = {
 }
 
 EXTRA = {
+    "foundations-013": (rule("HTTP request and JSON parsing", "HTTP request ও JSON parsing", "call:get|call:post|call:request", "call:json|call:loads"), rule("Timeout and status handling", "timeout ও status handling", "name:timeout", "call:raise_for_status|name:status_code"), TEST),
+    "foundations-014": (model("FastAPI"), rule("Typed request model and routes", "Pydantic request model ও API routes", "name:BaseModel", "call:get", "call:post"), rule("Endpoint test", "API endpoint test", "call:TestClient", "syntax:assert|call:assertEqual")),
+    "foundations-015": (rule("Test fixtures or parametrization", "pytest fixture অথবা parameterized test", "call:fixture|name:fixture|call:parametrize"), rule("API test client", "API test client", "call:TestClient"), TEST),
+    "llm-016": (rule("Provider adapter with response parsing", "provider adapter ও result parsing", "call:create|call:invoke|call:generate", "name:output_text|name:usage|call:json|call:loads"), rule("Timeout and bounded retries", "timeout ও সীমিত retry-এর ইঙ্গিত", "name:timeout", "name:max_retries|name:max_attempts|name:attempts"), TEST),
+    "modern-ai-013": (rule("Agent construction and tool registry", "agent তৈরি ও tool registry", "call:create_agent", "name:tools|name:tool"), rule("Agent invocation and bound", "agent invocation ও step limit-এর ইঙ্গিত", "call:invoke|call:ainvoke", "name:recursion_limit|name:max_steps|name:step_limit"), TEST),
+    "modern-ai-014": (rule("MCP server/tool construction", "MCP server ও tool তৈরি", "call:FastMCP|call:MCPServer", "call:tool|name:tool"), rule("Tool discovery and invocation", "tool list ও invocation", "call:list_tools", "call:call_tool"), TEST),
+    "applied-ai-013": (rule("Capture latency and structured traces", "latency ও structured trace", "call:perf_counter|call:monotonic", "call:dumps|call:write|call:info"), rule("Record token and request identifiers", "token ও request ID", "name:usage|name:token_count|name:input_tokens|name:output_tokens", "name:request_id|name:trace_id"), TEST),
     "foundations-003": (rule("NumPy arrays and operations", "NumPy array ও operations", "call:array|call:arange|call:zeros", "call:reshape|call:sum|call:dot"), TEST),
     "foundations-004": (rule("Pandas operations", "Pandas data manipulation", "call:read_csv|call:DataFrame", "call:groupby|call:merge|call:drop|call:fillna"), TEST),
     "foundations-005": (PLOT,),

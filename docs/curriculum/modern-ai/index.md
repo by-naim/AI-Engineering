@@ -16,3 +16,5 @@
 - [Multimodal embeddings and retrieval](modern-ai-010.md)
 - [Structured agent workflows and state](modern-ai-011.md)
 - [Model adaptation and continual learning](modern-ai-012.md)
+- [LangChain tool-using agent integration](modern-ai-013.md)
+- [Model Context Protocol (MCP) client and server](modern-ai-014.md)

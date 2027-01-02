@@ -1,0 +1,91 @@
+{
+  "topic_id": "foundations-012",
+  "title": "Linux shell and reproducible Python environments",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-002"
+  ],
+  "related_topics": [
+    "foundations-011",
+    "foundations-013",
+    "applied-ai-011"
+  ],
+  "objectives": [
+    "Use shell navigation, paths, process exit codes and environment variables safely.",
+    "Create and recreate a project-local virtual environment with recorded dependencies."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Python Tutorial: VENV (Mac & Linux) - How to Use Virtual Environments with the Built-In venv Module",
+      "creator": "Corey Schafer",
+      "url": "https://www.youtube.com/watch?v=Kg1Yvry_Ydk",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "The video focuses on Python isolation; use the Linux reading for shell commands and current Python docs for package setup.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=Kg1Yvry_Ydk",
+      "publication_date": "2019-04-02",
+      "sections": [
+        "Creating, activating and recreating virtual environments."
+      ]
+    },
+    "alternative_videos": [],
+    "readings": [
+      {
+        "title": "Python virtual environments and packages",
+        "url": "https://docs.python.org/3/tutorial/venv.html",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "Ubuntu: Linux command line for beginners",
+        "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "Use a temporary local directory with a Python script and a dummy configuration variable. Do not use real credentials."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Navigate with pwd, ls and cd; run a Python script and inspect its exit code.",
+      "Build a .venv, install a small dependency, record its version, recreate the environment and run the same script. Handle a missing environment variable without printing secrets."
+    ],
+    "repository_path": "practice/foundations/foundations-012/",
+    "acceptance_criteria": [
+      "Record Python and dependency versions plus both runs; show success and a controlled missing-config failure.",
+      "Keep .venv, .env and caches out of Git.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "Why avoid installing project packages into the system Python?",
+      "How do environment variables and exit codes help automation?"
+    ],
+    "interview": [
+      "Explain how to make a teammate's Linux setup reproducible."
+    ],
+    "coding": [
+      "Recreate your script in a fresh environment and test missing config."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

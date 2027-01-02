@@ -7,12 +7,12 @@ A self-directed learning portfolio by Md Naim Babu, focused on machine learning,
 - [Foundations](01-foundations/): Python and visualization practice.
 - [Machine learning](02-machine-learning/): hands-on algorithm notebooks and experiments.
 - [Datasets](datasets/): existing shared practice data.
-- [Learning resources](RESOURCE_INDEX.md): direct topic videos, official readings and practice for all 175 lessons.
+- [Learning resources](RESOURCE_INDEX.md): direct topic videos, official readings and practice for all 186 lessons.
 - [Curriculum](curriculum/): learning sequence.
 - [Lesson pages](docs/curriculum/index.md): generated Markdown for the full curriculum.
 - [Personal assistant setup](automation/README.md): local preview, Telegram commands, private progress, revisions, and optional Calendar adapter.
 
-The resource index covers all ten modules, including deep learning, computer vision and modern AI. Practice notebooks are separate from the lesson plans.
+The resource index covers all ten modules, including deep learning, computer vision and modern AI. The [2027 engineering skill map](docs/engineering-roadmap-2027.md) adds a practical application-engineering path without replacing the ML/DL/CV specialization. Practice notebooks are separate from the lesson plans.
 
 ## Getting started
 

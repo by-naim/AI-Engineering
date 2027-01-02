@@ -1,0 +1,112 @@
+{
+  "topic_id": "modern-ai-014",
+  "title": "Model Context Protocol (MCP) client and server",
+  "status": "ready",
+  "prerequisites": [
+    "foundations-013",
+    "modern-ai-008",
+    "modern-ai-013"
+  ],
+  "related_topics": [
+    "modern-ai-013",
+    "modern-ai-011",
+    "modern-ai-009"
+  ],
+  "objectives": [
+    "Explain MCP hosts, clients, servers, tools and resources, and the boundary between a protocol and an agent framework.",
+    "Expose a local read-only tool and demonstrate discovery, invocation and error handling through the MCP SDK."
+  ],
+  "practice_first": true,
+  "resources": {
+    "primary_video": {
+      "title": "Creating Your First MCP Server",
+      "creator": "Microsoft Reactor",
+      "url": "https://www.youtube.com/watch?v=FBO8HCEKu4A",
+      "duration_seconds": null,
+      "language": "en",
+      "purpose": "Optional explanation and demonstration.",
+      "coverage_note": "The video is an older SDK example. Use the installed SDK version's official docs, and practise with a local read-only tool rather than the external image demo.",
+      "verified": true,
+      "verification_date": "2027-01-02",
+      "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+      "playback_verified": false,
+      "evidence_url": "https://www.youtube.com/watch?v=FBO8HCEKu4A",
+      "publication_date": "2025-08-18",
+      "sections": [
+        "Build a Python MCP server, inspect the tool and connect a client; skip external image generation."
+      ]
+    },
+    "alternative_videos": [
+      {
+        "title": "Model Content Protocol Course from Hugging Face - MCP Course Introduction",
+        "creator": "Hugging Face",
+        "url": "https://www.youtube.com/watch?v=p4q6LI-2yZ8",
+        "duration_seconds": null,
+        "language": "en",
+        "purpose": "Optional explanation and demonstration.",
+        "coverage_note": "Concept/course overview only; use official SDK docs for the actual implementation.",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed original YouTube title, channel and description reviewed for topic relevance; exact duration, spoken language and playback not independently tested.",
+        "playback_verified": false,
+        "evidence_url": "https://www.youtube.com/watch?v=p4q6LI-2yZ8",
+        "publication_date": "2025-05-22",
+        "sections": [
+          "MCP concepts and examples of SDK-based integrations."
+        ]
+      }
+    ],
+    "readings": [
+      {
+        "title": "MCP Python SDK server classes and version migration",
+        "url": "https://py.sdk.modelcontextprotocol.io/fastmcp/",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      },
+      {
+        "title": "MCP client development guide",
+        "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-client",
+        "verified": true,
+        "verification_date": "2027-01-02",
+        "verification_scope": "Publicly indexed or retrieved official documentation reviewed for link and topic relevance."
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Local practice fixture",
+        "type": "synthetic",
+        "instructions": "A JSON file with three fictional dataset entries; use local stdio transport, no API keys, external connections, shell tools or paid accounts."
+      }
+    ]
+  },
+  "practice": {
+    "tasks": [
+      "Pin a compatible MCP Python SDK version. Implement a local server exposing one schema-validated read-only lookup tool.",
+      "Write a minimal client or inspector session to initialize, list tools and call the valid tool. Try an invalid argument or unknown tool and verify safe failure."
+    ],
+    "repository_path": "practice/modern-ai/modern-ai-014/",
+    "acceptance_criteria": [
+      "Save server/client code, protocol interaction output and failing case. Do not expose private filesystem access or accept tools from untrusted servers.",
+      "Explain how authentication, least privilege and user approval would change a remote deployment; no remote deployment required.",
+      "Record commands, environment, actual observed results and at least one failure case; do not claim unrun tests passed."
+    ]
+  },
+  "assessment": {
+    "concept": [
+      "How does MCP differ from REST and proprietary tool-calling formats?",
+      "Why is tool discovery not permission to perform arbitrary actions?"
+    ],
+    "interview": [
+      "Describe the trust boundaries in an MCP client/server integration."
+    ],
+    "coding": [
+      "Add one read-only tool and show that invalid arguments are rejected without modifying local data."
+    ]
+  },
+  "estimated_minutes": {
+    "quick": 35,
+    "standard": 75,
+    "deep": 150
+  }
+}

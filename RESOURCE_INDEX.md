@@ -2,12 +2,12 @@
 
 Generated from the roadmap and lesson JSON. Run `python scripts/resource_index.py` after editing lessons.
 
-- Primary direct videos recorded: **175/175**
-- Primary video metadata verified: **175/175**
-- Primary video playback tested: **0/175**
-- Lessons with verified reading links: **175/175**
-- Resource-ready lessons: **175/175**
-- Lessons with optional external practice exercises: **10/175**
+- Primary direct videos recorded: **186/186**
+- Primary video metadata verified: **186/186**
+- Primary video playback tested: **0/186**
+- Lessons with verified reading links: **186/186**
+- Resource-ready lessons: **186/186**
+- Lessons with optional external practice exercises: **10/186**
 
 Metadata checks do not establish playback in every region. Ready refers to the learning package, not learner completion. Video is optional when you can already solve the exercise.
 
@@ -25,6 +25,11 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 | [`foundations-006` Linear algebra](curriculum/lessons/foundations-006.json) | [Linear transformations and matrices \| Chapter 3, Essence of linear algebra — 3Blue1Brown](https://www.youtube.com/watch?v=kYB8IZa5AuE) | — | [NumPy linear algebra routines](https://numpy.org/doc/stable/reference/routines.linalg.html) | Local practice data | Ready |
 | [`foundations-007` Probability and statistics](curriculum/lessons/foundations-007.json) | [Tutorial 47- Bayes' Theorem\| Conditional Probability- Machine Learning — Krish Naik](https://www.youtube.com/watch?v=71oNiqPoKD8) | [The Normal Distribution, Clearly Explained!!!](https://www.youtube.com/watch?v=rzFX5NWojp0) | [Python descriptive statistics](https://docs.python.org/3/library/statistics.html); [MIT OpenCourseWare: Conditional Probability](https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/resources/mit6_041scf13_l02/) | Local practice data | Ready |
 | [`foundations-008` Calculus and optimization](curriculum/lessons/foundations-008.json) | [The paradox of the derivative \| Chapter 2, Essence of calculus — 3Blue1Brown](https://www.youtube.com/watch?v=9vKqVkMQHKk) | — | [SciPy optimization tutorial](https://docs.scipy.org/doc/scipy/tutorial/optimize.html) | Local practice data | Ready |
+| [`foundations-011` Git and GitHub engineering workflow](curriculum/lessons/foundations-011.json) | [Git Tutorial for Beginners: Command-Line Fundamentals — Corey Schafer](https://www.youtube.com/watch?v=HVsySz-h9r4) | — | [Pro Git: recording changes](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository.html); [Pro Git: branching and merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) | Local practice data | Ready |
+| [`foundations-012` Linux shell and reproducible Python environments](curriculum/lessons/foundations-012.json) | [Python Tutorial: VENV (Mac & Linux) - How to Use Virtual Environments with the Built-In venv Module — Corey Schafer](https://www.youtube.com/watch?v=Kg1Yvry_Ydk) | — | [Python virtual environments and packages](https://docs.python.org/3/tutorial/venv.html); [Ubuntu: Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners) | Local practice data | Ready |
+| [`foundations-013` HTTP REST and JSON API clients](curriculum/lessons/foundations-013.json) | [Python Requests Tutorial: Request Web Pages, Download Images, POST Data, Read JSON, and More — Corey Schafer](https://www.youtube.com/watch?v=tb8gHvYlCFs) | — | [Requests quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/); [FastAPI request bodies](https://fastapi.tiangolo.com//tutorial/body/) | Local practice data | Ready |
+| [`foundations-014` FastAPI model-serving fundamentals](curriculum/lessons/foundations-014.json) | [Python FastAPI Tutorial (Part 1): Getting Started - Web App + REST API — Corey Schafer](https://www.youtube.com/watch?v=7AMjmCTumuo) | [FastAPI Course for Beginners](https://www.youtube.com/watch?v=tLKKmouUams) | [FastAPI request body and Pydantic](https://fastapi.tiangolo.com//tutorial/body/); [FastAPI TestClient reference](https://fastapi.tiangolo.com/reference/testclient/) | Local practice data | Ready |
+| [`foundations-015` Automated Python and API testing](curriculum/lessons/foundations-015.json) | [Pytest Tutorial - How to Test Python Code — freeCodeCamp.org](https://www.youtube.com/watch?v=cHYq1MRoyI0) | — | [pytest getting started](https://docs.pytest.org/en/stable/getting-started.html); [FastAPI TestClient reference](https://fastapi.tiangolo.com/reference/testclient/) | Local practice data | Ready |
 
 ## machine-learning
 
@@ -171,6 +176,7 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 | [`llm-013` LLM dataset quality and contamination](curriculum/lessons/llm-013.json) | [Stanford CS336 Language Modeling from Scratch \| Spring 2025 \| Lecture 14: Data 2 — Stanford Online](https://www.youtube.com/watch?v=9Cd0THLS1t0) | — | [Deduplicating Training Data Makes Language Models Better](https://arxiv.org/abs/2107.06499); [DataComp-LM: In Search of the Next Generation of Training Sets for Language Models](https://arxiv.org/abs/2406.11794) | Local practice data | Ready |
 | [`llm-014` Long-context evaluation](curriculum/lessons/llm-014.json) | [Deep Dive into Long Context — Google for Developers](https://www.youtube.com/watch?v=NHMJ9mqKeMQ) | — | [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172); [RULER: What’s the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654) | Local practice data | Ready |
 | [`llm-015` LLM serving and latency measurement](curriculum/lessons/llm-015.json) | [vLLM: Easy, Fast, and Cheap LLM Serving for Everyone - Simon Mo, vLLM — PyTorch Foundation](https://www.youtube.com/watch?v=Tv71-g75OgU) | — | [vLLM: Online serving benchmark CLI](https://docs.vllm.ai/en/latest/cli/bench/serve/); [vLLM: OpenAI-compatible server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/) | Local practice data | Ready |
+| [`llm-016` LLM API integration and reliable clients](curriculum/lessons/llm-016.json) | [Build Hour: Responses API — OpenAI](https://www.youtube.com/watch?v=hNr5EebepYs) | — | [OpenAI API developer quickstart](https://developers.openai.com/resources/guides); [OpenAI API error codes](https://developers.openai.com/api/docs/guides/error-codes?trk=public_post_comment-text) | Local practice data | Ready |
 
 ## rag
 
@@ -205,6 +211,8 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 | [`modern-ai-010` Multimodal embeddings and retrieval](curriculum/lessons/modern-ai-010.json) | [Building Multi-Modal Search and RAG with Vector Databases 🚀 \| LLMOps — LLMOps Space](https://www.youtube.com/watch?v=b5DtAl8VulY) | — | [Hugging Face CLIP: image and text embeddings](https://huggingface.co/docs/transformers/model_doc/clip) | Local practice data | Ready |
 | [`modern-ai-011` Structured agent workflows and state](curriculum/lessons/modern-ai-011.json) | [LangGraph Explained for Beginners — KodeKloud](https://www.youtube.com/watch?v=cUfLrn3TM3M) | — | [LangGraph: Graph API overview](https://docs.langchain.com/oss/python/langgraph/graph-api) | Local practice data | Ready |
 | [`modern-ai-012` Model adaptation and continual learning](curriculum/lessons/modern-ai-012.json) | [[Open World Lifelong Learning Course] Lecture #2: knowledge transfer, adaptation, continual learning — ContinualAI](https://www.youtube.com/watch?v=DEMtz-MuHIs) | — | [Hugging Face: Parameter-efficient fine-tuning](https://huggingface.co/docs/peft/index); [Overcoming catastrophic forgetting in neural networks](https://arxiv.org/abs/1612.00796) | Local practice data | Ready |
+| [`modern-ai-013` LangChain tool-using agent integration](curriculum/lessons/modern-ai-013.json) | [Create your first AI agent with LangChain: Complete course for beginners — Pentiminax](https://www.youtube.com/watch?v=p9uBCprzYUU) | — | [LangChain agents](https://docs.langchain.com/oss/python/langchain/agents); [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) | Local practice data | Ready |
+| [`modern-ai-014` Model Context Protocol (MCP) client and server](curriculum/lessons/modern-ai-014.json) | [Creating Your First MCP Server — Microsoft Reactor](https://www.youtube.com/watch?v=FBO8HCEKu4A) | [Model Content Protocol Course from Hugging Face - MCP Course Introduction](https://www.youtube.com/watch?v=p4q6LI-2yZ8) | [MCP Python SDK server classes and version migration](https://py.sdk.modelcontextprotocol.io/fastmcp/); [MCP client development guide](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-client) | Local practice data | Ready |
 
 ## applied-ai
 
@@ -220,6 +228,9 @@ Metadata checks do not establish playback in every region. Ready refers to the l
 | [`applied-ai-008` Model artifact testing](curriculum/lessons/applied-ai-008.json) | [Lecture 03: Troubleshooting & Testing (FSDL 2022) — The Full Stack](https://www.youtube.com/watch?v=RLemHNAO5Lw) | — | [MLflow model validation](https://mlflow.org/docs/latest/ml/evaluation/model-eval/) | Local practice data | Ready |
 | [`applied-ai-009` Compute budgeting and experiment planning](curriculum/lessons/applied-ai-009.json) | [Resource Management (4) - Infrastructure & Tooling - Full Stack Deep Learning — The Full Stack](https://www.youtube.com/watch?v=XmHRXktfwhM) | — | [AWS Well-Architected: establish budgets and forecasts](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01-bp01.html) | Local practice data | Ready |
 | [`applied-ai-010` Production failure analysis](curriculum/lessons/applied-ai-010.json) | [Lecture 8: Troubleshooting Deep Neural Networks - Full Stack Deep Learning - March 2019 — The Full Stack](https://www.youtube.com/watch?v=GwGTwPcG0YM) | — | [Google SRE: Postmortem culture](https://sre.google/sre-book/postmortem-culture/) | Local practice data | Ready |
+| [`applied-ai-011` Docker and local AI service deployment](curriculum/lessons/applied-ai-011.json) | [Docker Tutorial for Beginners [FULL COURSE in 3 Hours] — TechWorld with Nana](https://www.youtube.com/watch?v=3c-iBn73dDE) | — | [FastAPI in containers: Docker](https://fastapi.tiangolo.com//deployment/docker/); [FastAPI TestClient reference](https://fastapi.tiangolo.com/reference/testclient/) | Local practice data | Ready |
+| [`applied-ai-012` CI/CD and safe releases for AI services](curriculum/lessons/applied-ai-012.json) | [Automated Testing in Python with pytest, tox, and GitHub Actions — mCoding](https://www.youtube.com/watch?v=DhUpxWjOhME) | — | [GitHub Actions: building and testing Python](https://docs.github.com/en/actions/tutorials/build-and-test-code/python?learn=continuous_integration&learnProduct=actions); [pytest getting started](https://docs.pytest.org/en/stable/getting-started.html) | Local practice data | Ready |
+| [`applied-ai-013` Production LLM observability and cost-aware evaluation](curriculum/lessons/applied-ai-013.json) | [Getting Started with LangSmith (1/8): Tracing — LangChain](https://www.youtube.com/watch?v=fA9b4D8IsPQ) | — | [LangGraph observability concepts](https://docs.langchain.com/oss/python/langgraph/observability); [OpenAI API error codes](https://developers.openai.com/api/docs/guides/error-codes?trk=public_post_comment-text) | Local practice data | Ready |
 
 ## career
 
